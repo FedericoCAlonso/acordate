@@ -634,5 +634,18 @@ test('PracticePlayerViewModel: precalcula digitaciones económicas en chorusPlan
   assert.ok(audio._visualQueue[0].time >= 12.0, 'El evento visual no debe dispararse antes del inicio del paso por humanizeMs negativo');
   assert.ok(audio._visualQueue[1].time < 14.0, 'El evento visual no debe invadir el paso siguiente por humanizeMs positivo');
 
+  // Regresión v1.10.4: cambiar a Piano en práctica de armonía respeta el modo elegido (Diagramas / Partitura / Mixto / Cifrado)
+  vm.setViewMode('diagramas');
+  vm.setVoicingInstrument('piano');
+  assert.equal(vm.viewMode.value, 'diagramas', 'Cambiar a Piano no debe forzar el salto a Partitura si el alumno eligió Diagramas');
+  assert.ok(vm.harmonySteps.value.every((s) => s.voicing?.isPianoVoicing), 'Piano debe disponer de digitaciones de teclado en Diagramas');
+  vm.setScoreLayer('chorus', { preserveViewMode: true });
+  vm.setViewMode('mixto');
+  assert.equal(vm.viewMode.value, 'mixto', 'preserveViewMode permite activar Mixto sin rebotar por Pentagrama');
+  assert.ok(vm.chorusScoreAbc.value.includes('%%staves {1 2}'), 'Piano genera gran pentagrama de la armonía cuando se elige Partitura o Mixto');
+  vm.setVoicingInstrument('guitarra');
+  assert.equal(vm.viewMode.value, 'mixto', 'Cambiar a Guitarra mantiene la vista elegida y ofrece también partitura de la armonía');
+  assert.ok(vm.chorusScoreAbc.value.includes('clef=treble-8'), 'Guitarra genera partitura treble-8 de la armonía');
+
   vm.dispose();
 });

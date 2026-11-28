@@ -755,16 +755,16 @@ export class PracticePlayerView {
     const modeChoices = isHarmony
       ? [
           { id: 'diagramas', label: 'Diagramas' },
-          { id: 'cifrado', label: 'Cifrado' },
           { id: 'pentagrama', label: 'Partitura' },
-          { id: 'mixto', label: 'Mixto' }
+          { id: 'mixto', label: 'Mixto' },
+          { id: 'cifrado', label: 'Cifrado' }
         ]
       : hasHarmonySteps
         ? [
             { id: 'pentagrama', label: 'Pentagrama' },
             { id: 'diagramas', label: 'Diagramas' },
-            { id: 'cifrado', label: 'Cifrado' },
-            { id: 'mixto', label: 'Mixto' }
+            { id: 'mixto', label: 'Mixto' },
+            { id: 'cifrado', label: 'Cifrado' }
           ]
         : [
             { id: 'pentagrama', label: NOTATION_VIEW_LABELS.pentagrama },
@@ -774,7 +774,7 @@ export class PracticePlayerView {
 
     const seg = el(
       'div',
-      { className: 'm3-segmented', role: 'group', 'aria-label': 'Vista de notación' },
+      { className: 'm3-segmented player-mode-seg', role: 'group', 'aria-label': 'Vista de notación' },
       modeChoices.map((m) =>
         el(
           'button',
@@ -785,7 +785,7 @@ export class PracticePlayerView {
             'aria-pressed': String(mode === m.id),
             onClick: () => {
               if (isHarmony && (m.id === 'pentagrama' || m.id === 'mixto') && layer === 'original') {
-                this._vm.setScoreLayer('chorus');
+                this._vm.setScoreLayer('chorus', { preserveViewMode: true });
               }
               this._vm.setViewMode(m.id);
             }
@@ -829,14 +829,19 @@ export class PracticePlayerView {
           )
         : null;
 
-    // Modo voces para piezas polifónicas
+    // Modo voces para piezas polifónicas (solo cuando hay pentagrama visible)
     const vInst = normalizeVoicingInstrument(this._vm.voicingInstrument.value);
+    const isStaffVisibleForBar = Boolean(
+      pr &&
+      (isHarmony ? mode === 'pentagrama' || mode === 'mixto' : mode !== 'cifrado' && mode !== 'diagramas') &&
+      this._vm.renderableAbc.value
+    );
     const isPianoPiece = Boolean(
       (isHarmony || layer === 'chorus')
         ? vInst === 'piano'
         : (pr?.instruments?.includes('piano') && (pr.instruments.length === 1 || pr.instruments[0] === 'piano'))
     );
-    const voiceControl = this._vm.hasMultipleVoices.value && layer !== 'walking'
+    const voiceControl = isStaffVisibleForBar && this._vm.hasMultipleVoices.value && layer !== 'walking'
       ? el(
           'div',
           { className: 'm3-segmented player-voice-seg', role: 'group', 'aria-label': isPianoPiece ? 'Selección de manos' : 'Modo de voces' },
@@ -931,7 +936,7 @@ export class PracticePlayerView {
         )
       : null;
 
-    const quickRight = el('div', { className: 'stepper-inline' }, [
+    const quickRight = el('div', { className: 'stepper-inline player-view-bar__actions' }, [
       studyToggleBtn,
       layersToggleBtn,
       el(
@@ -3044,6 +3049,19 @@ export class PracticePlayerView {
           if (!anchor) anchor = node;
         }
       }
+    }
+
+    // Si el pentagrama está oculto (ej. modo Diagramas o Cifrado), nunca forzar scroll hacia la partitura.
+    if (!this._scoreEl || this._scoreEl.style.display === 'none') return;
+
+    // En modo Mixto (Partitura arriba + Diagramas abajo): si el alumno bajó a mirar las digitaciones,
+    // respetar su foco y no volver a arrastrar la pantalla hacia la partitura en cada compás.
+    if (this._harmonyEl && this._harmonyEl.style.display !== 'none') {
+      const scoreRect = this._scoreEl.getBoundingClientRect();
+      const harmRect = this._harmonyEl.getBoundingClientRect();
+      const vh = window.innerHeight || 700;
+      const userViewingDiagrams = scoreRect.bottom < 140 || (scoreRect.top < -40 && harmRect.top < vh * 0.58);
+      if (userViewingDiagrams) return;
     }
 
     // Evita forzar layout reflow (getBoundingClientRect) en cada corchea/semicorchea:

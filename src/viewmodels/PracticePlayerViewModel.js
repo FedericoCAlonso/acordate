@@ -341,12 +341,7 @@ export class PracticePlayerViewModel {
     }
 
     this.bpm.set(practice.tempo.start);
-    const activeDefaultInst = this._appVm.settings.value.defaultInstrument;
-    const preferPianoHarmony =
-      practice.type === 'harmony' &&
-      practice.instruments.includes('piano') &&
-      (practice.instruments.length === 1 || activeDefaultInst === 'piano');
-    if (practice.type === 'harmony') this.viewMode.set(preferPianoHarmony ? 'cifrado' : 'diagramas');
+    if (practice.type === 'harmony') this.viewMode.set('diagramas');
     else if (this.viewMode.value === 'diagramas') this.viewMode.set('mixto');
 
     if (practice.type === 'harmony') {
@@ -477,8 +472,9 @@ export class PracticePlayerViewModel {
    * Cambia la capa activa de partitura en el atril ('original' | 'chorus' | 'walking')
    * manteniendo un único pipeline de audio, vista y cursor sincronizado.
    * @param {'original'|'chorus'|'walking'} layer Capa destino.
+   * @param {{ preserveViewMode?: boolean }} [options={}] Si es true, conserva el viewMode elegido por el alumno.
    */
-  setScoreLayer(layer) {
+  setScoreLayer(layer, options = {}) {
     const pr = this.practice.value;
     if (!pr || !['original', 'chorus', 'walking'].includes(layer)) return;
     if (layer === 'walking') {
@@ -488,7 +484,7 @@ export class PracticePlayerViewModel {
       }
       this.activeScoreLayer.set('walking');
       this.showChorusScore.set(false);
-      if (this.viewMode.value === 'diagramas' || this.viewMode.value === 'cifrado') {
+      if (!options.preserveViewMode && (this.viewMode.value === 'diagramas' || this.viewMode.value === 'cifrado')) {
         this.viewMode.set('mixto');
       }
       this._loadWalkingTimeline();
@@ -509,7 +505,7 @@ export class PracticePlayerViewModel {
         this._loadMelodicTimeline(pr);
       }
       this._audio.setChorusPlan?.(this.chorusPlan.value);
-      if (this.viewMode.value === 'diagramas' || this.viewMode.value === 'cifrado') {
+      if (!options.preserveViewMode && (this.viewMode.value === 'diagramas' || this.viewMode.value === 'cifrado')) {
         this.viewMode.set('pentagrama');
       }
       return;

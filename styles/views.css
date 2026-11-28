@@ -3112,38 +3112,50 @@
   min-width: 0;
 }
 
-/* Barra de vista de Modo Atril en 1 sola fila limpia también en móvil 360–390px;
-   cuando hay selector de voces/manos (piano/clásica), baja a una 2.ª fila full-width sin recortar nada */
-@media (max-width: 599px) {
+/* Barra de vista de Modo Atril en móvil: selector de vistas arriba en ancho completo y
+   chips de Estudio / Capas / Pantalla completa abajo con wrap seguro (cero chips encimados) */
+@media (max-width: 680px) {
   .player-view-bar {
-    flex-wrap: nowrap;
-    gap: 6px;
-  }
-
-  .player-view-bar.player-view-bar--has-extra {
     flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .player-view-bar .m3-segmented {
-    flex: 1 1 auto;
+  .player-view-bar .player-mode-seg,
+  .player-view-bar > .m3-segmented:first-child {
+    flex: 1 0 100%;
+    width: 100%;
     min-width: 0;
   }
 
+  .player-view-bar .player-layer-seg,
   .player-view-bar .player-voice-seg {
     flex: 1 0 100%;
     width: 100%;
+    min-width: 0;
   }
 
   .player-view-bar .m3-segmented__btn {
     padding: 0 7px;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     min-height: 36px;
   }
 
+  .player-view-bar .player-view-bar__actions,
   .player-view-bar .stepper-inline {
-    flex-wrap: nowrap;
-    gap: 4px;
-    flex-shrink: 0;
+    flex: 1 0 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .player-view-bar .player-view-bar__actions .m3-chip--compact {
+    min-width: 0;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .player-view-bar .m3-icon-btn {
@@ -3151,6 +3163,39 @@
     height: 36px;
     min-width: 36px;
     min-height: 36px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .annotations-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .annotations-bar .m3-segmented {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .annotations-bar__guide {
+    margin-left: 0;
+  }
+
+  .study-drawer__row {
+    gap: 8px;
+  }
+
+  .study-drawer__row > .m3-field__select,
+  .study-drawer__row > .m3-segmented {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .live-comping-bar__status,
+  .live-comping-bar__actions {
+    flex: 1 0 100%;
+    width: 100%;
   }
 
   .m3-tabs__btn {
