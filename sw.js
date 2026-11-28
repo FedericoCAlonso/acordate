@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v34 · App v1.9.0: Objetivos Técnicos y Caminos de Estilo sin candados + auditoría musicológica + Olas A/B/C: Funk/Soul/Neo-Soul, Rock/Hard Rock/Metal y Piano Clásico/Romántico).
+ * Versión del caché estático de la PWA Acordate (v35 · App v1.10.0: digitaciones en vivo con economía de movimiento para modos Orgánico y Vivo + bandeja opcional con precaución pedagógica sobre Pentagrama y Cifrado).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v34';
+const CACHE_NAME = 'acordate-static-v35';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline

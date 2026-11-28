@@ -85,6 +85,12 @@ export class PracticePlayerView {
     this._studyDrawerOpen = false;
     /** Mapa stepIndex -> variación actualmente previsualizada con diagrama dentro de la tarjeta. */
     this._previewedStepVar = new Map();
+    /** Índice de tarjeta actualmente mostrando un diagrama de variación en vivo durante la reproducción. */
+    this._liveCardOverrideStepIdx = null;
+    /** Clave del último diagrama en vivo aplicado a la tarjeta activa (evita redibujos redundantes). */
+    this._lastLiveCardSig = '';
+    /** Clave del último diagrama mostrado en la bandeja en vivo (evita redibujos redundantes). */
+    this._lastLiveTraySig = '';
 
     /** Listener de teclado: barra espaciadora alterna reproducir/pausar. */
     this._onKeyDown = (e) => {
@@ -117,6 +123,7 @@ export class PracticePlayerView {
       this._renderViewBar();
       this._renderStudyDrawer();
       this._renderLiveCompingBanner();
+      this._renderLiveVoicingTray(true);
       this._renderNotationSurface();
       this._syncTransportDom();
     }
@@ -137,6 +144,7 @@ export class PracticePlayerView {
       this._renderViewBar();
       this._renderStudyDrawer();
       this._renderLiveCompingBanner();
+      this._renderLiveVoicingTray(true);
       this._renderNotationSurface();
       this._syncTransportDom();
     }
@@ -198,6 +206,12 @@ export class PracticePlayerView {
       'aria-live': 'polite',
       'aria-label': 'Play-along y acompañamiento en vivo'
     });
+    this._liveDiagramTrayEl = el('div', {
+      className: 'live-voicing-tray',
+      style: 'display:none',
+      'aria-live': 'polite',
+      'aria-label': 'Digitación en vivo con economía de movimiento'
+    });
     this._countInEl = el('div', { className: 'count-in-overlay', style: 'display:none', 'aria-live': 'assertive' });
     this._scoreEl = el('div', { className: 'score-surface', 'aria-label': 'Partitura en pentagrama' });
     this._harmonyEl = el('div', { className: 'score-surface score-surface--panel', style: 'display:none', 'aria-label': 'Diagramas de acordes de la progresión' });
@@ -218,6 +232,7 @@ export class PracticePlayerView {
       this._studyDrawer,
       this._annotationsBar,
       this._liveCompingEl,
+      this._liveDiagramTrayEl,
       scoreWrap
     ]);
 
@@ -294,7 +309,9 @@ export class PracticePlayerView {
       this._vm.viewMode.subscribe(() => {
         this._renderViewBar();
         this._renderAnnotationsBar();
+        this._renderLiveCompingBanner();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.showLeftHand.subscribe(() => this._renderAnnotationsBar()),
       this._vm.showRightHand.subscribe(() => this._renderAnnotationsBar()),
@@ -311,12 +328,16 @@ export class PracticePlayerView {
       this._vm.countInStatus.subscribe((st) => this._renderCountIn(st)),
       this._vm.activeNoteEvents.subscribe((events) => this._highlightActiveNotes(events)),
       this._vm.activeMeasure.subscribe((m) => this._highlightActiveChartBar(m)),
-      this._vm.activeChordStepIndex.subscribe((idx) => this._highlightActiveHarmonyStep(idx)),
+      this._vm.activeChordStepIndex.subscribe((idx) => {
+        this._highlightActiveHarmonyStep(idx);
+        this._renderLiveVoicingTray();
+      }),
       this._vm.harmonySteps.subscribe(() => {
         this._renderViewBar();
         this._renderStudyDrawer();
         this._renderLiveCompingBanner();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.voicingInstrument.subscribe(() => {
         this._previewedStepVar.clear();
@@ -324,16 +345,19 @@ export class PracticePlayerView {
         this._renderStudyDrawer();
         this._renderLiveCompingBanner();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.fingeringDesignId.subscribe(() => {
         this._renderStudyDrawer();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.compingPattern.subscribe(() => {
         this._renderViewBar();
         this._renderStudyDrawer();
         this._renderLiveCompingBanner();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.compingFeel.subscribe(() => {
         this._previewedStepVar.clear();
@@ -341,11 +365,13 @@ export class PracticePlayerView {
         this._renderStudyDrawer();
         this._renderLiveCompingBanner();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.chorusPlan.subscribe(() => {
         this._previewedStepVar.clear();
         this._renderLiveCompingBanner();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.activeScoreLayer.subscribe(() => {
         this._renderViewBar();
@@ -353,10 +379,25 @@ export class PracticePlayerView {
         this._renderLiveCompingBanner();
         this._renderAnnotationsBar();
         this._renderNotationSurface();
+        this._renderLiveVoicingTray(true);
       }),
       this._vm.lockChorusVariation.subscribe(() => this._renderLiveCompingBanner()),
-      this._vm.liveCompingEvent.subscribe(() => this._renderLiveCompingBanner()),
-      this._vm.isPlaying.subscribe(() => this._renderLiveCompingBanner()),
+      this._vm.showLiveDiagramInStaff.subscribe(() => {
+        this._renderLiveCompingBanner();
+        this._renderLiveVoicingTray(true);
+      }),
+      this._vm.liveCompingEvent.subscribe(() => {
+        this._renderLiveCompingBanner();
+        this._syncLiveVariationOnActiveCard();
+        this._renderLiveVoicingTray();
+      }),
+      this._vm.isPlaying.subscribe(() => {
+        this._renderLiveCompingBanner();
+        if (!this._vm.isPlaying.value) {
+          this._syncLiveVariationOnActiveCard();
+          this._renderLiveVoicingTray(true);
+        }
+      }),
       this._vm.chordsEnabled.subscribe(() => {
         this._renderLiveCompingBanner();
         this._renderNotationSurface();
@@ -1133,7 +1174,12 @@ export class PracticePlayerView {
         ]),
         el('span', { className: `m3-badge ${isVar ? 'm3-badge--primary' : ''}` }, [
           liveEv.techniqueLabel || 'Base'
-        ])
+        ]),
+        isVar && liveEv.motionHint
+          ? el('span', { className: 'm3-badge', title: 'Economía de movimiento respecto de la posición base' }, [
+              liveEv.motionHint
+            ])
+          : null
       );
     } else {
       this._liveCompingEl.classList.remove('live-comping-bar--variation');
@@ -1243,6 +1289,23 @@ export class PracticePlayerView {
         );
       }
       if (feel !== 'fijo') {
+        if (!this._isDiagramStripVisible()) {
+          const showLiveTray = this._vm.showLiveDiagramInStaff.value;
+          actionButtons.push(
+            el(
+              'button',
+              {
+                type: 'button',
+                className: 'm3-chip m3-chip--compact',
+                ripple: true,
+                'aria-pressed': String(showLiveTray),
+                title: 'Mostrar u ocultar el diagrama de digitación en vivo (usar con precaución al leer pentagrama)',
+                onClick: () => this._vm.toggleLiveDiagramInStaff()
+              },
+              [showLiveTray ? 'Digitación ON' : 'Digitación en vivo']
+            )
+          );
+        }
         actionButtons.push(
           el(
             'button',
@@ -1288,6 +1351,323 @@ export class PracticePlayerView {
       el('div', { className: 'live-comping-bar__status' }, statusNodes),
       el('div', { className: 'live-comping-bar__actions' }, [...playAlongChips, ...actionButtons])
     );
+  }
+
+  /**
+   * Indica si la tira completa de diagramas (`_harmonyEl`) está actualmente visible en la vista elegida.
+   * @returns {boolean} True en Diagramas o Mixto (o harmony por defecto).
+   */
+  _isDiagramStripVisible() {
+    const pr = this._vm.practice.value;
+    if (!pr) return false;
+    const mode = this._vm.viewMode.value;
+    const isHarmonyOnly = pr.type === 'harmony';
+    const hasSteps = this._vm.harmonySteps.value.length > 0;
+    return (
+      (isHarmonyOnly && mode !== 'cifrado' && mode !== 'pentagrama') ||
+      mode === 'diagramas' ||
+      (hasSteps && mode === 'mixto')
+    );
+  }
+
+  /**
+   * Renderiza la bandeja compacta opcional de digitación en vivo cuando el alumno está en
+   * Pentagrama o Cifrado y activó el apoyo «Digitación en vivo» en modos Orgánico / Vivo.
+   * Incluye un recordatorio pedagógico para usar el diagrama con precaución y no depender de él al leer.
+   */
+  _renderLiveVoicingTray(force = false) {
+    if (!this._liveDiagramTrayEl) return;
+    const pr = this._vm.practice.value;
+    const steps = this._vm.harmonySteps.value || [];
+    const feel = this._vm.compingFeel.value;
+    const isWalking = this._vm.activeScoreLayer.value === 'walking';
+    const shouldShow =
+      Boolean(pr && steps.length > 0) &&
+      !isWalking &&
+      feel !== 'fijo' &&
+      !this._isDiagramStripVisible() &&
+      this._vm.showLiveDiagramInStaff.value;
+
+    if (!shouldShow) {
+      this._liveDiagramTrayEl.style.display = 'none';
+      this._liveDiagramTrayEl.innerHTML = '';
+      this._lastLiveTraySig = '';
+      return;
+    }
+
+    const liveEv = this._vm.liveCompingEvent.value;
+    const activeIdx = this._vm.activeChordStepIndex.value;
+    const stepIdx = Number.isInteger(liveEv?.stepIndex) ? liveEv.stepIndex : (activeIdx >= 0 ? activeIdx : 0);
+    const step = steps[stepIdx] || steps[0];
+    const vInst = normalizeVoicingInstrument(this._vm.voicingInstrument.value);
+    const isPiano = vInst === 'piano';
+    const tuning = isPiano ? null : getTuningForVoicingInstrument(vInst);
+    const notation = this._appVm.settings.value.chordNotation;
+    const labelMode = this._appVm.settings.value.chordLabelMode || 'fingers';
+    const leftHanded = Boolean(this._appVm.settings.value.leftHanded);
+
+    const isVar = Boolean(liveEv?.isVariation);
+    let displayVoicing = liveEv?.voicing || null;
+    let motionHint = liveEv?.motionHint || '';
+    if (!displayVoicing && isVar && liveEv?.displaySymbol) {
+      const resolved = this._vm.resolveVariationVoicingInfo(liveEv.displaySymbol, {
+        stepIndex: stepIdx,
+        variant: liveEv.variant || (liveEv.isAnticipation ? 'anticipation' : 'base')
+      });
+      displayVoicing = resolved?.voicing || null;
+      motionHint = motionHint || resolved?.motionHint || '';
+    }
+    if (!displayVoicing) {
+      displayVoicing = step?.voicing || null;
+    }
+
+    const displaySymbol = liveEv?.displaySymbol || step?.chord || 'C';
+    const baseSymbol = liveEv?.baseSymbol || step?.chord || displaySymbol;
+    const techniqueLabel = liveEv?.techniqueLabel || 'Posición base';
+    const voicingKey = displayVoicing?.id || (displayVoicing?.frets ? displayVoicing.frets.join(',') : 'none');
+    const sig = `${vInst}|${notation}|${labelMode}|${leftHanded}|${displaySymbol}|${baseSymbol}|${isVar}|${techniqueLabel}|${motionHint}|${voicingKey}|${this._vm.viewMode.value}`;
+    if (!force && sig === this._lastLiveTraySig) return;
+    this._lastLiveTraySig = sig;
+
+    this._liveDiagramTrayEl.style.display = 'flex';
+    this._liveDiagramTrayEl.classList.toggle('live-voicing-tray--variation', isVar);
+    this._liveDiagramTrayEl.innerHTML = '';
+
+    const isStaffMode = this._vm.viewMode.value === 'pentagrama';
+    const cautionText = isStaffMode
+      ? 'Usalo con precaución: priorizá la lectura del pentagrama y el oído; consultá la digitación solo para confirmar posiciones económicas.'
+      : 'Apoyo con economía de movimiento: tocá el diagrama para escucharlo o usá «Fijar» para estudiar el enlace despacio.';
+
+    const playCurrentVoicing = () => {
+      if (displayVoicing) {
+        const midis = isPiano
+          ? (typeof displayVoicing.getMidiNotes === 'function' ? displayVoicing.getMidiNotes() : displayVoicing.midis || [])
+          : (typeof displayVoicing.getMidiNotes === 'function' ? displayVoicing.getMidiNotes(tuning) : []);
+        if (midis.length > 0) {
+          this._vm.playPreviewMidis(midis);
+          return;
+        }
+      }
+      if (liveEv?.midis?.length) this._vm.playPreviewMidis(liveEv.midis);
+      else if (step) this._vm.playStepVoicing(step);
+    };
+
+    const diagramBox = el('div', { className: 'live-voicing-tray__diagram' }, [
+      displayVoicing
+        ? renderVoicingDiagram(displayVoicing, {
+            tuning,
+            notation,
+            size: 'sm',
+            labelMode,
+            leftHanded,
+            isPiano,
+            showTitle: false,
+            onPlay: playCurrentVoicing
+          })
+        : el('span', { className: 'm3-label' }, ['Sin diagrama'])
+    ]);
+
+    const infoBox = el('div', { className: 'live-voicing-tray__info' }, [
+      el('div', { className: 'live-voicing-tray__head' }, [
+        isVar
+          ? el('span', { className: 'live-comping-bar__meta' }, [
+              'Base ',
+              el('strong', {}, [createChordSymbolElement(baseSymbol, notation)]),
+              ' →'
+            ])
+          : null,
+        el('strong', { className: 'live-comping-bar__chord' }, [createChordSymbolElement(displaySymbol, notation)]),
+        el('span', { className: `m3-badge ${isVar ? 'm3-badge--primary' : ''}` }, [techniqueLabel]),
+        motionHint
+          ? el('span', { className: 'm3-badge', title: 'Movimiento sugerido desde la posición base' }, [motionHint])
+          : null
+      ]),
+      el('p', { className: 'live-voicing-tray__caution' }, [
+        el('strong', {}, ['Precaución: ']),
+        cautionText
+      ])
+    ]);
+
+    const closeBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: 'm3-btn m3-btn--compact m3-btn--text',
+        title: 'Ocultar apoyo de digitación en vivo',
+        onClick: () => this._vm.toggleLiveDiagramInStaff()
+      },
+      ['Ocultar']
+    );
+
+    this._liveDiagramTrayEl.append(diagramBox, infoBox, closeBtn);
+  }
+
+  /**
+   * Actualiza in-place el diagrama de la tarjeta activa dentro de la vista Diagramas / Mixto
+   * cuando suena un acorde agregado en Orgánico o Vivo, sin reconstruir toda la tira ni perder scroll.
+   */
+  _syncLiveVariationOnActiveCard() {
+    if (!this._harmonyEl || this._harmonyEl.style.display === 'none') return;
+    const feel = this._vm.compingFeel.value;
+    const isWalking = this._vm.activeScoreLayer.value === 'walking';
+    const steps = this._vm.harmonySteps.value || [];
+    const liveEv = this._vm.liveCompingEvent.value;
+
+    // Si se detuvo la reproducción, volvió a modo Fijo o está en Walking: restaura cualquier tarjeta en vivo
+    if (!liveEv || feel === 'fijo' || isWalking) {
+      if (this._liveCardOverrideStepIdx !== null) {
+        const prevCard = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${this._liveCardOverrideStepIdx}"]`);
+        if (prevCard) this._restoreHarmonyCardToBase(prevCard, this._liveCardOverrideStepIdx);
+        this._liveCardOverrideStepIdx = null;
+        this._lastLiveCardSig = '';
+      }
+      return;
+    }
+
+    const activeIdx = this._vm.activeChordStepIndex.value;
+    const stepIdx = Number.isInteger(liveEv.stepIndex) ? liveEv.stepIndex : activeIdx;
+    if (stepIdx < 0 || !steps[stepIdx]) return;
+
+    // Si cambió el paso, restaura primero la tarjeta anterior
+    if (this._liveCardOverrideStepIdx !== null && this._liveCardOverrideStepIdx !== stepIdx) {
+      const prevCard = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${this._liveCardOverrideStepIdx}"]`);
+      if (prevCard) this._restoreHarmonyCardToBase(prevCard, this._liveCardOverrideStepIdx);
+      this._liveCardOverrideStepIdx = null;
+      this._lastLiveCardSig = '';
+    }
+
+    const card = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${stepIdx}"]`);
+    if (!card) return;
+
+    if (!liveEv.isVariation) {
+      if (this._liveCardOverrideStepIdx === stepIdx) {
+        this._restoreHarmonyCardToBase(card, stepIdx);
+        this._liveCardOverrideStepIdx = null;
+        this._lastLiveCardSig = '';
+      }
+      return;
+    }
+
+    const vInst = normalizeVoicingInstrument(this._vm.voicingInstrument.value);
+    const isPiano = vInst === 'piano';
+    const tuning = isPiano ? null : getTuningForVoicingInstrument(vInst);
+    const notation = this._appVm.settings.value.chordNotation;
+    const labelMode = this._appVm.settings.value.chordLabelMode || 'fingers';
+    const leftHanded = Boolean(this._appVm.settings.value.leftHanded);
+
+    let liveVoicing = liveEv.voicing || null;
+    let motionHint = liveEv.motionHint || '';
+    if (!liveVoicing && liveEv.displaySymbol) {
+      const info = this._vm.resolveVariationVoicingInfo(liveEv.displaySymbol, {
+        stepIndex: stepIdx,
+        variant: liveEv.variant || (liveEv.isAnticipation ? 'anticipation' : 'base')
+      });
+      liveVoicing = info?.voicing || null;
+      motionHint = motionHint || info?.motionHint || '';
+    }
+    if (!liveVoicing) return;
+
+    const voicingKey = liveVoicing.id || (liveVoicing.frets ? liveVoicing.frets.join(',') : 'v');
+    const sig = `${stepIdx}|${liveEv.displaySymbol}|${liveEv.techniqueLabel}|${motionHint}|${voicingKey}`;
+    if (sig === this._lastLiveCardSig) return;
+    this._lastLiveCardSig = sig;
+    this._liveCardOverrideStepIdx = stepIdx;
+
+    card.classList.add('harmony-step-card--live-var');
+
+    const titleEl = card.querySelector('.harmony-step-card__title');
+    if (titleEl) {
+      titleEl.replaceChildren(createChordSymbolElement(liveEv.displaySymbol, notation));
+    }
+
+    const diagHost = card.querySelector('.harmony-step-card__diagram');
+    if (diagHost) {
+      diagHost.replaceChildren(
+        renderVoicingDiagram(liveVoicing, {
+          tuning,
+          notation,
+          size: 'sm',
+          labelMode,
+          leftHanded,
+          isPiano,
+          showTitle: false,
+          onPlay: () => {
+            const midis = isPiano
+              ? (typeof liveVoicing.getMidiNotes === 'function' ? liveVoicing.getMidiNotes() : liveEv.midis || [])
+              : (typeof liveVoicing.getMidiNotes === 'function' ? liveVoicing.getMidiNotes(tuning) : liveEv.midis || []);
+            if (midis.length > 0) this._vm.playPreviewMidis(midis);
+          }
+        })
+      );
+    }
+
+    const motionEl = card.querySelector('.harmony-step-card__motion');
+    if (motionEl) {
+      motionEl.textContent = [liveEv.techniqueLabel, motionHint].filter(Boolean).join(' · ');
+    }
+
+    // Resalta el chip correspondiente dentro de la tarjeta
+    const chips = card.querySelectorAll('.harmony-var-chip');
+    chips.forEach((chip) => {
+      const match =
+        chip.dataset.varSymbol === liveEv.displaySymbol &&
+        (chip.dataset.varAnt === 'true') === Boolean(liveEv.isAnticipation);
+      chip.classList.toggle('harmony-var-chip--live', match);
+    });
+  }
+
+  /**
+   * Restaura una tarjeta de diagrama a su acorde base (o previsualización manual si el usuario la dejó abierta).
+   */
+  _restoreHarmonyCardToBase(card, stepIdx) {
+    const steps = this._vm.harmonySteps.value || [];
+    const step = steps[stepIdx];
+    if (!card || !step) return;
+
+    const vInst = normalizeVoicingInstrument(this._vm.voicingInstrument.value);
+    const isPiano = vInst === 'piano';
+    const tuning = isPiano ? null : getTuningForVoicingInstrument(vInst);
+    const notation = this._appVm.settings.value.chordNotation;
+    const labelMode = this._appVm.settings.value.chordLabelMode || 'fingers';
+    const leftHanded = Boolean(this._appVm.settings.value.leftHanded);
+    const activePreviewVar = this._previewedStepVar.get(stepIdx) || null;
+    const displayVoicing = activePreviewVar?.voicing || step.voicing;
+    const displayChord = activePreviewVar?.displaySymbol || step.chord;
+
+    card.classList.remove('harmony-step-card--live-var');
+
+    const titleEl = card.querySelector('.harmony-step-card__title');
+    if (titleEl) {
+      titleEl.replaceChildren(createChordSymbolElement(displayChord, notation));
+    }
+
+    const diagHost = card.querySelector('.harmony-step-card__diagram');
+    if (diagHost && displayVoicing) {
+      diagHost.replaceChildren(
+        renderVoicingDiagram(displayVoicing, {
+          tuning,
+          notation,
+          size: 'sm',
+          labelMode,
+          leftHanded,
+          isPiano,
+          showTitle: false,
+          onPlay: () => {
+            if (activePreviewVar?.midis?.length) this._vm.playPreviewMidis(activePreviewVar.midis);
+            else this._vm.playStepVoicing(step);
+          }
+        })
+      );
+    }
+
+    const motionEl = card.querySelector('.harmony-step-card__motion');
+    if (motionEl) {
+      motionEl.textContent = activePreviewVar
+        ? [activePreviewVar.techniqueLabel, activePreviewVar.motionHint].filter(Boolean).join(' · ')
+        : '';
+    }
+
+    card.querySelectorAll('.harmony-var-chip--live').forEach((chip) => chip.classList.remove('harmony-var-chip--live'));
   }
 
   /**
@@ -1419,6 +1799,9 @@ export class PracticePlayerView {
         const activePreviewVar = this._previewedStepVar.get(idx) || null;
         const displayVoicing = activePreviewVar?.voicing || step.voicing;
         const displayChord = activePreviewVar?.displaySymbol || step.chord;
+        const previewMotionText = activePreviewVar
+          ? [activePreviewVar.techniqueLabel, activePreviewVar.motionHint].filter(Boolean).join(' · ')
+          : '';
 
         return el(
           'div',
@@ -1430,7 +1813,7 @@ export class PracticePlayerView {
             el('div', { className: 'player-toolbar', style: 'margin-bottom:4px; width:100%' }, [
               el('div', { style: 'display:flex; align-items:center; gap:4px' }, [
                 step.section ? el('span', { className: 'm3-badge m3-badge--primary', style: 'padding:1px 6px' }, [step.section]) : null,
-                el('strong', {}, [createChordSymbolElement(displayChord, notation)]),
+                el('strong', { className: 'harmony-step-card__title' }, [createChordSymbolElement(displayChord, notation)]),
                 activePreviewVar
                   ? el(
                       'button',
@@ -1450,25 +1833,37 @@ export class PracticePlayerView {
               ]),
               el('span', { className: 'm3-label', title: `${barsNum} compás(es)` }, [barRangeLabel])
             ]),
-            displayVoicing
-              ? renderVoicingDiagram(displayVoicing, {
-                  tuning,
-                  notation,
-                  size: 'sm',
-                  labelMode,
-                  leftHanded,
-                  isPiano,
-                  showTitle: false,
-                  onPlay: () => {
-                    if (activePreviewVar?.midis?.length) this._vm.playPreviewMidis(activePreviewVar.midis);
-                    else this._vm.playStepVoicing(step);
-                  }
-                })
-              : el('button', {
-                  type: 'button',
-                  className: 'm3-btn m3-btn--compact m3-btn--tonal',
-                  onClick: () => this._vm.playStepVoicing(step)
-                }, [createChordSymbolElement(step.chord, notation)]),
+            el('div', { className: 'harmony-step-card__diagram' }, [
+              displayVoicing
+                ? renderVoicingDiagram(displayVoicing, {
+                    tuning,
+                    notation,
+                    size: 'sm',
+                    labelMode,
+                    leftHanded,
+                    isPiano,
+                    showTitle: false,
+                    onPlay: () => {
+                      if (activePreviewVar?.voicing) {
+                        const vMidis = isPiano
+                          ? (typeof activePreviewVar.voicing.getMidiNotes === 'function' ? activePreviewVar.voicing.getMidiNotes() : activePreviewVar.midis)
+                          : (typeof activePreviewVar.voicing.getMidiNotes === 'function' ? activePreviewVar.voicing.getMidiNotes(tuning) : activePreviewVar.midis);
+                        if (vMidis?.length) {
+                          this._vm.playPreviewMidis(vMidis);
+                          return;
+                        }
+                      }
+                      if (activePreviewVar?.midis?.length) this._vm.playPreviewMidis(activePreviewVar.midis);
+                      else this._vm.playStepVoicing(step);
+                    }
+                  })
+                : el('button', {
+                    type: 'button',
+                    className: 'm3-btn m3-btn--compact m3-btn--tonal',
+                    onClick: () => this._vm.playStepVoicing(step)
+                  }, [createChordSymbolElement(step.chord, notation)])
+            ]),
+            el('div', { className: 'harmony-step-card__motion' }, [previewMotionText]),
             stepVars.length > 0
               ? el(
                   'div',
@@ -1477,23 +1872,46 @@ export class PracticePlayerView {
                     'aria-label': 'Variaciones activas en este paso'
                   },
                   stepVars.map((v) => {
-                    const isPreviewed = activePreviewVar?.displaySymbol === v.displaySymbol;
+                    const isPreviewed =
+                      activePreviewVar?.displaySymbol === v.displaySymbol &&
+                      Boolean(activePreviewVar?.isAnticipation) === Boolean(v.isAnticipation);
                     const measureTag = v.measure ? `c.${v.measure} ` : '';
+                    const hintSuffix = v.motionHint ? ` · ${v.motionHint}` : '';
                     return el(
                       'button',
                       {
                         type: 'button',
                         className: `harmony-var-chip ${v.isAnticipation ? 'harmony-var-chip--ant' : ''} ${isPreviewed ? 'harmony-var-chip--active' : ''}`.trim(),
+                        dataset: {
+                          varSymbol: v.displaySymbol,
+                          varAnt: String(Boolean(v.isAnticipation))
+                        },
                         'aria-pressed': String(isPreviewed),
-                        title: `${v.techniqueLabel}${v.measure ? ` (compás ${v.measure})` : ''} — Tocá para escuchar y ver su diagrama`,
+                        title: `${v.techniqueLabel}${hintSuffix}${v.measure ? ` (compás ${v.measure})` : ''} — Tocá para escuchar y ver su digitación económica`,
                         onClick: (e) => {
                           e.stopPropagation();
-                          this._vm.playPreviewMidis(v.midis);
+                          const resolvedInfo = v.voicing
+                            ? { voicing: v.voicing, motionHint: v.motionHint || '' }
+                            : this._vm.resolveVariationVoicingInfo(v.displaySymbol, {
+                                stepIndex: idx,
+                                variant: v.variant || (v.isAnticipation ? 'anticipation' : 'base')
+                              });
+                          const previewVoicing = resolvedInfo?.voicing || null;
+                          const previewMidis = previewVoicing
+                            ? (isPiano
+                                ? (typeof previewVoicing.getMidiNotes === 'function' ? previewVoicing.getMidiNotes() : v.midis)
+                                : (typeof previewVoicing.getMidiNotes === 'function' ? previewVoicing.getMidiNotes(tuning) : v.midis))
+                            : v.midis;
+                          this._vm.playPreviewMidis(previewMidis?.length ? previewMidis : v.midis);
                           if (isPreviewed) {
                             this._previewedStepVar.delete(idx);
                           } else {
-                            const resolved = this._vm.resolveVariationVoicing(v.displaySymbol);
-                            this._previewedStepVar.set(idx, { ...v, voicing: resolved });
+                            this._previewedStepVar.set(idx, {
+                              ...v,
+                              voicing: previewVoicing,
+                              motionHint: resolvedInfo?.motionHint || v.motionHint || '',
+                              midis: previewMidis?.length ? previewMidis : v.midis
+                            });
                           }
                           this._renderHarmonyDiagrams();
                         }

@@ -1199,6 +1199,11 @@ export class AudioSynthService {
           displaySymbol: hit.displaySymbol || chordSymbol,
           techniqueLabel: hit.techniqueLabel || 'Base',
           isVariation: Boolean(hit.isVariation),
+          isAnticipation: Boolean(hit.isAnticipation || hit.tag === 'anticipation'),
+          variant: hit.variant || 'base',
+          stepIndex: hit.stepIndex ?? null,
+          voicing: hit.voicing || null,
+          motionHint: hit.motionHint || '',
           feel,
           midis: hit.midis
         }

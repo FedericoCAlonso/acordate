@@ -471,6 +471,391 @@ export class FingeringDesignService {
   }
 
   /**
+   * Resuelve una digitación físicamente ejecutable con economía de movimiento para un acorde
+   * agregado o variación en vivo (`color9`, `color13`, `bluesNeighbor`, `invUp`, `sideSlipUp`,
+   * `sideSlipDown` o `anticipation`), anclada a la posición actual (`baseVoicing`) y orientada
+   * suavemente hacia el siguiente acorde (`nextVoicing`).
+   *
+   * @param {object} params Parámetros de resolución.
+   * @param {string} params.chordSymbol Símbolo americano de la variación (ej. 'A13', 'D/A', 'Bb7').
+   * @param {object|null} [params.baseVoicing=null] Voicing base del paso actual (Voicing o PianoVoicing).
+   * @param {object|null} [params.nextVoicing=null] Voicing base del paso siguiente (para anticipaciones y enlace).
+   * @param {string} [params.variant='base'] Tipo de variación armónica aplicada.
+   * @param {string} [params.voicingInstrument='guitarra'] Instrumento activo.
+   * @param {string} [params.criterionId='conduccion-minima'] Criterio de diseño activo.
+   * @param {Array<object>} [params.customChords=[]] Acordes propios del usuario.
+   * @returns {{ voicing: object, motionHint: string, fretShift: number, commonTones: number, sharedGrips: number, voiceDistance: number }|null} Resultado anclado o null.
+   */
+  resolveAnchoredVariationVoicing({
+    chordSymbol,
+    baseVoicing = null,
+    nextVoicing = null,
+    variant = 'base',
+    voicingInstrument = 'guitarra',
+    criterionId = 'conduccion-minima',
+    customChords = []
+  }) {
+    if (!chordSymbol) return null;
+    const normInst = normalizeVoicingInstrument(voicingInstrument);
+    const isAnticipation = variant === 'anticipation';
+
+    // 0) Anticipación: reutiliza directamente el voicing elegido del paso siguiente (0 movimiento extra)
+    if (isAnticipation && nextVoicing) {
+      if (normInst === 'piano') {
+        const dist = baseVoicing ? this._pianoVoiceDistance(baseVoicing, nextVoicing) : 0;
+        const common = baseVoicing ? this._pianoCommonTones(baseVoicing, nextVoicing) : 0;
+        return {
+          voicing: nextVoicing,
+          motionHint: 'Anticipa el siguiente',
+          fretShift: 0,
+          commonTones: common,
+          sharedGrips: 0,
+          voiceDistance: dist
+        };
+      }
+      const tuning = getTuningForVoicingInstrument(normInst);
+      const m = baseVoicing ? this._measureTransition(baseVoicing, nextVoicing, tuning) : null;
+      return {
+        voicing: nextVoicing,
+        motionHint: 'Anticipa el siguiente',
+        fretShift: m ? Math.round(m.fretShift * 10) / 10 : 0,
+        commonTones: m ? m.commonTones : 0,
+        sharedGrips: baseVoicing ? this._countSharedGrips(baseVoicing, nextVoicing) : 0,
+        voiceDistance: m ? m.voiceDistance : 0
+      };
+    }
+
+    // 1) Piano: conducción de voces anclada al voicing actual respetando estilo (cerrado / shell / rootless)
+    if (normInst === 'piano') {
+      return this._resolveAnchoredPianoVariation({
+        chordSymbol,
+        baseVoicing,
+        nextVoicing,
+        variant,
+        criterionId
+      });
+    }
+
+    // 2) Instrumentos con trastes (Guitarra, Guitarra clásica, Bajo 4c/5c)
+    const tuning = getTuningForVoicingInstrument(normInst);
+    const isBass = tuning.instrument === 'bass';
+    const maxAllowedFret = isBass ? 18 : 15;
+
+    // 2a) Traslado cromático paralelo ±1 traste si el voicing base es transportable (sin cuerdas al aire)
+    if ((variant === 'sideSlipUp' || variant === 'sideSlipDown') && baseVoicing && Array.isArray(baseVoicing.frets)) {
+      const delta = variant === 'sideSlipUp' ? 1 : -1;
+      const isMovable = baseVoicing.frets.every((f) => f === null || f > 0);
+      if (isMovable) {
+        const shiftedFrets = baseVoicing.frets.map((f) => (f === null ? null : f + delta));
+        const fretted = shiftedFrets.filter((f) => typeof f === 'number');
+        const inBounds = fretted.length >= 2 && fretted.every((f) => f >= 1 && f <= maxAllowedFret);
+        if (inBounds) {
+          const shiftedBarres = (baseVoicing.barres || []).map((b) => ({
+            ...b,
+            fret: b.fret + delta
+          }));
+          const minShifted = Math.min(...fretted);
+          const maxShifted = Math.max(...fretted);
+          const shiftedVoicing = new Voicing({
+            id: `slide-${baseVoicing.id || 'base'}-${delta > 0 ? 'up' : 'dn'}`,
+            chord: chordSymbol,
+            instrument: baseVoicing.instrument || tuning.instrument,
+            frets: shiftedFrets,
+            fingers: Array.isArray(baseVoicing.fingers) ? [...baseVoicing.fingers] : shiftedFrets.map(() => null),
+            barres: shiftedBarres,
+            baseFret: maxShifted > 4 ? minShifted : 1,
+            inversion: baseVoicing.inversion || 0,
+            tags: [...new Set([...(baseVoicing.tags || []), 'cromatica'])],
+            label: delta > 0 ? 'Traslado cromático +1 traste' : 'Traslado cromático −1 traste',
+            suggested: true
+          });
+          return {
+            voicing: shiftedVoicing,
+            motionHint: delta > 0 ? 'Deslizá +1 traste' : 'Deslizá −1 traste',
+            fretShift: 1,
+            commonTones: 0,
+            sharedGrips: 0,
+            voiceDistance: 1
+          };
+        }
+      }
+    }
+
+    // 2b) Reúne candidatos curados + generación local en la ventana exacta del voicing base
+    const pool = [];
+    const seenKeys = new Set();
+    const pushUnique = (v) => {
+      if (!v) return;
+      const inst = v instanceof Voicing ? v : new Voicing(v);
+      if (!Array.isArray(inst.frets) || inst.frets.length !== tuning.stringCount) return;
+      const key = inst.frets.map((f) => (f === null ? 'x' : f)).join('-');
+      if (seenKeys.has(key)) return;
+      seenKeys.add(key);
+      pool.push(inst);
+    };
+
+    const baseCandidates = this.getCandidateVoicingsForChord(chordSymbol, normInst, customChords);
+    for (const c of baseCandidates) pushUnique(c);
+
+    // Búsqueda local alrededor de la zona de la mano izquierda para encontrar digitaciones muy cercanas
+    const baseAvg = baseVoicing ? (this._averagePlayedFret(baseVoicing) ?? 3) : (isBass ? 7 : 3);
+    const localMinFret = Math.max(0, Math.floor(baseAvg) - 3);
+    const localMaxFret = Math.min(isBass ? 17 : 14, Math.ceil(baseAvg) + (variant === 'invUp' ? 6 : 4));
+
+    const stringSets = [];
+    if (baseVoicing && Array.isArray(baseVoicing.frets)) {
+      const used = [];
+      baseVoicing.frets.forEach((f, idx) => {
+        if (f !== null) used.push(idx);
+      });
+      if (used.length >= 2 && used.length <= 4) {
+        stringSets.push(used);
+      } else if (used.length >= 5) {
+        // Subconjuntos ergonómicos de 4 cuerdas dentro de la misma posición
+        stringSets.push(used.slice(0, 4), used.slice(used.length - 4));
+      }
+    }
+    if (isBass) {
+      if (tuning.stringCount === 5) {
+        stringSets.push([1, 3, 4], [2, 3, 4], [1, 2, 3], [1, 4], [2, 4]);
+      } else {
+        stringSets.push([0, 2, 3], [1, 2, 3], [0, 3], [1, 3]);
+      }
+    } else {
+      stringSets.push([0, 2, 3, 4], [1, 2, 3, 4], [2, 3, 4, 5], [1, 2, 3], [2, 3, 4]);
+    }
+
+    const seenSets = new Set();
+    for (const set of stringSets) {
+      const setKey = set.join(',');
+      if (seenSets.has(setKey)) continue;
+      seenSets.add(setKey);
+      try {
+        const localGenerated = this._gen.generate(chordSymbol, {
+          tuning,
+          stringSet: set,
+          minFret: localMinFret,
+          maxFret: Math.max(localMinFret + 4, localMaxFret),
+          maxSpan: 4,
+          allowSkippedStrings: true,
+          allowRootless: isBass && set.length <= 2,
+          limit: 6
+        });
+        for (const g of localGenerated) pushUnique(g);
+      } catch {
+        // Ignora juegos de cuerdas incompatibles con el acorde
+      }
+    }
+
+    if (pool.length === 0) return null;
+
+    // 2c) Evalúa cada candidato por economía de movimiento real respecto de baseVoicing (y hacia nextVoicing)
+    const baseKey = baseVoicing?.frets ? baseVoicing.frets.map((f) => (f === null ? 'x' : f)).join('-') : '';
+    const baseMidis = baseVoicing ? baseVoicing.getMidiNotes(tuning) : [];
+    const baseTopMidi = baseMidis.length > 0 ? baseMidis[baseMidis.length - 1] : 0;
+    const baseMeanMidi = baseMidis.length > 0 ? baseMidis.reduce((s, m) => s + m, 0) / baseMidis.length : 0;
+
+    let best = null;
+    let bestScore = Infinity;
+
+    for (const cand of pool) {
+      const candKey = cand.frets.map((f) => (f === null ? 'x' : f)).join('-');
+      const candMidis = cand.getMidiNotes(tuning);
+      if (candMidis.length === 0) continue;
+
+      const candFretted = cand.frets.filter((f) => typeof f === 'number' && f > 0);
+      const span = candFretted.length >= 2 ? Math.max(...candFretted) - Math.min(...candFretted) : 0;
+      const candAvg = this._averagePlayedFret(cand) ?? 1;
+
+      const mBase = baseVoicing
+        ? this._measureTransition(baseVoicing, cand, tuning)
+        : { voiceDistance: 0, commonTones: 0, fretShift: 0, topMotion: 0, bassJump: 0 };
+      const sharedGrips = baseVoicing ? this._countSharedGrips(baseVoicing, cand) : 0;
+      const mNext = nextVoicing ? this._measureTransition(cand, nextVoicing, tuning) : null;
+      const unary = this._unaryScore(cand, criterionId, normInst, tuning);
+
+      // Penalización ergonómica por estiramiento excesivo o cejilla innecesaria en adorno breve
+      let ergoPenalty = 0;
+      if (span > 4) ergoPenalty += (span - 4) * 14;
+      if (normInst === 'guitarra-clasica' && span > 3) ergoPenalty += 2.5;
+      if ((cand.barres || []).length > 0 && !(baseVoicing?.barres?.length > 0)) {
+        ergoPenalty += 1.4;
+      }
+
+      // En 'invUp' buscamos una inversión genuinamente más aguda cerca de la mano (no repetir la misma forma)
+      let invUpPenalty = 0;
+      if (variant === 'invUp' && baseVoicing) {
+        if (candKey === baseKey) {
+          invUpPenalty += 30;
+        } else {
+          const candTop = candMidis[candMidis.length - 1];
+          const candMean = candMidis.reduce((s, m) => s + m, 0) / candMidis.length;
+          if (candMean <= baseMeanMidi + 0.4 && candTop <= baseTopMidi) {
+            invUpPenalty += 16;
+          }
+          if (candAvg < baseAvg - 1) invUpPenalty += 6;
+        }
+      }
+
+      // Costo combinado: prioriza fuertemente no saltar en el mango y conservar dedos pivote
+      const score =
+        mBase.fretShift * 2.8 +
+        mBase.voiceDistance * 1.35 -
+        sharedGrips * 2.5 -
+        mBase.commonTones * 1.25 +
+        (mNext ? mNext.fretShift * 0.42 + mNext.voiceDistance * 0.2 : 0) +
+        unary * 0.32 +
+        ergoPenalty +
+        invUpPenalty;
+
+      if (score < bestScore) {
+        bestScore = score;
+        best = { cand, mBase, sharedGrips, candAvg };
+      }
+    }
+
+    if (!best) return null;
+
+    const deltaFrets = baseVoicing ? Math.round(best.candAvg - baseAvg) : 0;
+    let motionHint = 'Misma zona';
+    if (!baseVoicing) {
+      motionHint = best.cand.getPositionLabel();
+    } else if (variant === 'invUp' && deltaFrets >= 0 && deltaFrets <= 4) {
+      motionHint = deltaFrets === 0 ? 'Inversión misma zona' : `Inversión +${deltaFrets} traste${deltaFrets === 1 ? '' : 's'}`;
+    } else if (best.sharedGrips >= 2 && Math.abs(deltaFrets) <= 1) {
+      motionHint = 'Misma posición';
+    } else if (deltaFrets === 0) {
+      motionHint = best.sharedGrips >= 1 ? 'Misma posición' : 'Misma zona';
+    } else if (Math.abs(deltaFrets) <= 2) {
+      motionHint = `${deltaFrets > 0 ? '+' : '−'}${Math.abs(deltaFrets)} traste${Math.abs(deltaFrets) === 1 ? '' : 's'}`;
+    } else {
+      motionHint = `Traslado ${deltaFrets > 0 ? '+' : '−'}${Math.abs(deltaFrets)} trastes`;
+    }
+
+    return {
+      voicing: best.cand,
+      motionHint,
+      fretShift: Math.round(best.mBase.fretShift * 10) / 10,
+      commonTones: best.mBase.commonTones,
+      sharedGrips: best.sharedGrips,
+      voiceDistance: best.mBase.voiceDistance
+    };
+  }
+
+  /**
+   * Resuelve una variación anclada para Piano minimizando el movimiento de voces y manteniendo
+   * la familia textural del criterio activo (cerrado, shell/drop2 o rootless).
+   */
+  _resolveAnchoredPianoVariation({ chordSymbol, baseVoicing, nextVoicing, variant, criterionId }) {
+    let all = [];
+    try {
+      all = generatePianoVoicings(chordSymbol);
+    } catch {
+      return null;
+    }
+    if (all.length === 0) return null;
+
+    const criterion = FINGERING_DESIGN_CRITERIA[criterionId] || FINGERING_DESIGN_CRITERIA['piano-enlazado'];
+    const style = criterion?.pianoStyle || 'todos';
+    let filtered = all;
+    if (style === 'shell') {
+      const f = all.filter((v) => v.family === 'shell' || v.family === 'drop2');
+      if (f.length > 0) filtered = f;
+    } else if (style === 'rootless') {
+      const f = all.filter((v) => v.family === 'rootless' || v.family === 'shell');
+      if (f.length > 0) filtered = f;
+    } else if (style === 'cerrado') {
+      const f = all.filter((v) => v.family === 'fundamental' || v.family === 'inversion');
+      if (f.length > 0) filtered = f;
+    }
+
+    const baseMain = baseVoicing ? this._pianoMainVoices(baseVoicing) : [];
+    const baseMean = baseMain.length > 0 ? baseMain.reduce((s, m) => s + m, 0) / baseMain.length : 64;
+    const baseTop = baseMain.length > 0 ? baseMain[baseMain.length - 1] : 72;
+
+    let best = null;
+    let bestScore = Infinity;
+
+    for (const cand of filtered) {
+      const candMain = this._pianoMainVoices(cand);
+      const candMean = candMain.length > 0 ? candMain.reduce((s, m) => s + m, 0) / candMain.length : 64;
+      const candTop = candMain.length > 0 ? candMain[candMain.length - 1] : 72;
+
+      const distBase = baseVoicing ? this._pianoVoiceDistance(baseVoicing, cand) : 0;
+      const common = baseVoicing ? this._pianoCommonTones(baseVoicing, cand) : 0;
+      const distNext = nextVoicing ? this._pianoVoiceDistance(cand, nextVoicing) : 0;
+      const familyPenalty =
+        baseVoicing && (baseVoicing.family === 'rootless') !== (cand.family === 'rootless') ? 5 : 0;
+
+      let variantPenalty = 0;
+      if (variant === 'invUp' && baseVoicing) {
+        if (cand.id === baseVoicing.id) variantPenalty += 25;
+        else if (candMean <= baseMean + 0.5 && candTop <= baseTop) variantPenalty += 12;
+      }
+
+      const score = distBase * 1.4 - common * 1.5 + distNext * 0.25 + familyPenalty + variantPenalty;
+      if (score < bestScore) {
+        bestScore = score;
+        best = { cand, distBase, common, meanDelta: candMean - baseMean };
+      }
+    }
+
+    if (!best) return null;
+    let motionHint = 'Enlace cercano';
+    if (variant === 'sideSlipUp') motionHint = 'Deslizá +½ tono';
+    else if (variant === 'sideSlipDown') motionHint = 'Deslizá −½ tono';
+    else if (variant === 'invUp' && best.meanDelta > 0.5) motionHint = 'Inversión más aguda';
+    else if (best.common >= 2) motionHint = 'Misma zona (notas comunes)';
+    else if (best.distBase <= 3) motionHint = 'Mínimo movimiento';
+
+    return {
+      voicing: best.cand,
+      motionHint,
+      fretShift: 0,
+      commonTones: best.common,
+      sharedGrips: 0,
+      voiceDistance: best.distBase
+    };
+  }
+
+  _pianoMainVoices(v) {
+    if (!v) return [];
+    if (Array.isArray(v.rhMidis) && v.rhMidis.length >= 2) return v.rhMidis;
+    if (Array.isArray(v.lhMidis) && v.lhMidis.length >= 2) return v.lhMidis;
+    return Array.isArray(v.midis) ? v.midis : [];
+  }
+
+  _pianoVoiceDistance(a, b) {
+    const va = this._pianoMainVoices(a);
+    const vb = this._pianoMainVoices(b);
+    if (va.length === 0 || vb.length === 0) return 0;
+    const len = Math.max(va.length, vb.length);
+    let cost = 0;
+    for (let k = 0; k < len; k++) {
+      const na = va[Math.min(k, va.length - 1)];
+      const nb = vb[Math.min(k, vb.length - 1)];
+      cost += Math.abs(nb - na);
+    }
+    return Math.round((cost / len) * 10) / 10;
+  }
+
+  _pianoCommonTones(a, b) {
+    const setA = new Set(this._pianoMainVoices(a));
+    return this._pianoMainVoices(b).filter((m) => setA.has(m)).length;
+  }
+
+  /** Cuenta cuántas cuerdas mantienen exactamente el mismo traste (dedos pivote reales). */
+  _countSharedGrips(a, b) {
+    if (!a?.frets || !b?.frets) return 0;
+    const len = Math.min(a.frets.length, b.frets.length);
+    let shared = 0;
+    for (let i = 0; i < len; i++) {
+      if (a.frets[i] !== null && a.frets[i] === b.frets[i]) shared++;
+    }
+    return shared;
+  }
+
+  /**
    * Calcula y compara todos los criterios de diseño disponibles para una misma progresión e instrumento.
    * @param {object} params Parámetros ({ steps, voicingInstrument, customChords }).
    * @returns {Array<object>} Lista de planes diseñados listos para comparar lado a lado.

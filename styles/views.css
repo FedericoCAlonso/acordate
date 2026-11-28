@@ -3523,6 +3523,98 @@
   font-weight: 600;
 }
 
+.harmony-var-chip--live {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+}
+
+.harmony-step-card--live-var {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+}
+
+.harmony-step-card__diagram {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 112px;
+}
+
+.harmony-step-card__motion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 70%, transparent);
+  border-radius: 999px;
+  padding: 2px 8px;
+  min-height: 20px;
+  text-align: center;
+  max-width: 100%;
+}
+
+.harmony-step-card__motion:empty {
+  display: none;
+}
+
+/* Bandeja opcional de digitación en vivo sobre Pentagrama y Cifrado (apoyo con precaución pedagógica) */
+.live-voicing-tray {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.live-voicing-tray--variation {
+  border-color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 34%, var(--md-sys-color-surface-container-low));
+}
+
+.live-voicing-tray__diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.live-voicing-tray__info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.live-voicing-tray__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.live-voicing-tray__caution {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.live-voicing-tray__caution strong {
+  color: var(--md-sys-color-on-surface);
+}
+
 /* Cajón consolidado de Estudio (Acompañamiento + Digitación + Walking) */
 .study-drawer {
   display: flex;

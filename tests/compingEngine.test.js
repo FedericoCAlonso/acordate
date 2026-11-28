@@ -16,9 +16,13 @@ import {
 } from '../src/services/CompingEngineService.js';
 import { validateAbcInstrumentRange, validateAbcMeasures } from '../src/services/AbcService.js';
 import { AudioSynthService } from '../src/services/AudioSynthService.js';
+import { FingeringDesignService, getTuningForVoicingInstrument } from '../src/services/FingeringDesignService.js';
+import { generatePianoVoicings } from '../src/services/PianoVoicingService.js';
 import { PlayerMixerViewModel } from '../src/viewmodels/player/PlayerMixerViewModel.js';
 import { PlayerTransportViewModel } from '../src/viewmodels/player/PlayerTransportViewModel.js';
+import { PracticePlayerViewModel } from '../src/viewmodels/PracticePlayerViewModel.js';
 import { Practice } from '../src/models/Practice.js';
+import { Voicing } from '../src/models/Voicing.js';
 
 /** Generador determinista LCG para pruebas reproducibles sin flakiness. */
 function makeSeededRng(seed = 42) {
@@ -312,4 +316,230 @@ test('CompingEngineService: planChorusComping + buildChorusAbcScore (Piano, Guit
   assert.equal(audio._chorusPlan, plan);
   audio.setChorusPlan(null);
   assert.equal(audio._chorusPlan, null);
+});
+
+test('FingeringDesignService: resolveAnchoredVariationVoicing prioriza economía de movimiento en Guitarra, Bajo y Piano', () => {
+  const designer = new FingeringDesignService();
+  const guitarTuning = getTuningForVoicingInstrument('guitarra');
+
+  // Guitarra: voicing móvil G7 en traste 3 (3-x-3-4-3-x) y próximo acorde C7 en traste 3 (x-3-2-3-1-x)
+  const g7Base = new Voicing({
+    id: 'test-g7-shell',
+    chord: 'G7',
+    instrument: 'guitar',
+    frets: [3, null, 3, 4, 3, null],
+    fingers: [1, null, 2, 4, 3, null],
+    baseFret: 1
+  });
+  const c7Next = new Voicing({
+    id: 'test-c7-pos',
+    chord: 'C7',
+    instrument: 'guitar',
+    frets: [null, 3, 2, 3, 1, null],
+    fingers: [null, 3, 2, 4, 1, null],
+    baseFret: 1
+  });
+
+  // 1) Aproximación cromática +½: debe deslizar exactamente +1 traste la misma posición móvil
+  const slipUp = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'Ab7',
+    baseVoicing: g7Base,
+    nextVoicing: c7Next,
+    variant: 'sideSlipUp',
+    voicingInstrument: 'guitarra',
+    criterionId: 'shell-guia'
+  });
+  assert.ok(slipUp?.voicing, 'Debe resolver aproximación cromática +1');
+  assert.deepEqual(slipUp.voicing.frets, [4, null, 4, 5, 4, null], 'Debe trasladar en paralelo +1 traste sin rearmar dedos');
+  assert.equal(slipUp.motionHint, 'Deslizá +1 traste');
+
+  // 2) Aproximación cromática −½: traslada −1 traste
+  const slipDown = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'Gb7',
+    baseVoicing: g7Base,
+    nextVoicing: c7Next,
+    variant: 'sideSlipDown',
+    voicingInstrument: 'guitarra',
+    criterionId: 'shell-guia'
+  });
+  assert.deepEqual(slipDown?.voicing?.frets, [2, null, 2, 3, 2, null]);
+  assert.equal(slipDown.motionHint, 'Deslizá −1 traste');
+
+  // 3) Anticipación: reutiliza exactamente nextVoicing sin saltos extra
+  const ant = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'C7',
+    baseVoicing: g7Base,
+    nextVoicing: c7Next,
+    variant: 'anticipation',
+    voicingInstrument: 'guitarra'
+  });
+  assert.equal(ant?.voicing, c7Next, 'Anticipación debe reutilizar exactamente el voicing del paso siguiente');
+  assert.equal(ant.motionHint, 'Anticipa el siguiente');
+
+  // 4) Color 13.ª (G13) sobre G7 en traste 3: debe quedarse en la misma zona con extensión ergonómica <= 4 trastes
+  const g13 = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'G13',
+    baseVoicing: g7Base,
+    nextVoicing: c7Next,
+    variant: 'color13',
+    voicingInstrument: 'guitarra',
+    criterionId: 'conduccion-minima'
+  });
+  assert.ok(g13?.voicing, 'Debe resolver G13 cercano');
+  const g13Fretted = g13.voicing.frets.filter((f) => typeof f === 'number' && f > 0);
+  const g13Span = g13Fretted.length >= 2 ? Math.max(...g13Fretted) - Math.min(...g13Fretted) : 0;
+  assert.ok(g13Span <= 4, `Extensión ergonómica de G13 debe ser <= 4 trastes (obtenido: ${g13Span})`);
+  assert.ok(g13.fretShift <= 3, `G13 debe mantenerse cerca del traste 3 (salto obtenido: ${g13.fretShift})`);
+
+  // 5) Inversión alta (invUp): debe devolver una forma distinta y más aguda que la base
+  const invUp = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'G7',
+    baseVoicing: g7Base,
+    nextVoicing: c7Next,
+    variant: 'invUp',
+    voicingInstrument: 'guitarra',
+    criterionId: 'conduccion-minima'
+  });
+  assert.ok(invUp?.voicing, 'Debe resolver inversión alta');
+  assert.notDeepEqual(invUp.voicing.frets, g7Base.frets, 'invUp no debe repetir idéntica la digitación base');
+  const baseTop = Math.max(...g7Base.getMidiNotes(guitarTuning));
+  const invTop = Math.max(...invUp.voicing.getMidiNotes(guitarTuning));
+  assert.ok(invTop >= baseTop, 'invUp debe ubicarse en registro igual o más agudo');
+
+  // 6) Bajo 4c: deslizamiento cromático paralelo y respeto al Low Interval Limit
+  const bassG7 = new Voicing({
+    id: 'test-bass-g7',
+    chord: 'G7',
+    instrument: 'bass',
+    frets: [null, 10, 9, 10],
+    fingers: [null, 2, 1, 3],
+    baseFret: 9
+  });
+  const bassSlip = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'Ab7',
+    baseVoicing: bassG7,
+    variant: 'sideSlipUp',
+    voicingInstrument: 'bajo',
+    criterionId: 'bajo-acordes-altos'
+  });
+  assert.deepEqual(bassSlip?.voicing?.frets, [null, 11, 10, 11]);
+  assert.equal(bassSlip.motionHint, 'Deslizá +1 traste');
+
+  // 7) Piano: conserva familia shell/rootless y resuelve G13 con enlace cercano
+  const pianoG7Shell = generatePianoVoicings('G7').find((v) => v.family === 'shell');
+  assert.ok(pianoG7Shell, 'Debe existir voicing shell de piano para G7');
+  const pianoG13 = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'G13',
+    baseVoicing: pianoG7Shell,
+    variant: 'color13',
+    voicingInstrument: 'piano',
+    criterionId: 'piano-shell'
+  });
+  assert.ok(pianoG13?.voicing?.isPianoVoicing, 'Debe resolver PianoVoicing para G13');
+  assert.ok(pianoG13.voiceDistance <= 5, `Enlace pianístico debe ser cercano (obtenido: ${pianoG13.voiceDistance} st)`);
+});
+
+test('PracticePlayerViewModel: precalcula digitaciones económicas en chorusPlan y controla toggle opcional en Pentagrama', () => {
+  const settingsObs = {
+    value: {
+      defaultInstrument: 'guitarra',
+      chordNotation: 'americano',
+      countInMeasures: 0,
+      listeningRegister: 'real',
+      audioVisualOffsetMs: 0,
+      showFingerings: true,
+      showLeftHand: true,
+      showRightHand: true,
+      showChordsOnScore: true,
+      showOtherAnnotations: true,
+      showBassFunctions: true
+    },
+    subscribe: () => () => {}
+  };
+  const fakeAppVm = {
+    settings: settingsObs,
+    progress: {
+      value: {
+        customChords: [],
+        practiceStats: {},
+        getPracticeStats: () => ({ repetitions: 0, totalSeconds: 0, checkedGoals: [], verified: false })
+      },
+      subscribe: () => () => {}
+    },
+    allPractices: { value: [], subscribe: () => () => {} },
+    getPracticeMix: () => ({ melody: 1, chords: 0.6, bass: 0.7, metronome: 0.5, chordsEnabled: true, bassEnabled: true, metronomeEnabled: false }),
+    updatePracticeMix: () => {},
+    showSnackbar: () => {}
+  };
+  const fakeAudio = {
+    configure() {},
+    loadTimeline() {},
+    setChorusPlan() {},
+    play() {},
+    pause() {},
+    stop() {},
+    playVoicing() {},
+    onVisualEvent: null,
+    onPassComplete: null,
+    onPlaybackEnd: null
+  };
+  const vm = new PracticePlayerViewModel({
+    appVm: fakeAppVm,
+    audioService: fakeAudio,
+    abcService: {
+      extractTimeline: () => ({ measureCount: 12, chords: [] }),
+      prepareAbcForRender: (abc) => abc
+    },
+    wakeLockService: { request() {}, release() {} },
+    practiceIOService: null
+  });
+
+  // Por defecto el apoyo sobre Pentagrama arranca desactivado (uso con precaución)
+  assert.equal(vm.showLiveDiagramInStaff.value, false);
+  vm.toggleLiveDiagramInStaff();
+  assert.equal(vm.showLiveDiagramInStaff.value, true);
+
+  const bluesPr = new Practice({
+    id: 'test-vivo-voicings',
+    version: 3,
+    type: 'harmony',
+    title: 'Blues en Sol (Vivo)',
+    instruments: ['guitarra'],
+    category: 'repertorio',
+    level: 2,
+    key: 'G',
+    timeSignature: '4/4',
+    tempo: { start: 85, target: 115, step: 5 },
+    style: 'blues',
+    comping: 'shuffle',
+    progression: [
+      { chord: 'G7', bars: 4 },
+      { chord: 'C7', bars: 2 },
+      { chord: 'G7', bars: 2 },
+      { chord: 'D7', bars: 1 },
+      { chord: 'C7', bars: 1 },
+      { chord: 'G7', bars: 1 },
+      { chord: 'D7', bars: 1 }
+    ]
+  });
+
+  vm.loadPractice(bluesPr);
+  vm.setCompingFeel('vivo');
+  const plan = vm.regenerateChorusPlan({ rng: makeSeededRng(202611) });
+  assert.ok(plan, 'Debe generar chorusPlan en modo vivo');
+
+  const allHits = plan.eventsByIndex.flat();
+  const variedHits = allHits.filter((h) => h.isVariation);
+  assert.ok(variedHits.length > 0, 'Debe haber variaciones generadas en modo vivo');
+  assert.ok(
+    variedHits.some((h) => h.voicing && typeof h.motionHint === 'string' && h.motionHint.length > 0),
+    'Las variaciones en chorusPlan deben traer voicing precalculado y sugerencia de movimiento económico'
+  );
+
+  const step0Vars = plan.stepVariations[0] || [];
+  if (step0Vars.length > 0) {
+    assert.ok(step0Vars.some((v) => v.voicing), 'stepVariations debe precalcular voicing tocable para los chips');
+  }
+
+  vm.dispose();
 });

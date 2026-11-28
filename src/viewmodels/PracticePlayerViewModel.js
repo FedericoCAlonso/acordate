@@ -83,6 +83,8 @@ export class PracticePlayerViewModel {
     this.showChorusScore = new Observable(false);
     /** Si está fijado, mantiene la misma variación al repetir en bucle en lugar de regenerar cada vuelta. */
     this.lockChorusVariation = new Observable(false);
+    /** Apoyo opcional de mini-diagrama en vivo en vistas Pentagrama/Cifrado (apagado por defecto para priorizar lectura). */
+    this.showLiveDiagramInStaff = new Observable(false);
     /** Contador incremental de variaciones de coro generadas en la sesión. */
     this._chorusGenerationCount = 0;
     /** Mostrar digitaciones anotadas sobre las notas (combinado izq + der). */
@@ -764,6 +766,11 @@ export class PracticePlayerViewModel {
       rng: options.rng
     });
 
+    // Pre-calcula digitaciones tocables con economía de movimiento para cada variación del coro
+    if (steps.length > 0) {
+      this._enrichChorusPlanWithVoicings(plan, steps, vInst);
+    }
+
     const feelLabel = feel === 'vivo' ? 'Vivo' : feel === 'organico' ? 'Orgánico' : 'Fijo';
     const abc = buildChorusAbcScore(plan, {
       title: `${pr.title} (${feelLabel})`,
@@ -779,6 +786,63 @@ export class PracticePlayerViewModel {
     this.chorusPlan.set(plan, true);
     this.chorusScoreAbc.set(abc);
     return plan;
+  }
+
+  /**
+   * Enriquece todos los golpes (`eventsByIndex`) y chips (`stepVariations`) de un `chorusPlan`
+   * con digitaciones ejecutables y economía de movimiento real respecto del voicing base del paso,
+   * garantizando cero cálculo en tiempo real durante la reproducción.
+   */
+  _enrichChorusPlanWithVoicings(plan, steps, voicingInstrument) {
+    if (!plan || !Array.isArray(plan.eventsByIndex) || !Array.isArray(steps) || steps.length === 0) return;
+    const cache = new Map();
+    const resolveCached = (stepIdx, displaySymbol, variant, isVariation) => {
+      const step = steps[stepIdx] || null;
+      const nextStep = steps.length > 1 ? steps[(stepIdx + 1) % steps.length] : null;
+      if (!isVariation) {
+        return step?.voicing
+          ? { voicing: step.voicing, motionHint: '', fretShift: 0, commonTones: 0 }
+          : null;
+      }
+      const key = `${stepIdx}|${displaySymbol}|${variant}`;
+      if (cache.has(key)) return cache.get(key);
+      const info = this.resolveVariationVoicingInfo(displaySymbol, {
+        stepIndex: stepIdx,
+        variant,
+        baseVoicing: step?.voicing || null,
+        nextVoicing: nextStep?.voicing || null,
+        voicingInstrument
+      });
+      cache.set(key, info);
+      return info;
+    };
+
+    plan.eventsByIndex.forEach((hits, cIdx) => {
+      const chordEv = plan.chords?.[cIdx];
+      const stepIdx = chordEv?.stepIndex !== undefined ? chordEv.stepIndex : cIdx;
+      for (const hit of hits || []) {
+        const variant = hit.variant || (hit.isAnticipation || hit.tag === 'anticipation' ? 'anticipation' : 'base');
+        const info = resolveCached(stepIdx, hit.displaySymbol || chordEv?.symbol, variant, Boolean(hit.isVariation));
+        if (info?.voicing) {
+          hit.voicing = info.voicing;
+          hit.motionHint = info.motionHint || '';
+        }
+      }
+    });
+
+    if (plan.stepVariations && typeof plan.stepVariations === 'object') {
+      for (const [rawKey, list] of Object.entries(plan.stepVariations)) {
+        const stepIdx = Number(rawKey);
+        for (const item of list || []) {
+          const variant = item.variant || (item.isAnticipation ? 'anticipation' : 'base');
+          const info = resolveCached(stepIdx, item.displaySymbol, variant, true);
+          if (info?.voicing) {
+            item.voicing = info.voicing;
+            item.motionHint = info.motionHint || '';
+          }
+        }
+      }
+    }
   }
 
   /** Muestra u oculta la partitura ABC generada del coro activo usando la superficie principal del atril. */
@@ -799,25 +863,59 @@ export class PracticePlayerViewModel {
     this.lockChorusVariation.set(!this.lockChorusVariation.value);
   }
 
+  /** Alterna el apoyo opcional de mini-diagrama en vivo en vistas Pentagrama y Cifrado. */
+  toggleLiveDiagramInStaff() {
+    this.showLiveDiagramInStaff.set(!this.showLiveDiagramInStaff.value);
+  }
+
   /**
-   * Resuelve un voicing tocable (Voicing o PianoVoicing) para cualquier variación mostrada en vivo
-   * (ej. `A13`, `D/A`, `Ab7`, `C6/9`) permitiendo previsualizar su diagrama real al tocar su chip.
+   * Resuelve información completa de digitación con economía de movimiento (`voicing`, `motionHint`,
+   * `fretShift`, `commonTones`) para cualquier acorde agregado o variación en vivo.
    * @param {string} chordSymbol Símbolo americano de la variación.
-   * @returns {object|null} Voicing ejecutable o null si no se pudo resolver.
+   * @param {object} [context={}] Contexto opcional (`stepIndex`, `variant`, `baseVoicing`, `nextVoicing`, `voicingInstrument`).
+   * @returns {{ voicing: object, motionHint: string, fretShift: number, commonTones: number, sharedGrips: number, voiceDistance: number }|null}
    */
-  resolveVariationVoicing(chordSymbol) {
+  resolveVariationVoicingInfo(chordSymbol, context = {}) {
     if (!chordSymbol) return null;
-    const vInst = normalizeVoicingInstrument(this.voicingInstrument.value);
+    const vInst = normalizeVoicingInstrument(context.voicingInstrument || this.voicingInstrument.value);
+    const steps = this.harmonySteps.value || [];
+    const stepIdx = Number.isInteger(context.stepIndex) ? context.stepIndex : this.activeChordStepIndex.value;
+    const baseVoicing =
+      context.baseVoicing !== undefined
+        ? context.baseVoicing
+        : (stepIdx >= 0 && steps[stepIdx]?.voicing ? steps[stepIdx].voicing : null);
+    const nextVoicing =
+      context.nextVoicing !== undefined
+        ? context.nextVoicing
+        : (stepIdx >= 0 && steps.length > 1 ? steps[(stepIdx + 1) % steps.length]?.voicing || null : null);
     const customChords = [
       ...(this.practice.value?.customVoicings || []),
       ...(this._appVm.progress.value?.customChords || [])
     ];
     try {
-      const cands = this.fingeringDesigner._designer.getCandidateVoicingsForChord(chordSymbol, vInst, customChords);
-      return cands[0] || null;
+      return this.fingeringDesigner._designer.resolveAnchoredVariationVoicing({
+        chordSymbol,
+        baseVoicing,
+        nextVoicing,
+        variant: context.variant || 'base',
+        voicingInstrument: vInst,
+        criterionId: this.fingeringDesignId.value,
+        customChords
+      });
     } catch {
       return null;
     }
+  }
+
+  /**
+   * Resuelve un voicing tocable (Voicing o PianoVoicing) con economía de movimiento para cualquier
+   * variación mostrada en vivo (ej. `A13`, `D/A`, `Ab7`, `C6/9`).
+   * @param {string} chordSymbol Símbolo americano de la variación.
+   * @param {object} [context={}] Contexto opcional para anclar al paso actual.
+   * @returns {object|null} Voicing ejecutable o null si no se pudo resolver.
+   */
+  resolveVariationVoicing(chordSymbol, context = {}) {
+    return this.resolveVariationVoicingInfo(chordSymbol, context)?.voicing || null;
   }
 
   /** Reproduce un conjunto exacto de alturas MIDI de una variación al tocar su chip en Diagramas. */

@@ -1058,6 +1058,8 @@ export function planCompingEvents({
           strumMs: effectiveMode === 'block' ? 6 : (effectiveMode === 'strum-up' ? 14 : 18),
           humanizeMs,
           tag,
+          variant: useAnticipation ? 'anticipation' : chosenVariant,
+          isAnticipation: useAnticipation,
           baseSymbol: chordSymbol,
           displaySymbol: liveDesc.displaySymbol,
           techniqueLabel: liveDesc.techniqueLabel,
@@ -1086,6 +1088,8 @@ export function planCompingEvents({
           strumMs: isOne || isPiano ? 4 : 14,
           humanizeMs,
           tag: isOne ? 'vals-bass' : 'vals-upper',
+          variant: isOne ? 'base' : chosenVariant,
+          isAnticipation: false,
           baseSymbol: chordSymbol,
           displaySymbol: isOne ? chordSymbol : liveDesc.displaySymbol,
           techniqueLabel: isOne ? 'Base' : liveDesc.techniqueLabel,
@@ -1109,6 +1113,8 @@ export function planCompingEvents({
         strumMs: 16,
         humanizeMs,
         tag: family,
+        variant: chosenVariant,
+        isAnticipation: false,
         baseSymbol: chordSymbol,
         displaySymbol: liveDesc.displaySymbol,
         techniqueLabel: liveDesc.techniqueLabel,
@@ -1131,6 +1137,8 @@ export function planCompingEvents({
       strumMs: isPiano ? 5 : 16,
       humanizeMs,
       tag: splitVariant !== 'base' ? `vivo-${splitVariant}` : 'split-bar',
+      variant: splitVariant,
+      isAnticipation: false,
       baseSymbol: chordSymbol,
       displaySymbol: splitDesc.displaySymbol,
       techniqueLabel: splitDesc.techniqueLabel,
@@ -1149,6 +1157,8 @@ export function planCompingEvents({
         strumMs: 6,
         humanizeMs: h2,
         tag: doAnt ? 'anticipation' : 'split-push',
+        variant: doAnt ? 'anticipation' : splitVariant,
+        isAnticipation: doAnt,
         baseSymbol: chordSymbol,
         displaySymbol: antDesc.displaySymbol,
         techniqueLabel: antDesc.techniqueLabel,
@@ -1450,10 +1460,12 @@ export function planChorusComping({
     const stepList = stepVarsMap.get(stepKey);
 
     for (const hit of hits) {
+      hit.stepIndex = stepKey;
       const absBeat = evStartBeat + hit.beatOffset;
       const measure = Math.floor(absBeat / bpm + 1e-6) + 1;
       const beatInBar = Math.max(0, absBeat - (measure - 1) * bpm);
-      const isAnticipation = hit.tag === 'anticipation';
+      const isAnticipation = Boolean(hit.isAnticipation || hit.tag === 'anticipation');
+      const variant = hit.variant || (isAnticipation ? 'anticipation' : 'base');
 
       if (!barsMap.has(measure)) {
         barsMap.set(measure, { measure, sequence: [] });
@@ -1469,13 +1481,14 @@ export function planChorusComping({
           techniqueLabel: hit.techniqueLabel || 'Base',
           isVariation: Boolean(hit.isVariation),
           isAnticipation,
+          variant,
           beatInBar: Number(beatInBar.toFixed(2)),
           midis: [...(hit.midis || [])]
         });
       }
 
       if (hit.isVariation && hit.displaySymbol && stepList.length < 6) {
-        const existing = stepList.find((v) => v.displaySymbol === hit.displaySymbol && v.isAnticipation === isAnticipation);
+        const existing = stepList.find((v) => v.displaySymbol === hit.displaySymbol && v.isAnticipation === isAnticipation && v.variant === variant);
         if (existing) {
           if (!existing.measures.includes(measure)) existing.measures.push(measure);
         } else {
@@ -1483,9 +1496,13 @@ export function planChorusComping({
             displaySymbol: hit.displaySymbol,
             techniqueLabel: hit.techniqueLabel || 'Variación',
             isAnticipation,
+            variant,
+            stepIndex: stepKey,
             measure,
             measures: [measure],
-            midis: [...(hit.midis || [])]
+            midis: [...(hit.midis || [])],
+            voicing: hit.voicing || null,
+            motionHint: hit.motionHint || ''
           });
         }
       }
