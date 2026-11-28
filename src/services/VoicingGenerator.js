@@ -432,13 +432,19 @@ export class VoicingGenerator {
     const seventhOrSixth = intervals.find((iv) => [9, 10, 11].includes(iv));
     if (seventhOrSixth !== undefined) essential.push(pcOf(seventhOrSixth));
 
-    // Extensión más alta (9, b9, #9, 11, #11, 13) si entra en el presupuesto de voces
+    // Extensión más alta (9, b9, #9, 11, #11, 13): define el color del acorde y nunca debe omitirse.
+    // Si un juego de 3 cuerdas con fundamental no alcanza para 4 notas esenciales (ej. Cm9 = R-b3-b7-9),
+    // se exige igualmente la extensión para no falsear un Cm7 como si fuera Cm9 (en 3 cuerdas usar rootless 3-7-9).
     const extensions = intervals.filter((iv) => iv > 12);
-    if (extensions.length > 0 && essential.length < voiceBudget) {
+    if (extensions.length > 0) {
       essential.push(pcOf(extensions[extensions.length - 1]));
     }
 
-    return [...new Set(essential)].slice(0, voiceBudget);
+    const unique = [...new Set(essential)];
+    if (extensions.length > 0) {
+      return unique;
+    }
+    return unique.slice(0, voiceBudget);
   }
 
   /**

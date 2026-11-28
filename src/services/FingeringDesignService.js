@@ -598,6 +598,17 @@ export class FingeringDesignService {
     for (const c of baseCandidates) pushUnique(c);
 
     // Búsqueda local alrededor de la zona de la mano izquierda para encontrar digitaciones muy cercanas
+    // garantizando SIEMPRE que el acorde incluya sus tensiones/notas características (ej. 9.ª en Cm9, 13.ª en G13)
+    const targetChord = (() => {
+      try {
+        return Chord.parse(chordSymbol);
+      } catch {
+        return null;
+      }
+    })();
+    const requiredColorPcs = this._getCharacteristicVariationPcs(targetChord, variant);
+    const needsFourOrRootless = requiredColorPcs.length >= 3 || (targetChord?.quality?.intervals || []).some((iv) => iv > 12);
+
     const baseAvg = baseVoicing ? (this._averagePlayedFret(baseVoicing) ?? 3) : (isBass ? 7 : 3);
     const localMinFret = Math.max(0, Math.floor(baseAvg) - 3);
     const localMaxFret = Math.min(isBass ? 17 : 14, Math.ceil(baseAvg) + (variant === 'invUp' ? 6 : 4));
@@ -608,49 +619,111 @@ export class FingeringDesignService {
       baseVoicing.frets.forEach((f, idx) => {
         if (f !== null) used.push(idx);
       });
-      if (used.length >= 2 && used.length <= 4) {
+      // Si el voicing base es un shell de 3 cuerdas (ej. Cm7 = R-b3-b7), agrega supersets de 4 cuerdas
+      // conservando las 3 cuerdas pivote y sumando 1 cuerda más para pisar la tensión (9.ª, 13.ª, 6.ª)
+      if (used.length === 3) {
+        for (let extra = tuning.stringCount - 1; extra >= 0; extra--) {
+          if (!used.includes(extra)) {
+            stringSets.push([...used, extra].sort((a, b) => a - b));
+          }
+        }
+        stringSets.push(used);
+      } else if (used.length >= 2 && used.length <= 4) {
         stringSets.push(used);
       } else if (used.length >= 5) {
-        // Subconjuntos ergonómicos de 4 cuerdas dentro de la misma posición
         stringSets.push(used.slice(0, 4), used.slice(used.length - 4));
       }
     }
     if (isBass) {
       if (tuning.stringCount === 5) {
-        stringSets.push([1, 3, 4], [2, 3, 4], [1, 2, 3], [1, 4], [2, 4]);
+        stringSets.push([1, 2, 3, 4], [0, 2, 3, 4], [1, 3, 4], [2, 3, 4], [1, 2, 3]);
       } else {
-        stringSets.push([0, 2, 3], [1, 2, 3], [0, 3], [1, 3]);
+        stringSets.push([0, 1, 2, 3], [0, 2, 3], [1, 2, 3]);
       }
     } else {
-      stringSets.push([0, 2, 3, 4], [1, 2, 3, 4], [2, 3, 4, 5], [1, 2, 3], [2, 3, 4]);
+      stringSets.push(
+        [0, 2, 3, 4],
+        [0, 2, 3, 5],
+        [1, 2, 3, 4],
+        [1, 2, 3, 5],
+        [2, 3, 4, 5],
+        [1, 2, 3],
+        [2, 3, 4],
+        [3, 4, 5]
+      );
     }
 
-    const seenSets = new Set();
-    for (const set of stringSets) {
-      const setKey = set.join(',');
-      if (seenSets.has(setKey)) continue;
-      seenSets.add(setKey);
-      try {
-        const localGenerated = this._gen.generate(chordSymbol, {
-          tuning,
-          stringSet: set,
-          minFret: localMinFret,
-          maxFret: Math.max(localMinFret + 4, localMaxFret),
-          maxSpan: 4,
-          allowSkippedStrings: true,
-          allowRootless: isBass && set.length <= 2,
-          limit: 6
-        });
-        for (const g of localGenerated) pushUnique(g);
-      } catch {
-        // Ignora juegos de cuerdas incompatibles con el acorde
+    const runWindowGeneration = (minF, maxF) => {
+      const seenSets = new Set();
+      for (const set of stringSets) {
+        const setKey = set.join(',');
+        if (seenSets.has(setKey)) continue;
+        seenSets.add(setKey);
+        try {
+          const localGenerated = this._gen.generate(chordSymbol, {
+            tuning,
+            stringSet: set,
+            minFret: minF,
+            maxFret: Math.max(minF + 4, maxF),
+            maxSpan: 4,
+            allowSkippedStrings: true,
+            allowRootless: false,
+            limit: 6
+          });
+          for (const g of localGenerated) pushUnique(g);
+        } catch {
+          // Ignora juegos de cuerdas incompatibles con el acorde
+        }
+        // En acordes con tensión sobre 3 cuerdas (o bajo), genera también voicings rootless 3–7–9 / 3–7–13
+        // que SÍ contienen la tensión característica (el bajo del acompañamiento aporta la fundamental)
+        if (needsFourOrRootless && set.length === 3) {
+          try {
+            const rootlessGen = this._gen.generate(chordSymbol, {
+              tuning,
+              stringSet: set,
+              minFret: minF,
+              maxFret: Math.max(minF + 4, maxF),
+              maxSpan: 4,
+              allowSkippedStrings: true,
+              allowRootless: true,
+              limit: 6
+            });
+            for (const g of rootlessGen) pushUnique(g);
+          } catch {
+            // Ignora si no hay rootless ergonómico en este juego de cuerdas
+          }
+        }
       }
+    };
+
+    runWindowGeneration(localMinFret, localMaxFret);
+
+    // 2c) Filtra candidatos que realmente toquen las notas características de la variación (no repetir Cm7 para Cm9)
+    const baseKey = baseVoicing?.frets ? baseVoicing.frets.map((f) => (f === null ? 'x' : f)).join('-') : '';
+    const hasAllCharacteristicTones = (cand) => {
+      const midis = cand.getMidiNotes(tuning);
+      if (midis.length === 0) return false;
+      if (variant !== 'base' && baseKey) {
+        const key = cand.frets.map((f) => (f === null ? 'x' : f)).join('-');
+        if (key === baseKey) return false;
+      }
+      if (requiredColorPcs.length === 0) return true;
+      const present = new Set(midis.map((m) => ((m % 12) + 12) % 12));
+      return requiredColorPcs.every((pc) => present.has(pc));
+    };
+
+    let validPool = pool.filter(hasAllCharacteristicTones);
+
+    // Si en la ventana estrecha no apareció ningún voicing con la tensión real, amplía la búsqueda en el mango
+    if (validPool.length === 0 && requiredColorPcs.length > 0) {
+      runWindowGeneration(isBass ? 3 : 0, isBass ? 17 : 13);
+      validPool = pool.filter(hasAllCharacteristicTones);
     }
 
-    if (pool.length === 0) return null;
+    const scoringPool = validPool.length > 0 ? validPool : pool;
+    if (scoringPool.length === 0) return null;
 
-    // 2c) Evalúa cada candidato por economía de movimiento real respecto de baseVoicing (y hacia nextVoicing)
-    const baseKey = baseVoicing?.frets ? baseVoicing.frets.map((f) => (f === null ? 'x' : f)).join('-') : '';
+    // 2d) Evalúa cada candidato válido por economía de movimiento real respecto de baseVoicing (y hacia nextVoicing)
     const baseMidis = baseVoicing ? baseVoicing.getMidiNotes(tuning) : [];
     const baseTopMidi = baseMidis.length > 0 ? baseMidis[baseMidis.length - 1] : 0;
     const baseMeanMidi = baseMidis.length > 0 ? baseMidis.reduce((s, m) => s + m, 0) / baseMidis.length : 0;
@@ -658,7 +731,7 @@ export class FingeringDesignService {
     let best = null;
     let bestScore = Infinity;
 
-    for (const cand of pool) {
+    for (const cand of scoringPool) {
       const candKey = cand.frets.map((f) => (f === null ? 'x' : f)).join('-');
       const candMidis = cand.getMidiNotes(tuning);
       if (candMidis.length === 0) continue;
@@ -773,10 +846,29 @@ export class FingeringDesignService {
     const baseMean = baseMain.length > 0 ? baseMain.reduce((s, m) => s + m, 0) / baseMain.length : 64;
     const baseTop = baseMain.length > 0 ? baseMain[baseMain.length - 1] : 72;
 
+    const targetChord = (() => {
+      try {
+        return Chord.parse(chordSymbol);
+      } catch {
+        return null;
+      }
+    })();
+    const requiredColorPcs = this._getCharacteristicVariationPcs(targetChord, variant);
+    const hasPianoColor = (cand) => {
+      if (variant !== 'base' && baseVoicing && cand.id === baseVoicing.id) return false;
+      if (requiredColorPcs.length === 0) return true;
+      const allMidis = typeof cand.getMidiNotes === 'function' ? cand.getMidiNotes() : (cand.midis || []);
+      const present = new Set(allMidis.map((m) => ((m % 12) + 12) % 12));
+      return requiredColorPcs.every((pc) => present.has(pc));
+    };
+    const strictFiltered = filtered.filter(hasPianoColor);
+    const strictAll = strictFiltered.length > 0 ? strictFiltered : all.filter(hasPianoColor);
+    const candidatesToScore = strictAll.length > 0 ? strictAll : filtered;
+
     let best = null;
     let bestScore = Infinity;
 
-    for (const cand of filtered) {
+    for (const cand of candidatesToScore) {
       const candMain = this._pianoMainVoices(cand);
       const candMean = candMain.length > 0 ? candMain.reduce((s, m) => s + m, 0) / candMain.length : 64;
       const candTop = candMain.length > 0 ? candMain[candMain.length - 1] : 72;
@@ -842,6 +934,47 @@ export class FingeringDesignService {
   _pianoCommonTones(a, b) {
     const setA = new Set(this._pianoMainVoices(a));
     return this._pianoMainVoices(b).filter((m) => setA.has(m)).length;
+  }
+
+  /**
+   * Devuelve las clases de altura (0..11) que definen el color distintivo de un acorde de variación
+   * y que nunca deben omitirse por economía de movimiento (ej. 9.ª + 3.ª en Cm9, 13.ª + 3.ª + b7 en G13,
+   * 6.ª + 9.ª en C6/9, notas del acorde IV en un adorno blues D/A).
+   * @param {Chord|null} chord Acorde parseado.
+   * @param {string} variant Variante aplicada.
+   * @returns {number[]} Clases de altura obligatorias.
+   */
+  _getCharacteristicVariationPcs(chord, variant = 'base') {
+    if (!chord) return [];
+    const intervals = chord.quality?.intervals || [];
+    const pcOf = (iv) => (((chord.rootPc + iv) % 12) + 12) % 12;
+    const required = [];
+
+    // Extensión definitoria más alta (> 12: 9 en m9/9/maj9/add9/6/9, 13 en 13/maj13/m13, b9/#9/#11/11)
+    const extensions = intervals.filter((iv) => iv > 12);
+    if (extensions.length > 0) {
+      required.push(pcOf(extensions[extensions.length - 1]));
+    }
+    // 6.ª en acordes 6, m6, 6/9
+    if (intervals.includes(9) && !chord.quality?.id?.includes('dim')) {
+      required.push(pcOf(9));
+    }
+    // 3.ª (o suspensión) y 7.ª guía: preservan la cualidad exacta (ej. Cm9 mantiene b3 + b7 + 9, G13 mantiene 3 + b7 + 13)
+    const thirdOrSus = intervals.find((iv) => [2, 3, 4, 5].includes(iv));
+    if (thirdOrSus !== undefined && (required.length > 0 || variant === 'bluesNeighbor')) {
+      required.push(pcOf(thirdOrSus));
+    }
+    const seventh = intervals.find((iv) => iv === 10 || iv === 11);
+    if (seventh !== undefined && extensions.length > 0) {
+      required.push(pcOf(seventh));
+    }
+    // En slash chords / adorno blues IV/I (ej. D/A): exigir la tríada superior (raíz + 3.ª del IV) y el bajo
+    if (chord.bassPc !== null) {
+      required.push(pcOf(0));
+      if (thirdOrSus !== undefined) required.push(pcOf(thirdOrSus));
+    }
+
+    return [...new Set(required)];
   }
 
   /** Cuenta cuántas cuerdas mantienen exactamente el mismo traste (dedos pivote reales). */

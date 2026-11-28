@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v37 · App v1.10.2: preservar scroll y foco al tocar acordes y chips de variación en Reproductor y Biblioteca de Acordes).
+ * Versión del caché estático de la PWA Acordate (v38 · App v1.10.3: exigir tensiones características reales — 9.ª, 13.ª, 6.ª, IV/I — al resolver acordes agregados en Orgánico/Vivo, sin falsear shells de 3 notas).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v37';
+const CACHE_NAME = 'acordate-static-v38';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline

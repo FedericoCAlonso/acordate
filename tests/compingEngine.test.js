@@ -376,20 +376,86 @@ test('FingeringDesignService: resolveAnchoredVariationVoicing prioriza economía
   assert.equal(ant?.voicing, c7Next, 'Anticipación debe reutilizar exactamente el voicing del paso siguiente');
   assert.equal(ant.motionHint, 'Anticipa el siguiente');
 
-  // 4) Color 13.ª (G13) sobre G7 en traste 3: debe quedarse en la misma zona con extensión ergonómica <= 4 trastes
+  // 4) Color 13.ª (G13) sobre G7 shell de 3 notas en traste 3: debe incluir realmente la 13.ª (E, pc 4) y no repetir G7
+  const g7Shell3 = new Voicing({
+    id: 'test-g7-shell-3',
+    chord: 'G7',
+    instrument: 'guitar',
+    frets: [3, null, 3, 4, null, null],
+    fingers: [1, null, 2, 3, null, null],
+    baseFret: 1
+  });
   const g13 = designer.resolveAnchoredVariationVoicing({
     chordSymbol: 'G13',
-    baseVoicing: g7Base,
+    baseVoicing: g7Shell3,
     nextVoicing: c7Next,
     variant: 'color13',
     voicingInstrument: 'guitarra',
-    criterionId: 'conduccion-minima'
+    criterionId: 'shell-guia'
   });
   assert.ok(g13?.voicing, 'Debe resolver G13 cercano');
+  assert.notDeepEqual(g13.voicing.frets, g7Shell3.frets, 'G13 nunca debe repetir idéntico el shell de G7');
+  const g13Pcs = new Set(g13.voicing.getMidiNotes(guitarTuning).map((m) => m % 12));
+  assert.ok(g13Pcs.has(4), 'G13 debe sonar realmente la 13.ª (E = pc 4)');
+  assert.ok(g13Pcs.has(11) && g13Pcs.has(5), 'G13 debe conservar las notas guía (3.ª B y b7 F)');
   const g13Fretted = g13.voicing.frets.filter((f) => typeof f === 'number' && f > 0);
   const g13Span = g13Fretted.length >= 2 ? Math.max(...g13Fretted) - Math.min(...g13Fretted) : 0;
   assert.ok(g13Span <= 4, `Extensión ergonómica de G13 debe ser <= 4 trastes (obtenido: ${g13Span})`);
   assert.ok(g13.fretShift <= 3, `G13 debe mantenerse cerca del traste 3 (salto obtenido: ${g13.fretShift})`);
+
+  // 4b) Regresión v1.10.3: Cm7 (shell de 3 notas) → Cm9 debe incluir realmente la 9.ª (D = pc 2), b3 (Eb = pc 3) y b7 (Bb = pc 10)
+  const cm7Shell3 = new Voicing({
+    id: 'test-cm7-shell-3',
+    chord: 'Cm7',
+    instrument: 'guitar',
+    frets: [null, 3, 1, 3, null, null],
+    fingers: [null, 2, 1, 3, null, null],
+    baseFret: 1
+  });
+  const cm9 = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'Cm9',
+    baseVoicing: cm7Shell3,
+    variant: 'color9',
+    voicingInstrument: 'guitarra',
+    criterionId: 'shell-guia'
+  });
+  assert.ok(cm9?.voicing, 'Debe resolver Cm9 desde un shell de 3 notas de Cm7');
+  assert.notDeepEqual(cm9.voicing.frets, cm7Shell3.frets, 'Cm9 nunca puede ser idéntico al Cm7 de 3 notas');
+  const cm9Pcs = new Set(cm9.voicing.getMidiNotes(guitarTuning).map((m) => m % 12));
+  assert.ok(cm9Pcs.has(2), 'Cm9 debe contener obligatoriamente la 9.ª (D = pc 2)');
+  assert.ok(cm9Pcs.has(3) && cm9Pcs.has(10), 'Cm9 debe conservar b3 (Eb) y b7 (Bb)');
+
+  // 4c) Cm7 en traste 8 (8-x-8-8-x-x) → Cm9 también debe resolver con 9.ª real (D) cerca de esa zona
+  const cm7Fret8 = new Voicing({
+    id: 'test-cm7-f8-shell',
+    chord: 'Cm7',
+    instrument: 'guitar',
+    frets: [8, null, 8, 8, null, null],
+    fingers: [1, null, 2, 3, null, null],
+    baseFret: 8
+  });
+  const cm9Fret8 = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'Cm9',
+    baseVoicing: cm7Fret8,
+    variant: 'color9',
+    voicingInstrument: 'guitarra',
+    criterionId: 'shell-guia'
+  });
+  assert.ok(cm9Fret8?.voicing, 'Debe resolver Cm9 cerca de traste 8');
+  const cm9F8Pcs = new Set(cm9Fret8.voicing.getMidiNotes(guitarTuning).map((m) => m % 12));
+  assert.ok(cm9F8Pcs.has(2) && cm9F8Pcs.has(3) && cm9F8Pcs.has(10), 'Cm9 en traste 8 debe tocar 9.ª (D), b3 (Eb) y b7 (Bb)');
+
+  // 4d) Piano: Cm7 → Cm9 debe incluir realmente D (pc 2)
+  const pianoCm7 = generatePianoVoicings('Cm7').find((v) => v.family === 'shell');
+  const pianoCm9 = designer.resolveAnchoredVariationVoicing({
+    chordSymbol: 'Cm9',
+    baseVoicing: pianoCm7,
+    variant: 'color9',
+    voicingInstrument: 'piano',
+    criterionId: 'piano-shell'
+  });
+  const pianoCm9Pcs = new Set((pianoCm9?.voicing?.getMidiNotes() || []).map((m) => m % 12));
+  assert.ok(pianoCm9Pcs.has(2), 'Cm9 en Piano debe contener la 9.ª (D = pc 2)');
 
   // 5) Inversión alta (invUp): debe devolver una forma distinta y más aguda que la base
   const invUp = designer.resolveAnchoredVariationVoicing({
