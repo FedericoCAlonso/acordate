@@ -101,6 +101,8 @@ export class PracticePlayerViewModel {
     this.showBassFunctions = new Observable(appVm.settings.value.showBassFunctions ?? true);
     /** Modo pantalla completa ("atril"). */
     this.isAtrilFullscreen = new Observable(false);
+    /** Permite desplegar temporalmente los controles durante Play sin detener la reproducción. */
+    this.focusControlsRevealed = new Observable(false);
     /** Indica si el panel modal de ajustes está abierto. */
     this.isSheetOpen = new Observable(false);
     /** Pestaña activa del sheet de ajustes. */
@@ -300,6 +302,21 @@ export class PracticePlayerViewModel {
       const pr = this.practice.value;
       return pr ? this._appVm.progress.value.getPracticeStats(pr.id) : null;
     });
+
+    /**
+     * Modo ejecución enfocado ("Atril automático"): se activa automáticamente al poner Play
+     * cuando `settings.autoFocusOnPlay` está habilitado y el usuario no pidió ver los controles en caliente,
+     * y se desactiva al poner Pausa o Stop para devolver todos los controles.
+     */
+    this.isExecutionFocus = new ComputedObservable(
+      [this.isPlaying, this.focusControlsRevealed, this._appVm.settings],
+      () =>
+        Boolean(
+          this.isPlaying.value &&
+          (this._appVm.settings.value?.autoFocusOnPlay ?? true) &&
+          !this.focusControlsRevealed.value
+        )
+    );
 
     /** Desuscripción guardada de `appVm.settings`. */
     this._unsubSettings = appVm.settings.subscribe((s) => {
@@ -633,6 +650,8 @@ export class PracticePlayerViewModel {
   }
   setSheetOpen(open, tab) { if (tab) this.activeSheetTab.set(tab); this.isSheetOpen.set(Boolean(open)); }
   toggleAtrilFullscreen() { this.isAtrilFullscreen.set(!this.isAtrilFullscreen.value); }
+  setAutoFocusOnPlay(enabled) { this._appVm.updateSettings({ autoFocusOnPlay: Boolean(enabled) }); }
+  toggleFocusControlsRevealed() { this.focusControlsRevealed.set(!this.focusControlsRevealed.value); }
   getFormSections() { return extractFormSections(this.harmonySteps.value, this.measureCount.value); }
   loopSection(sec) {
     if (!sec) return;
@@ -956,10 +975,22 @@ export class PracticePlayerViewModel {
   }
 
   // --- Delegación limpia hacia sub-ViewModels ---
-  play() { this.transport.play(); }
-  pause() { this.transport.pause(); }
-  stop() { this.transport.stop(); }
-  togglePlay() { this.transport.togglePlay(); }
+  play() {
+    this.focusControlsRevealed.set(false);
+    this.transport.play();
+  }
+  pause() {
+    this.focusControlsRevealed.set(false);
+    this.transport.pause();
+  }
+  stop() {
+    this.focusControlsRevealed.set(false);
+    this.transport.stop();
+  }
+  togglePlay() {
+    if (!this.isPlaying.value) this.focusControlsRevealed.set(false);
+    this.transport.togglePlay();
+  }
   setLoop(c) { this.transport.setLoop(c); }
   setCountIn(m) { this.transport.setCountIn(m); }
 
@@ -997,6 +1028,7 @@ export class PracticePlayerViewModel {
       this._unsubSettings();
       this._unsubSettings = null;
     }
+    this.isExecutionFocus.dispose();
     this.practiceStats.dispose();
     this.renderableAbc.dispose();
     this.activeAbcSource.dispose();

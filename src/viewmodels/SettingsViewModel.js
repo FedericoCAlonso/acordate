@@ -53,6 +53,14 @@ export class SettingsViewModel {
   }
 
   /**
+   * Activa o desactiva el modo atril automático al reproducir (oculta controles no esenciales en Play).
+   * @param {boolean} enabled True para despejar la vista durante la ejecución.
+   */
+  setAutoFocusOnPlay(enabled) {
+    this._appVm.updateSettings({ autoFocusOnPlay: Boolean(enabled) });
+  }
+
+  /**
    * Cambia el registro de escucha del sintetizador ('real' por defecto o '+1oct').
    * @param {'real'|'+1oct'} listeningRegister Registro elegido.
    */

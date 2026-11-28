@@ -247,12 +247,12 @@ export class PracticePlayerView {
       this._guideHost
     ]);
 
-    const layout = el('div', { className: 'player-layout' }, [
+    this._layoutEl = el('div', { className: 'player-layout' }, [
       this._workspaceEl,
       this._transportDock
     ]);
 
-    this._container.appendChild(layout);
+    this._container.appendChild(this._layoutEl);
 
     // ResizeObserver con debounce para reflujo fluido sin perder posición de lectura ni reproducción
     if (typeof ResizeObserver !== 'undefined') {
@@ -435,6 +435,14 @@ export class PracticePlayerView {
         this._renderAnnotationsBar();
         this._scheduleScoreRedraw();
       }),
+      this._vm.isExecutionFocus.subscribe((focused) => {
+        const active = Boolean(focused);
+        this._layoutEl?.classList.toggle('player-layout--execution-focus', active);
+        this._workspaceEl?.classList.toggle('atril-workspace--execution-focus', active);
+        this._syncTransportDom();
+        this._syncDockClearance();
+      }),
+      this._vm.focusControlsRevealed.subscribe(() => this._syncTransportDom()),
       this._appVm.progress.subscribe(() => this._renderHeaderAndGuide()),
       this._appVm.settings.subscribe(() => {
         this._renderHeaderAndGuide();
@@ -1160,6 +1168,7 @@ export class PracticePlayerView {
     const isBassContext = vInst === 'bajo' || vInst === 'bajo-5' || Boolean(pr?.instruments?.includes('bajo'));
 
     this._liveCompingEl.style.display = 'flex';
+    this._liveCompingEl.classList.toggle('live-comping-bar--fixed-feel', !isWalking && feel === 'fijo');
     this._liveCompingEl.innerHTML = '';
 
     const statusNodes = [];
@@ -2480,7 +2489,7 @@ export class PracticePlayerView {
       'button',
       {
         type: 'button',
-        className: 'm3-icon-btn',
+        className: 'm3-icon-btn transport-dock__setup-only',
         ripple: true,
         'aria-label': 'Activar o desactivar bucle',
         title: 'Bucle',
@@ -2493,7 +2502,7 @@ export class PracticePlayerView {
       'button',
       {
         type: 'button',
-        className: 'm3-icon-btn',
+        className: 'm3-icon-btn transport-dock__setup-only',
         ripple: true,
         'aria-label': 'Activar o desactivar metrónomo',
         title: 'Metrónomo',
@@ -2506,7 +2515,7 @@ export class PracticePlayerView {
       'button',
       {
         type: 'button',
-        className: 'm3-btn m3-btn--compact m3-btn--tonal',
+        className: 'm3-btn m3-btn--compact m3-btn--tonal transport-dock__setup-only',
         ripple: true,
         'aria-label': 'Registrar vuelta completada',
         onClick: () => this._vm.logManualRepetition()
@@ -2518,7 +2527,7 @@ export class PracticePlayerView {
       'button',
       {
         type: 'button',
-        className: 'm3-icon-btn m3-icon-btn--tonal',
+        className: 'm3-icon-btn m3-icon-btn--tonal transport-dock__setup-only',
         ripple: true,
         'aria-label': 'Abrir mezcla y ajustes avanzados',
         title: 'Mezcla, bucle, transposición y vista',
@@ -2527,10 +2536,24 @@ export class PracticePlayerView {
       [icon('tune', 20)]
     );
 
+    this._focusControlsBtn = el(
+      'button',
+      {
+        type: 'button',
+        className: 'm3-btn m3-btn--compact m3-btn--tonal transport-dock__focus-toggle',
+        style: 'display:none',
+        ripple: true,
+        'aria-label': 'Mostrar u ocultar controles durante la reproducción',
+        title: 'Mostrar controles sin pausar',
+        onClick: () => this._vm.toggleFocusControlsRevealed()
+      },
+      [icon('tune', 15), 'Controles']
+    );
+
     this._bpmReadout = el('span', { className: 'bpm-readout' }, [`${this._vm.bpm.value}`]);
     this._bpmSlider = el('input', {
       type: 'range',
-      className: 'm3-slider m3-slider--slim',
+      className: 'm3-slider m3-slider--slim transport-dock__setup-only',
       min: 40,
       max: 240,
       step: 1,
@@ -2543,7 +2566,7 @@ export class PracticePlayerView {
       'button',
       {
         type: 'button',
-        className: 'm3-btn m3-btn--compact m3-btn--text',
+        className: 'm3-btn m3-btn--compact m3-btn--text transport-dock__setup-only',
         ripple: true,
         'aria-label': 'Ir al tempo objetivo de la práctica',
         title: 'Ir al tempo objetivo',
@@ -2557,7 +2580,7 @@ export class PracticePlayerView {
 
     const mainRow = el('div', { className: 'transport-dock__row' }, [
       el('div', { className: 'transport-dock__group' }, [this._playFab, stopBtn, this._loopBtn, this._metroBtn]),
-      el('div', { className: 'transport-dock__group' }, [repBtn, tuneBtn])
+      el('div', { className: 'transport-dock__group' }, [repBtn, tuneBtn, this._focusControlsBtn])
     ]);
 
     const bpmRow = el('div', { className: 'transport-dock__bpm-row' }, [
@@ -2595,6 +2618,22 @@ export class PracticePlayerView {
     if (this._targetBtn && targetBpm) {
       this._targetBtn.setAttribute('aria-label', `Ir al tempo objetivo (${targetBpm} BPM)`);
       this._targetBtn.setAttribute('title', `Ir al tempo objetivo (${targetBpm} BPM)`);
+    }
+
+    if (this._focusControlsBtn) {
+      const autoFocus = this._appVm.settings.value.autoFocusOnPlay ?? true;
+      const showBtn = playing && autoFocus;
+      this._focusControlsBtn.style.display = showBtn ? 'inline-flex' : 'none';
+      if (showBtn) {
+        const revealed = this._vm.focusControlsRevealed.value;
+        this._focusControlsBtn.replaceChildren(
+          icon(revealed ? 'fullscreen' : 'tune', 15),
+          revealed ? 'Atril' : 'Controles'
+        );
+        this._focusControlsBtn.title = revealed
+          ? 'Volver al modo ejecución despejado'
+          : 'Mostrar todos los controles sin pausar';
+      }
     }
   }
 
@@ -2953,6 +2992,13 @@ export class PracticePlayerView {
           formatValue: (v) => `${v}%`,
           onInput: (v) => this._vm.setZoom(v / 100)
         });
+        const autoFocusSwitch = createSwitchRow({
+          id: 'sheet-autofocus-toggle',
+          label: 'Modo atril automático al reproducir',
+          description: 'Oculta barras y controles no esenciales al poner Play; al pausar vuelve todo',
+          checked: this._appVm.settings.value.autoFocusOnPlay ?? true,
+          onChange: (v) => this._vm.setAutoFocusOnPlay(v)
+        });
         const guideBtn = el(
           'button',
           {
@@ -2967,6 +3013,7 @@ export class PracticePlayerView {
           [icon('help', 18), 'Abrir guía de referencias y símbolos']
         );
         panelHost.append(
+          autoFocusSwitch.row,
           lhSwitch.row,
           rhSwitch.row,
           chordsScoreSwitch.row,

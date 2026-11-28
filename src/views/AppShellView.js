@@ -163,6 +163,13 @@ export class AppShellView {
         })
       );
     }
+    if (this._playerVm?.isExecutionFocus) {
+      this._unsubs.push(
+        this._playerVm.isExecutionFocus.subscribe((focused) => {
+          this._shellEl.classList.toggle('app-shell--execution-focus', Boolean(focused));
+        })
+      );
+    }
 
     // Actualiza geometría sin recargar al cambiar tamaño o rotar el dispositivo
     const syncViewport = () => this._appVm.updateWindowWidth(window.innerWidth, window.innerHeight);
@@ -225,6 +232,9 @@ export class AppShellView {
     this._shellEl.classList.toggle('app-shell--practicing', isPracticeFull);
     if (!isPracticeFull && this._playerVm?.isAtrilFullscreen?.value) {
       this._playerVm.isAtrilFullscreen.set(false);
+    }
+    if (!isPracticeFull) {
+      this._shellEl.classList.remove('app-shell--execution-focus');
     }
 
     const activeNavKey = isPracticeFull ? 'practicas' : route.name;

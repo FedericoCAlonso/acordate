@@ -647,5 +647,21 @@ test('PracticePlayerViewModel: precalcula digitaciones económicas en chorusPlan
   assert.equal(vm.viewMode.value, 'mixto', 'Cambiar a Guitarra mantiene la vista elegida y ofrece también partitura de la armonía');
   assert.ok(vm.chorusScoreAbc.value.includes('clef=treble-8'), 'Guitarra genera partitura treble-8 de la armonía');
 
+  // Regresión v1.11.0: Modo atril automático al reproducir (isExecutionFocus)
+  assert.equal(vm.isExecutionFocus.value, false, 'En reposo isExecutionFocus debe estar inactivo');
+  vm.play();
+  assert.equal(vm.isExecutionFocus.value, true, 'Al poner Play con autoFocusOnPlay=true se activa el modo ejecución');
+  vm.toggleFocusControlsRevealed();
+  assert.equal(vm.isExecutionFocus.value, false, 'El botón Controles despliega temporalmente todo sin pausar');
+  assert.equal(vm.isPlaying.value, true, 'Mostrar controles no detiene la reproducción');
+  vm.toggleFocusControlsRevealed();
+  assert.equal(vm.isExecutionFocus.value, true, 'Volver a Atril reactiva el modo ejecución');
+  vm.pause();
+  assert.equal(vm.isExecutionFocus.value, false, 'Al pausar reaparecen automáticamente todos los controles');
+  vm.play();
+  assert.equal(vm.isExecutionFocus.value, true);
+  vm.stop();
+  assert.equal(vm.isExecutionFocus.value, false, 'Al detener reaparecen automáticamente todos los controles');
+
   vm.dispose();
 });

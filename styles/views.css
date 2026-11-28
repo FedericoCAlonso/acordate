@@ -299,20 +299,98 @@
   }
 }
 
-/* Modo pantalla completa ("Atril"): oculta chrome superior y navegación */
+/* Modo pantalla completa ("Atril") y Modo ejecución automático al reproducir */
 .app-shell--atril-fullscreen .m3-nav,
-.app-shell--atril-fullscreen .m3-top-bar {
+.app-shell--atril-fullscreen .m3-top-bar,
+.app-shell--execution-focus .m3-nav,
+.app-shell--execution-focus .m3-top-bar,
+.app-shell--execution-focus .session-banner {
   display: none !important;
 }
 
-.app-shell--atril-fullscreen .app-main-wrap {
+.app-shell--atril-fullscreen .app-main-wrap,
+.app-shell--execution-focus .app-main-wrap {
   margin-left: 0 !important;
   width: 100% !important;
 }
 
-.app-shell--atril-fullscreen .app-content {
+.app-shell--atril-fullscreen .app-content,
+.app-shell--execution-focus .app-content {
   max-width: 100%;
-  padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) calc(var(--transport-dock-height, 176px) + env(safe-area-inset-bottom, 0px) + 24px) max(10px, env(safe-area-inset-left, 0px));
+  padding: max(6px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) calc(var(--transport-dock-height, 92px) + env(safe-area-inset-bottom, 0px) + 18px) max(10px, env(safe-area-inset-left, 0px));
+}
+
+/* Durante Play en modo ejecución: oculta barras de configuración y compacta el dock inferior */
+.player-layout--execution-focus .meta-strip,
+.player-layout--execution-focus .player-view-bar,
+.player-layout--execution-focus .study-drawer,
+.player-layout--execution-focus .annotations-bar,
+.player-layout--execution-focus .live-comping-bar__actions,
+.player-layout--execution-focus .live-comping-bar--fixed-feel {
+  display: none !important;
+}
+
+.player-layout--execution-focus .live-comping-bar {
+  padding: 5px 10px;
+  gap: 4px 8px;
+}
+
+.player-layout--execution-focus .atril-workspace__side {
+  display: none;
+}
+
+@media (min-width: 1120px) {
+  /* En escritorio ancho, conserva el ancho exacto de la columna de partitura para evitar redibujo de abcjs */
+  .player-layout--execution-focus .atril-workspace__side {
+    display: flex;
+    opacity: 0.14;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+}
+
+.player-layout--execution-focus .transport-dock {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+}
+
+.player-layout--execution-focus .transport-dock__setup-only {
+  display: none !important;
+}
+
+.player-layout--execution-focus .transport-dock__row {
+  flex: 0 1 auto;
+  width: auto;
+  gap: 6px;
+}
+
+.player-layout--execution-focus .transport-dock__bpm-row {
+  flex: 0 0 auto;
+  width: auto;
+  gap: 4px;
+}
+
+.player-layout--execution-focus .bpm-readout {
+  min-width: 58px;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 420px) {
+  .player-layout--execution-focus .transport-dock {
+    gap: 4px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .player-layout--execution-focus .bpm-readout {
+    min-width: 48px;
+    font-size: 0.8rem;
+  }
 }
 
 /* Top App Bar translúcida minimalista */
@@ -929,13 +1007,13 @@
 }
 
 @media (min-width: 600px) and (max-width: 839px) and (min-height: 541px) {
-  .app-shell--practicing:not(.app-shell--atril-fullscreen) .transport-dock {
+  .app-shell--practicing:not(.app-shell--atril-fullscreen):not(.app-shell--execution-focus) .transport-dock {
     left: calc(var(--nav-rail-width) + env(safe-area-inset-left, 0px));
   }
 }
 
 @media (min-width: 840px) and (min-height: 541px) {
-  .app-shell--practicing:not(.app-shell--atril-fullscreen) .transport-dock {
+  .app-shell--practicing:not(.app-shell--atril-fullscreen):not(.app-shell--execution-focus) .transport-dock {
     left: var(--nav-drawer-width);
   }
 }

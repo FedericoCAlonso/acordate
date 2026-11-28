@@ -326,6 +326,14 @@ export class SettingsView {
       onChange: (v) => this._vm.setWakeLockEnabled(v)
     });
 
+    const autoFocusSwitch = createSwitchRow({
+      id: 'set-autofocus-play',
+      label: 'Modo atril automático al reproducir',
+      description: 'Al poner Play, oculta barras y menús para ver más partitura o acordes; al pausar o detener vuelve todo',
+      checked: s.autoFocusOnPlay ?? true,
+      onChange: (v) => this._vm.setAutoFocusOnPlay(v)
+    });
+
     const soundSelect = el(
       'select',
       {
@@ -367,6 +375,7 @@ export class SettingsView {
 
     const deviceCard = el('div', { className: 'm3-card', style: 'display:flex; flex-direction:column; gap:12px' }, [
       el('h2', { className: 'm3-title-md' }, ['Metrónomo y dispositivo']),
+      autoFocusSwitch.row,
       wakeLockSwitch.row,
       el('div', {}, [
         syncSlider.wrap,

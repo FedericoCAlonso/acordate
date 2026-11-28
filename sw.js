@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v39 · App v1.10.4: libre elección entre Diagramas, Partitura de la armonía, Mixto y Cifrado en todos los instrumentos sin volver el foco a la partitura + corrección de chips encimados en móvil).
+ * Versión del caché estático de la PWA Acordate (v40 · App v1.11.0: Modo atril automático al reproducir — oculta barras y controles no esenciales en Play, los restaura en Pausa/Stop, con botón rápido «Controles» y preferencia configurable).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v39';
+const CACHE_NAME = 'acordate-static-v40';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline

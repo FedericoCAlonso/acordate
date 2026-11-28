@@ -20,6 +20,7 @@ export const DEFAULT_SETTINGS = {
   defaultInstrument: 'guitarra',
   listeningRegister: 'real',
   wakeLockEnabled: true,
+  autoFocusOnPlay: true,
   showFingerings: true,
   showLeftHand: true,
   showRightHand: true,
@@ -61,6 +62,8 @@ export class Settings {
       : DEFAULT_SETTINGS.listeningRegister;
     /** Indica si se intenta mantener la pantalla encendida durante la práctica (Wake Lock). */
     this.wakeLockEnabled = data.wakeLockEnabled !== undefined ? Boolean(data.wakeLockEnabled) : DEFAULT_SETTINGS.wakeLockEnabled;
+    /** Modo atril automático: oculta barras y controles no esenciales al poner Play y los devuelve en Pausa/Stop. */
+    this.autoFocusOnPlay = data.autoFocusOnPlay !== undefined ? Boolean(data.autoFocusOnPlay) : DEFAULT_SETTINGS.autoFocusOnPlay;
     /** Mostrar digitaciones anotadas (compatibilidad global izquierda + derecha). */
     const baseFingerings = data.showFingerings !== undefined ? Boolean(data.showFingerings) : DEFAULT_SETTINGS.showFingerings;
     /** Mostrar referencias de mano izquierda (dedos 0–4, cuerdas ①–⑥, posiciones romanas). */
@@ -136,6 +139,7 @@ export class Settings {
       defaultInstrument: this.defaultInstrument,
       listeningRegister: this.listeningRegister,
       wakeLockEnabled: this.wakeLockEnabled,
+      autoFocusOnPlay: this.autoFocusOnPlay,
       showFingerings: this.showFingerings,
       showLeftHand: this.showLeftHand,
       showRightHand: this.showRightHand,
