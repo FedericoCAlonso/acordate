@@ -183,16 +183,90 @@ export class ChordsHubView {
   }
 
   /**
-   * Despacha el renderizado de la pestaña activa.
+   * Busca el contenedor con scroll vertical más cercano (si existe) para preservar posición al re-renderizar.
+   */
+  _findVerticalScrollContainer(elNode) {
+    let cur = elNode?.parentElement || null;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      const style = window.getComputedStyle(cur);
+      if ((style.overflowY === 'auto' || style.overflowY === 'scroll') && cur.scrollHeight > cur.clientHeight + 2) {
+        return cur;
+      }
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  /**
+   * Despacha el renderizado de la pestaña activa realizando un reemplazo atómico del DOM
+   * que preserva la posición de scroll y el foco del acorde interactuado (evitando saltos al inicio).
    */
   _renderPanel() {
     if (!this._panelHost) return;
-    this._panelHost.innerHTML = '';
-    const tab = this._vm.activeTab.value;
-    if (tab === 'biblioteca') this._renderLibraryTab();
-    else if (tab === 'campo') this._renderFieldTab();
-    else if (tab === 'cambios') this._renderTrainerAndVoiceLeadingTab();
-    else this._renderEarTab();
+    const scrollParent = this._findVerticalScrollContainer(this._panelHost);
+    const prevScrollTop = scrollParent ? scrollParent.scrollTop : window.scrollY;
+    const activeEl = document.activeElement;
+    const focusedVoicingCard = activeEl?.closest?.('.voicing-grid-card[data-voicing-index]');
+    const focusedVoicingIdx = focusedVoicingCard ? focusedVoicingCard.dataset.voicingIndex : null;
+
+    const realHost = this._panelHost;
+    const targetVoicingIdx =
+      this._pendingFocusVoicingIndex !== undefined && this._pendingFocusVoicingIndex !== null
+        ? String(this._pendingFocusVoicingIndex)
+        : focusedVoicingIdx;
+    this._pendingFocusVoicingIndex = null;
+
+    const anchorCardBefore =
+      targetVoicingIdx !== null
+        ? realHost.querySelector(`.voicing-grid-card[data-voicing-index="${targetVoicingIdx}"]`)
+        : null;
+    const anchorTopBefore = anchorCardBefore ? anchorCardBefore.getBoundingClientRect().top : null;
+
+    const tempHost = document.createElement('div');
+    this._panelHost = tempHost;
+    try {
+      const tab = this._vm.activeTab.value;
+      if (tab === 'biblioteca') this._renderLibraryTab();
+      else if (tab === 'campo') this._renderFieldTab();
+      else if (tab === 'cambios') this._renderTrainerAndVoiceLeadingTab();
+      else this._renderEarTab();
+    } finally {
+      this._panelHost = realHost;
+    }
+
+    realHost.replaceChildren(...Array.from(tempHost.childNodes));
+
+    const restoreScroll = () => {
+      if (anchorTopBefore !== null && targetVoicingIdx !== null) {
+        const anchorCardAfter = realHost.querySelector(`.voicing-grid-card[data-voicing-index="${targetVoicingIdx}"]`);
+        if (anchorCardAfter) {
+          const delta = anchorCardAfter.getBoundingClientRect().top - anchorTopBefore;
+          if (Math.abs(delta) > 1) {
+            if (scrollParent) scrollParent.scrollTop = Math.max(0, scrollParent.scrollTop + delta);
+            else if (typeof window.scrollTo === 'function') window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: 'auto' });
+          }
+          return;
+        }
+      }
+      if (scrollParent) {
+        if (scrollParent.scrollTop !== prevScrollTop) scrollParent.scrollTop = prevScrollTop;
+      } else if (typeof window.scrollTo === 'function' && window.scrollY !== prevScrollTop) {
+        window.scrollTo({ top: prevScrollTop, behavior: 'auto' });
+      }
+    };
+    restoreScroll();
+
+    if (targetVoicingIdx !== null) {
+      const targetBtn = realHost.querySelector(
+        `.voicing-grid-card[data-voicing-index="${targetVoicingIdx}"] .chord-diagram-box, .voicing-grid-card[data-voicing-index="${targetVoicingIdx}"] button`
+      );
+      if (targetBtn && typeof targetBtn.focus === 'function') {
+        targetBtn.focus({ preventScroll: true });
+      }
+    }
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(restoreScroll);
+    }
   }
 
   /**
@@ -633,13 +707,17 @@ export class ChordsHubView {
                   if (isPiano) {
                     return el(
                       'div',
-                      { className: `voicing-grid-card ${isActive ? 'voicing-grid-card--active' : ''}` },
+                      {
+                        className: `voicing-grid-card ${isActive ? 'voicing-grid-card--active' : ''}`,
+                        dataset: { voicingIndex: flatIndex }
+                      },
                       [
                         createPianoChordElement(v, {
                           notation,
                           labelMode: this._vm.labelMode.value,
                           size: 'sm',
                           onPlay: (vo) => {
+                            this._pendingFocusVoicingIndex = flatIndex;
                             this._vm.activeVoicingIndex.set(flatIndex);
                             this._vm.playVoicing(vo);
                           }
@@ -655,7 +733,10 @@ export class ChordsHubView {
                   const tagText = (v.tags || []).slice(0, 2).map(formatVoicingTag).join(' · ');
                   return el(
                     'div',
-                    { className: `voicing-grid-card ${isActive ? 'voicing-grid-card--active' : ''}` },
+                    {
+                      className: `voicing-grid-card ${isActive ? 'voicing-grid-card--active' : ''}`,
+                      dataset: { voicingIndex: flatIndex }
+                    },
                     [
                       createChordDiagramElement(v, {
                         tuning,
@@ -665,6 +746,7 @@ export class ChordsHubView {
                         size: 'sm',
                         showTitle: false,
                         onPlay: (vo) => {
+                          this._pendingFocusVoicingIndex = flatIndex;
                           this._vm.activeVoicingIndex.set(flatIndex);
                           this._vm.playVoicing(vo);
                         }

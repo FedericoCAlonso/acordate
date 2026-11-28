@@ -1819,8 +1819,11 @@ export class PracticePlayerView {
    * Renderiza la tira de diagramas de acordes (horizontal en móvil, grilla completa en escritorio)
    * con rangos exactos de compases (`c. 1–4`), mapa de diapasón para bajo y previsualización real
    * de diagramas al tocar cualquier chip de variación (`A13`, `D/A`, `Ab7`…).
+   * Preserva el desplazamiento horizontal/vertical y el foco del elemento interactuado para evitar
+   * saltos bruscos al inicio al tocar un acorde o variación.
+   * @param {{ focusSelector?: string }} [options={}] Selector opcional para restaurar foco sin scroll.
    */
-  _renderHarmonyDiagrams() {
+  _renderHarmonyDiagrams(options = {}) {
     const plan = this._vm.fingeringDesignPlan.value;
     const steps = this._vm.harmonySteps.value;
     const notation = this._appVm.settings.value.chordNotation;
@@ -1832,11 +1835,19 @@ export class PracticePlayerView {
     const isBass = !isPiano && tuning.instrument === 'bass';
     const activeIdx = this._vm.activeChordStepIndex.value;
 
-    this._harmonyEl.innerHTML = '';
+    const prevStrip = this._harmonyEl.querySelector('.harmony-strip');
+    const prevStripScrollLeft = prevStrip ? prevStrip.scrollLeft : 0;
+    const scrollParent = this._findVerticalScrollContainer(this._harmonyEl);
+    const prevScrollTop = scrollParent ? scrollParent.scrollTop : window.scrollY;
+
     if (steps.length === 0) {
-      this._harmonyEl.appendChild(el('p', { className: 'm3-body-md' }, ['Esta práctica no tiene pasos de progresión armónica.']));
+      this._harmonyEl.replaceChildren(
+        el('p', { className: 'm3-body-md' }, ['Esta práctica no tiene pasos de progresión armónica.'])
+      );
       return;
     }
+
+    const fragmentNodes = [];
 
     // 1) Leyenda de colores compacta + mapa del diapasón en Bajo (actualizado in-place durante Play)
     if (isBass) {
@@ -1848,9 +1859,9 @@ export class PracticePlayerView {
           labelMode: labelMode === 'notes' ? 'notes' : 'functions'
         })
       ]);
-      this._harmonyEl.appendChild(bassMapHost);
+      fragmentNodes.push(bassMapHost);
     } else {
-      this._harmonyEl.appendChild(createChordColorLegendElement());
+      fragmentNodes.push(createChordColorLegendElement());
     }
 
     // 2) Tira de diagramas con rango exacto de compases y previsualización real de variaciones
@@ -1901,7 +1912,9 @@ export class PracticePlayerView {
                         title: 'Volver al diagrama base',
                         onClick: () => {
                           this._previewedStepVar.delete(idx);
-                          this._renderHarmonyDiagrams();
+                          this._renderHarmonyDiagrams({
+                            focusSelector: `.harmony-step-card[data-step-index="${idx}"] .chord-diagram-box`
+                          });
                         }
                       },
                       ['Base']
@@ -1990,7 +2003,9 @@ export class PracticePlayerView {
                               midis: previewMidis?.length ? previewMidis : v.midis
                             });
                           }
-                          this._renderHarmonyDiagrams();
+                          this._renderHarmonyDiagrams({
+                            focusSelector: `.harmony-step-card[data-step-index="${idx}"] .harmony-var-chip[data-var-symbol="${CSS.escape ? CSS.escape(v.displaySymbol) : v.displaySymbol}"][data-var-ant="${String(Boolean(v.isAnticipation))}"]`
+                          });
                         }
                       },
                       [
@@ -2023,7 +2038,23 @@ export class PracticePlayerView {
       })
     );
 
-    this._harmonyEl.appendChild(strip);
+    fragmentNodes.push(strip);
+    this._harmonyEl.replaceChildren(...fragmentNodes);
+
+    if (prevStripScrollLeft > 0) {
+      strip.scrollLeft = prevStripScrollLeft;
+    }
+    if (scrollParent) {
+      if (scrollParent.scrollTop !== prevScrollTop) scrollParent.scrollTop = prevScrollTop;
+    } else if (typeof window.scrollTo === 'function' && window.scrollY !== prevScrollTop) {
+      window.scrollTo({ top: prevScrollTop, behavior: 'auto' });
+    }
+    if (options.focusSelector) {
+      const target = this._harmonyEl.querySelector(options.focusSelector);
+      if (target && typeof target.focus === 'function') {
+        target.focus({ preventScroll: true });
+      }
+    }
   }
 
   /**
