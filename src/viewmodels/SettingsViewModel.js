@@ -61,6 +61,14 @@ export class SettingsViewModel {
   }
 
   /**
+   * Muestra u oculta la tarjeta de bienvenida en el Panel de Inicio.
+   * @param {boolean} show True para volver a mostrar la tarjeta de bienvenida.
+   */
+  setShowWelcomeCard(show) {
+    this._appVm.updateSettings({ welcomeDismissed: !show });
+  }
+
+  /**
    * Cambia el registro de escucha del sintetizador ('real' por defecto o '+1oct').
    * @param {'real'|'+1oct'} listeningRegister Registro elegido.
    */

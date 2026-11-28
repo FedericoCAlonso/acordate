@@ -256,6 +256,21 @@ test('ProgressViewModel y SettingsViewModel exponen estado y ejecutan comandos s
   assert.equal(appVm.settings.value.chordNotation, 'latino');
   assert.ok(themeCalls.length >= 2);
 
+  // Tarjeta liviana de bienvenida y modo atril automático
+  assert.equal(appVm.settings.value.welcomeDismissed, false);
+  assert.equal(appVm.settings.value.autoFocusOnPlay, true);
+  const { HomeViewModel } = await import('../src/viewmodels/HomeViewModel.js');
+  const homeVm = new HomeViewModel(appVm);
+  homeVm.setChordNotation('americano');
+  assert.equal(appVm.settings.value.chordNotation, 'americano');
+  homeVm.dismissWelcome();
+  assert.equal(appVm.settings.value.welcomeDismissed, true);
+  settingsVm.setShowWelcomeCard(true);
+  assert.equal(appVm.settings.value.welcomeDismissed, false);
+  settingsVm.setAutoFocusOnPlay(false);
+  assert.equal(appVm.settings.value.autoFocusOnPlay, false);
+  homeVm.dispose();
+
   await appVm.recordPracticeSession({ practiceId: 'b-1', bpm: 80, targetBpm: 80, repetitions: 2, studySeconds: 90 });
   assert.equal(progressVm.totals.value.totalRepetitions, 2);
   assert.equal(progressVm.studiedPractices.value.length, 1);

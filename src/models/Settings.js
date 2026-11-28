@@ -21,6 +21,7 @@ export const DEFAULT_SETTINGS = {
   listeningRegister: 'real',
   wakeLockEnabled: true,
   autoFocusOnPlay: true,
+  welcomeDismissed: false,
   showFingerings: true,
   showLeftHand: true,
   showRightHand: true,
@@ -64,6 +65,8 @@ export class Settings {
     this.wakeLockEnabled = data.wakeLockEnabled !== undefined ? Boolean(data.wakeLockEnabled) : DEFAULT_SETTINGS.wakeLockEnabled;
     /** Modo atril automático: oculta barras y controles no esenciales al poner Play y los devuelve en Pausa/Stop. */
     this.autoFocusOnPlay = data.autoFocusOnPlay !== undefined ? Boolean(data.autoFocusOnPlay) : DEFAULT_SETTINGS.autoFocusOnPlay;
+    /** Indica si el usuario ya cerró la tarjeta liviana de bienvenida en el Panel de Inicio. */
+    this.welcomeDismissed = data.welcomeDismissed !== undefined ? Boolean(data.welcomeDismissed) : DEFAULT_SETTINGS.welcomeDismissed;
     /** Mostrar digitaciones anotadas (compatibilidad global izquierda + derecha). */
     const baseFingerings = data.showFingerings !== undefined ? Boolean(data.showFingerings) : DEFAULT_SETTINGS.showFingerings;
     /** Mostrar referencias de mano izquierda (dedos 0–4, cuerdas ①–⑥, posiciones romanas). */
@@ -140,6 +143,7 @@ export class Settings {
       listeningRegister: this.listeningRegister,
       wakeLockEnabled: this.wakeLockEnabled,
       autoFocusOnPlay: this.autoFocusOnPlay,
+      welcomeDismissed: this.welcomeDismissed,
       showFingerings: this.showFingerings,
       showLeftHand: this.showLeftHand,
       showRightHand: this.showRightHand,

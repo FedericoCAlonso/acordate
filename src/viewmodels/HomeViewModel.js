@@ -190,6 +190,17 @@ export class HomeViewModel {
     this._appVm.updateSettings({ defaultInstrument: value });
   }
 
+  /** Cambia rápidamente el sistema de cifrado desde la tarjeta de bienvenida ('americano' | 'latino'). */
+  setChordNotation(chordNotation) {
+    if (!['americano', 'latino'].includes(chordNotation)) return;
+    this._appVm.updateSettings({ chordNotation });
+  }
+
+  /** Oculta la tarjeta liviana de bienvenida del Panel de Inicio (re-activable desde Ajustes). */
+  dismissWelcome() {
+    this._appVm.updateSettings({ welcomeDismissed: true });
+  }
+
   /** Cambia el objetivo o camino activo del instrumento desde el Panel de Inicio. */
   async setActiveGoal(kind, id, label = '') {
     await this._appVm.setActiveStudyGoal(this.instrument.value, kind, id, label);

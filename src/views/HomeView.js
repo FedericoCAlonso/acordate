@@ -123,6 +123,11 @@ export class HomeView {
       statusPill
     ]);
 
+    // 1b) Tarjeta liviana de bienvenida descartable (cero modales; ocultable y re-activable en Ajustes)
+    const welcomeCard = !this._appVm.settings.value.welcomeDismissed
+      ? this._buildWelcomeCard(notation)
+      : null;
+
     // 2) Fila principal: Retomar ahora + Sesión guiada de hoy
     const heroGrid = el('div', { className: 'home-hero-grid' }, [
       this._buildContinueHero(notation),
@@ -136,8 +141,117 @@ export class HomeView {
     const toolsSection = this._buildQuickToolsSection(stats);
 
     this._container.appendChild(
-      el('div', { className: 'home-layout' }, [headerBar, heroGrid, activeGoalCard, toolsSection])
+      el('div', { className: 'home-layout' }, [headerBar, welcomeCard, heroGrid, activeGoalCard, toolsSection])
     );
+  }
+
+  /**
+   * Construye la tarjeta liviana de bienvenida descartable (sin modales) que presenta Acordate,
+   * sus 3 pilares de estudio y el selector rápido de cifrado americano/latino.
+   * @param {'americano'|'latino'} notation Sistema de cifrado activo.
+   * @returns {HTMLElement} Tarjeta de bienvenida.
+   */
+  _buildWelcomeCard(notation) {
+    const tips = [
+      {
+        iconName: 'target',
+        title: 'Estudio libre, sin candados',
+        text: 'Elegí tu instrumento arriba y recorré Objetivos Técnicos o Caminos de Estilo (Jazz, Blues, Rock, Funk, Clásico, Bach).'
+      },
+      {
+        iconName: 'music',
+        title: 'Atril flexible y vivo',
+        text: 'Alterná entre Diagramas, Partitura, Mixto o Cifrado. En modo Orgánico o Vivo el comping varía y propone digitaciones con economía de movimiento.'
+      },
+      {
+        iconName: 'play',
+        title: 'Modo concentración al tocar',
+        text: 'Al poner Play se ocultan los menús para ver más música; al pausar o detener reaparecen todos los controles.'
+      }
+    ];
+
+    const notationSeg = el(
+      'div',
+      { className: 'm3-segmented home-welcome-card__notation', role: 'group', 'aria-label': 'Sistema de cifrado' },
+      [
+        { value: 'americano', label: 'Americano (C, Dm7)' },
+        { value: 'latino', label: 'Latino (Do, Rem7)' }
+      ].map((opt) =>
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'm3-segmented__btn',
+            ripple: true,
+            'aria-pressed': String(notation === opt.value),
+            onClick: () => this._vm.setChordNotation(opt.value)
+          },
+          [opt.label]
+        )
+      )
+    );
+
+    return el('section', { className: 'm3-card home-welcome-card', 'aria-label': 'Bienvenida a Acordate' }, [
+      el('div', { className: 'home-welcome-card__head' }, [
+        el('div', { className: 'home-welcome-card__title-group' }, [
+          el('span', { className: 'm3-badge m3-badge--primary' }, ['Bienvenido a Acordate']),
+          el('h2', { className: 'm3-title-md' }, ['Tu atril musical offline, sin tablatura'])
+        ]),
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'm3-icon-btn',
+            ripple: true,
+            'aria-label': 'Ocultar tarjeta de bienvenida',
+            title: 'Ocultar bienvenida (podés volver a verla en Ajustes)',
+            onClick: () => this._vm.dismissWelcome()
+          },
+          [icon('close', 18)]
+        )
+      ]),
+      el('p', { className: 'm3-body-md home-welcome-card__lead' }, [
+        'Practicá guitarra clásica, guitarra, bajo y piano con lectura real en pentagrama, armonía, escalas, acordes y entrenamiento de oído.'
+      ]),
+      el(
+        'div',
+        { className: 'home-welcome-card__grid' },
+        tips.map((t) =>
+          el('div', { className: 'home-welcome-card__item' }, [
+            el('div', { className: 'home-welcome-card__item-head' }, [
+              icon(t.iconName, 16),
+              el('strong', {}, [t.title])
+            ]),
+            el('p', { className: 'm3-body-sm' }, [t.text])
+          ])
+        )
+      ),
+      el('div', { className: 'home-welcome-card__footer' }, [
+        notationSeg,
+        el('div', { className: 'home-welcome-card__actions' }, [
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'm3-btn m3-btn--compact m3-btn--outlined',
+              ripple: true,
+              onClick: () => openNotationGuideModal()
+            },
+            [icon('help', 15), 'Guía de símbolos']
+          ),
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'm3-btn m3-btn--compact m3-btn--filled',
+              ripple: true,
+              onClick: () => this._vm.dismissWelcome()
+            },
+            ['Entendido']
+          )
+        ])
+      ])
+    ]);
   }
 
   /** Tarjeta destacada "Retomar ahora" / "Para empezar". */

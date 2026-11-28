@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v40 · App v1.11.0: Modo atril automático al reproducir — oculta barras y controles no esenciales en Play, los restaura en Pausa/Stop, con botón rápido «Controles» y preferencia configurable).
+ * Versión del caché estático de la PWA Acordate (v41 · App v1.12.0: tarjeta liviana de bienvenida descartable en Inicio sin modales, con selector rápido de cifrado y re-activación en Ajustes).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v40';
+const CACHE_NAME = 'acordate-static-v41';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline

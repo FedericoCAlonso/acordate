@@ -334,6 +334,14 @@ export class SettingsView {
       onChange: (v) => this._vm.setAutoFocusOnPlay(v)
     });
 
+    const welcomeSwitch = createSwitchRow({
+      id: 'set-welcome-card',
+      label: 'Mostrar tarjeta de bienvenida en Inicio',
+      description: 'Muestra el resumen rápido de Acordate arriba del Panel de Inicio',
+      checked: !s.welcomeDismissed,
+      onChange: (v) => this._vm.setShowWelcomeCard(v)
+    });
+
     const soundSelect = el(
       'select',
       {
@@ -376,6 +384,7 @@ export class SettingsView {
     const deviceCard = el('div', { className: 'm3-card', style: 'display:flex; flex-direction:column; gap:12px' }, [
       el('h2', { className: 'm3-title-md' }, ['Metrónomo y dispositivo']),
       autoFocusSwitch.row,
+      welcomeSwitch.row,
       wakeLockSwitch.row,
       el('div', {}, [
         syncSlider.wrap,
