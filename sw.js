@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v29 · App v1.5.0: integración unificada de cifrados/diagramas, Walking Bass reproducible con cursor, ScoreLayer y UX consolidada).
+ * Versión del caché estático de la PWA Acordate (v34 · App v1.9.0: Objetivos Técnicos y Caminos de Estilo sin candados + auditoría musicológica + Olas A/B/C: Funk/Soul/Neo-Soul, Rock/Hard Rock/Metal y Piano Clásico/Romántico).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v29';
+const CACHE_NAME = 'acordate-static-v34';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline
@@ -35,6 +35,7 @@ const PRECACHE_ASSETS = [
   './src/models/Practice.js',
   './src/models/PracticeMix.js',
   './src/models/Level.js',
+  './src/models/StudyGoal.js',
   './src/models/Exercise.js',
   './src/models/ChordProgression.js',
   './src/models/Scale.js',
@@ -70,12 +71,15 @@ const PRECACHE_ASSETS = [
   './src/services/HarmonyTimelineService.js',
   './src/services/PracticeFactoryService.js',
   './src/services/StudyRoutineService.js',
+  './src/services/StudyGoalService.js',
   './src/services/ImportExportService.js',
   './src/data/catalog.js',
   './src/data/catalog.json',
   './src/data/harmonyCatalog.json',
   './src/data/pianoCatalog.json',
   './src/data/techniqueCatalog.json',
+  './src/data/grooveCatalog.json',
+  './src/data/rockCatalog.json',
   './src/data/repertoireJazz.json',
   './src/data/repertoireTraditional.json',
   './src/data/repertoireClassical.json',

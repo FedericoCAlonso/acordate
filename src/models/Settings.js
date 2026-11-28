@@ -30,7 +30,8 @@ export const DEFAULT_SETTINGS = {
   leftHanded: false,
   metronomeSound: 'woodblock',
   countInMeasures: 1,
-  audioVisualOffsetMs: 0
+  audioVisualOffsetMs: 0,
+  activeGoalByInstrument: {}
 };
 
 /**
@@ -95,6 +96,23 @@ export class Settings {
     this.audioVisualOffsetMs = Number.isFinite(rawOffset)
       ? Math.max(-250, Math.min(250, Math.round(rawOffset)))
       : DEFAULT_SETTINGS.audioVisualOffsetMs;
+    /** Objetivo o camino de estudio activo elegido por el usuario para cada instrumento. */
+    const rawGoals = data.activeGoalByInstrument && typeof data.activeGoalByInstrument === 'object'
+      ? data.activeGoalByInstrument
+      : {};
+    this.activeGoalByInstrument = {};
+    for (const [inst, entry] of Object.entries(rawGoals)) {
+      if (
+        ['guitarra-clasica', 'guitarra', 'bajo', 'piano'].includes(inst) &&
+        entry &&
+        typeof entry === 'object' &&
+        ['technical', 'path'].includes(entry.kind) &&
+        typeof entry.id === 'string' &&
+        entry.id.trim()
+      ) {
+        this.activeGoalByInstrument[inst] = { kind: entry.kind, id: entry.id.trim() };
+      }
+    }
   }
 
   /**
@@ -128,7 +146,8 @@ export class Settings {
       leftHanded: this.leftHanded,
       metronomeSound: this.metronomeSound,
       countInMeasures: this.countInMeasures,
-      audioVisualOffsetMs: this.audioVisualOffsetMs
+      audioVisualOffsetMs: this.audioVisualOffsetMs,
+      activeGoalByInstrument: { ...this.activeGoalByInstrument }
     };
   }
 }

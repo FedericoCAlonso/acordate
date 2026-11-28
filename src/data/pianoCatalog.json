@@ -794,5 +794,171 @@
     "notes": "Cierra el repertorio de Nivel 5 con una piedra angular del contrapunto pianístico. Estudiá la aumentación del bajo en cc. 3–4 escuchando cómo sostiene la secuencia descendente de la mano derecha hasta cadenciar en Sol mayor (c. 7). Confirmar ornamentos (mordentes) con tu edición Urtext.",
     "origin": "builtin",
     "createdAt": "2026-11-25T00:00:00.000Z"
+  },
+  {
+    "id": "p-ola-c-czerny-op599-n19",
+    "version": 3,
+    "type": "melody",
+    "title": "Czerny — Estudio de agilidad y bajo de Alberti (estilo Op. 599 en Do)",
+    "instruments": ["piano"],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 2,
+    "tags": ["tecnica", "piano", "clasico", "czerny", "alberti", "articulacion", "mano-derecha", "mano-izquierda", "ola-c"],
+    "key": "C",
+    "timeSignature": "4/4",
+    "tempo": { "start": 72, "target": 112, "step": 5 },
+    "feeling": "straight",
+    "abc": "X:1\nT:Estudio de agilidad y bajo de Alberti (Czerny)\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C\"^2\"D\"^3\"E\"^4\"F \"^5\"G\"^4\"F\"^3\"E\"^2\"D | \"^1\"C\"^3\"E\"^5\"G\"^3\"E \"^2\"D4 |\n\"^2\"D\"^3\"E\"^4\"F\"^5\"G \"^4\"F\"^3\"E\"^2\"D\"^1\"C | \"^2\"B,\"^3\"D\"^5\"F\"^3\"D \"^1\"C4 |\n\"^1\"C\"^2\"D\"^3\"E\"^1\"F \"^2\"G\"^3\"A\"^4\"B\"^5\"c | \"^4\"B\"^3\"A\"^2\"G\"^1\"F \"^3\"E\"^2\"D\"^1\"C2 |\n\"^4\"F\"^3\"E\"^2\"D\"^1\"C \"^3\"E\"^2\"D\"^1\"C\"^2\"B, | \"^1\"C4 z4 |]\nV:2 clef=bass\n\"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, C,G,E,G, | C,G,E,G, \"_5\"G,,\"_1\"G,\"_2\"F,\"_1\"G, |\n\"_5\"G,,\"_1\"G,\"_2\"F,\"_1\"G, G,,G,F,G, | G,,G,F,G, \"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, |\n\"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, \"_5\"F,,\"_1\"C,\"_3\"A,,\"_1\"C, | \"_5\"G,,\"_1\"D,\"_2\"B,,\"_1\"D, \"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, |\n\"_5\"F,,\"_1\"C,\"_3\"A,,\"_1\"C, \"_5\"G,,\"_1\"D,\"_2\"B,,\"_1\"D, | \"_5\"C,4 z4 |]",
+    "goals": [
+      "Mantener el bajo de Alberti de mano izquierda en plano piano y uniforme mientras la mano derecha canta las escalas.",
+      "Ejecutar el paso de pulgar del compás 5 (dedos 1–2–3–1) sin levantar el codo ni acentuar el pulgar."
+    ],
+    "notes": "Estudio clásico fundamental inspirado en Carl Czerny Op. 599: consolida el equilibrio sonoro entre melodía ágil en MD y acompañamiento Alberti ligero en MI.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "p-ola-c-hanon-n1",
+    "version": 3,
+    "type": "melody",
+    "title": "Hanon — Ejercicio n.º 1 (extensión 1–2 e independencia de dedos 4–5)",
+    "instruments": ["piano"],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 3,
+    "tags": ["tecnica", "piano", "clasico", "hanon", "independencia", "digitacion", "mano-derecha", "mano-izquierda", "ola-c"],
+    "key": "C",
+    "timeSignature": "2/4",
+    "tempo": { "start": 60, "target": 108, "step": 5 },
+    "feeling": "straight",
+    "abc": "X:1\nT:Hanon — Ejercicio n.º 1 (ciclo ascendente y descendente)\nM:2/4\nL:1/16\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C\"^2\"E\"^3\"F\"^4\"G \"^5\"A\"^4\"G\"^3\"F\"^2\"E | \"^1\"D\"^2\"F\"^3\"G\"^4\"A \"^5\"B\"^4\"A\"^3\"G\"^2\"F |\n\"^1\"E\"^2\"G\"^3\"A\"^4\"B \"^5\"c\"^4\"B\"^3\"A\"^2\"G | \"^1\"F\"^2\"A\"^3\"B\"^4\"c \"^5\"d\"^4\"c\"^3\"B\"^2\"A |\n\"^5\"g\"^4\"e\"^3\"d\"^2\"c \"^1\"B\"^2\"c\"^3\"d\"^4\"e | \"^5\"f\"^4\"d\"^3\"c\"^2\"B \"^1\"A\"^2\"B\"^3\"c\"^4\"d |\n\"^5\"e\"^4\"c\"^3\"B\"^2\"A \"^1\"G\"^2\"A\"^3\"B\"^4\"c | \"^5\"d\"^4\"B\"^3\"A\"^2\"G \"^1\"F\"^2\"G\"^3\"A\"^4\"B | \"^1\"C8 |]\nV:2 clef=bass\n\"_5\"C,\"_4\"E,\"_3\"F,\"_2\"G, \"_1\"A,\"_2\"G,\"_3\"F,\"_4\"E, | \"_5\"D,\"_4\"F,\"_3\"G,\"_2\"A, \"_1\"B,\"_2\"A,\"_3\"G,\"_4\"F, |\n\"_5\"E,\"_4\"G,\"_3\"A,\"_2\"B, \"_1\"C\"_2\"B,\"_3\"A,\"_4\"G, | \"_5\"F,\"_4\"A,\"_3\"B,\"_2\"C \"_1\"D\"_2\"C\"_3\"B,\"_4\"A, |\n\"_1\"G\"_2\"E\"_3\"D\"_4\"C \"_5\"B,\"_4\"C\"_3\"D\"_2\"E | \"_1\"F\"_2\"D\"_3\"C\"_4\"B, \"_5\"A,\"_4\"B,\"_3\"C\"_2\"D |\n\"_1\"E\"_2\"C\"_3\"B,\"_4\"A, \"_5\"G,\"_4\"A,\"_3\"B,\"_2\"C | \"_1\"D\"_2\"B,\"_3\"A,\"_4\"G, \"_5\"F,\"_4\"G,\"_3\"A,\"_2\"B, | \"_5\"C,8 |]",
+    "goals": [
+      "Igualar el ataque de los dedos 4 y 5 en ambas manos sin rigidez en la muñeca ni en el antebrazo.",
+      "Practicar con ritmo parejo de semicorcheas y luego con variantes rítmicas (con puntillo y staccato ligero)."
+    ],
+    "notes": "De Charles-Louis Hanon, «El pianista virtuoso» (1873, dominio público). Usá el peso natural del brazo y relajá la muñeca después de cada grupo de ocho notas.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "rep-piano-brahms-wiegenlied",
+    "version": 3,
+    "type": "melody",
+    "title": "J. Brahms — Canción de cuna (Wiegenlied) Op. 49 n.º 4",
+    "instruments": ["piano"],
+    "category": "repertorio",
+    "style": "clasico-romantico",
+    "level": 1,
+    "tags": ["repertorio", "piano", "romantico", "brahms", "3-4", "ola-c"],
+    "key": "C",
+    "timeSignature": "3/4",
+    "tempo": { "start": 66, "target": 88, "step": 4 },
+    "form": "Tema completo en Do mayor, 16 compases (3/4)",
+    "rights": "public_domain",
+    "sourceRef": "Johannes Brahms (1833–1897), Fünf Lieder Op. 49 n.º 4 «Wiegenlied» (1868, dominio público, IMSLP). Arreglo pianístico en Do mayor.",
+    "verified": false,
+    "feeling": "waltz",
+    "focus": {
+      "piano": "Cantabile expresivo en mano derecha y acompañamiento de vals suave y sincopado en mano izquierda sin golpear el tiempo 1."
+    },
+    "abc": "X:1\nT:Canción de cuna (Wiegenlied) Op. 49 n.º 4 — J. Brahms\nM:3/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^3\"E E | \"^5\"G3 \"^3\"E E2 | \"^5\"G4 \"^3\"E \"^4\"G | \"^5\"c2 \"^4\"B3 \"^3\"A | \"^3\"A2 \"^2\"G2 \"^1\"D \"^2\"E |\n\"^3\"F2 \"^1\"D2 \"^1\"D \"^2\"E | \"^3\"F4 \"^1\"D \"^2\"F | \"^5\"B \"^4\"A \"^3\"G2 \"^4\"B2 | \"^5\"c4 \"^1\"C C |\n\"^5\"c4 \"^4\"A \"^2\"F | \"^3\"G4 \"^2\"E \"^1\"C | \"^2\"F2 \"^3\"G2 \"^4\"A2 | \"^3\"G4 \"^1\"C C |\n\"^5\"c4 \"^4\"A \"^2\"F | \"^3\"G4 \"^2\"E \"^1\"C | \"^4\"F2 \"^3\"E2 \"^2\"D2 | \"^1\"C4 |]\nV:2 clef=bass\nz2 | \"_5\"C,2 [E,G,]2 [E,G,]2 | C,2 [E,G,]2 [E,G,]2 | C,2 [E,G,]2 [E,G,]2 | \"_5\"G,,2 [F,G,]2 [F,G,]2 |\nG,,2 [F,G,]2 [F,G,]2 | G,,2 [F,G,]2 [F,G,]2 | G,,2 [F,G,]2 [F,G,]2 | \"_5\"C,2 [E,G,]2 [E,G,]2 |\n\"_5\"F,,2 [F,A,]2 [F,A,]2 | \"_5\"C,2 [E,G,]2 [E,G,]2 | \"_5\"F,,2 [F,A,]2 [F,A,]2 | \"_5\"G,,2 [F,G,]2 [F,G,]2 |\n\"_5\"F,,2 [F,A,]2 [F,A,]2 | \"_5\"C,2 [E,G,]2 [E,G,]2 | \"_5\"G,,2 [F,G,]2 [F,G,]2 | \"_5\"C,2 [E,G,]2 |]",
+    "goals": [
+      "Frasear la melodía romántica con legato continuo y respiración natural al final de cada frase de cuatro compases.",
+      "Mantener el acompañamiento en mano izquierda liviano y aterciopelado con pedal cambiado en cada compás."
+    ],
+    "notes": "Ideal como primera pieza romántica en gran pentagrama. Observá la anacrusa de dos corcheas y la amplitud lírica del salto de octava (Do4 → Do5) en el compás 9.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "rep-piano-mozart-k545",
+    "version": 3,
+    "type": "melody",
+    "title": "W. A. Mozart — Sonata en Do mayor K. 545, I. Allegro (Exposición)",
+    "instruments": ["piano"],
+    "category": "repertorio",
+    "style": "clasico-romantico",
+    "level": 3,
+    "tags": ["repertorio", "piano", "clasico", "mozart", "sonata", "alberti", "ola-c"],
+    "key": "C",
+    "timeSignature": "4/4",
+    "tempo": { "start": 76, "target": 120, "step": 6 },
+    "form": "Tema principal y escalas de transición (cc. 1–9)",
+    "rights": "public_domain",
+    "sourceRef": "W. A. Mozart (1756–1791), Sonata para piano n.º 16 en Do mayor K. 545 («Sonata facile», 1788) — I. Allegro cc. 1–9, Urtext IMSLP, Dominio público",
+    "verified": false,
+    "feeling": "straight",
+    "focus": {
+      "piano": "Claridad clásica mozartiana: bajo de Alberti liviano y transparente en MI, trino escrito en c. 4 y escalas en semicorcheas perleadas en cc. 5–8."
+    },
+    "abc": "X:1\nT:Sonata en Do mayor K. 545, I. Allegro (cc. 1–9) — W. A. Mozart\nM:4/4\nL:1/16\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"c8 \"^3\"e4 \"^5\"g4 | \"^2\"B6 (\"^3\"c\"^4\"d) \"^3\"c4 z4 | \"^4\"a8 \"^3\"g4 \"^5\"c'4 | \"^3\"g4 (\"^2\"f\"^3\"g\"^2\"f\"^1\"e) \"^2\"e4 z4 |\n\"^1\"A4 (\"^2\"B\"^3\"c\"^1\"d\"^2\"e) (\"^3\"f\"^4\"g\"^5\"a\"^4\"g) (\"^3\"f\"^2\"e\"^1\"d\"^3\"c) | \"^1\"G4 (\"^2\"A\"^3\"B\"^1\"c\"^2\"d) (\"^3\"e\"^4\"f\"^5\"g\"^4\"f) (\"^3\"e\"^2\"d\"^1\"c\"^3\"B) |\n\"^1\"F4 (\"^2\"G\"^3\"A\"^4\"B\"^1\"c) (\"^2\"d\"^3\"e\"^4\"f\"^3\"e) (\"^2\"d\"^1\"c\"^3\"B\"^2\"A) | \"^1\"E4 (\"^2\"F\"^3\"G\"^1\"A\"^2\"B) (\"^3\"c\"^4\"d\"^5\"e\"^4\"d) (\"^3\"c\"^2\"B\"^1\"A\"^2\"G) | \"^5\"d4 \"^1\"G4 G8 |]\nV:2 clef=bass\n\"_5\"C,2\"_1\"G,2\"_3\"E,2\"_1\"G,2 C,2G,2E,2G,2 | \"_4\"D,2\"_1\"G,2\"_2\"F,2\"_1\"G,2 \"_5\"C,2\"_1\"G,2\"_3\"E,2\"_1\"G,2 | \"_5\"C,2\"_1\"A,2\"_2\"F,2\"_1\"A,2 \"_5\"C,2\"_1\"G,2\"_3\"E,2\"_1\"G,2 | \"_5\"B,,2\"_1\"G,2\"_3\"D,2\"_1\"G,2 \"_5\"C,2\"_1\"G,2\"_3\"E,2\"_1\"G,2 |\n\"_3\"[F,A,]8 z8 | \"_3\"[E,G,]8 z8 |\n\"_3\"[D,F,]8 z8 | \"_3\"[C,E,]8 z8 | \"_5\"[G,,B,,D,G,]8 z8 |]",
+    "goals": [
+      "Tocar el bajo de Alberti de los compases 1–4 con sonido ligero (non legato / ligero legato) sin pedal excesivo.",
+      "Ejecutar las escalas en semicorcheas de cc. 5–8 con paso de pulgar silencioso y brillo uniforme."
+    ],
+    "notes": "Obra cumbre del clasicismo didáctico. En cc. 5–8 mantené los dedos curvos y cercanos a las teclas para lograr el toque perleado (jeu perlé) característico de Mozart.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "rep-piano-chopin-preludio-cm",
+    "version": 3,
+    "type": "melody",
+    "title": "F. Chopin — Preludio en Do menor Op. 28 n.º 20 (Largo, cc. 1–8)",
+    "instruments": ["piano"],
+    "category": "repertorio",
+    "style": "clasico-romantico",
+    "level": 4,
+    "tags": ["repertorio", "piano", "romantico", "chopin", "acordes", "conduccion-de-voces", "ola-c"],
+    "key": "Cm",
+    "timeSignature": "4/4",
+    "tempo": { "start": 44, "target": 58, "step": 2 },
+    "form": "Frases A (ff) y B (p), 8 compases (Largo en Do menor)",
+    "rights": "public_domain",
+    "sourceRef": "Frédéric Chopin (1810–1849), 24 Preludios Op. 28 n.º 20 en Do menor (1839) — cc. 1–8, Henle / IMSLP Urtext, Dominio público",
+    "verified": false,
+    "feeling": "ballad",
+    "focus": {
+      "piano": "Voicing coral romántico: proyectá la voz superior (dedo 5 de MD) cantando sobre acordes densos, con contraste dramático entre los compases 1–4 (ff) y el descenso cromático de 5–8 (p)."
+    },
+    "abc": "X:1\nT:Preludio en Do menor Op. 28 n.º 20 (cc. 1–8) — F. Chopin\nM:4/4\nL:1/8\nK:Cm\n%%staves {1 2}\nV:1 clef=treble\n\"^5\"[CEG]2 [CFA]2 [=B,FG]3/2 [=B,DG]/ [CEG]2 | [A,CE]2 [A,_DF]2 [G,_DE]3/2 [G,B,_D]/ [E,A,C]2 |\n[=B,DG]2 [CEG]2 [CD^FA]3/2 [CDG]/ [=B,DG]2 | [CEG]2 [CD^F]2 [=B,DG]3/2 [=B,DG]/ [=B,FG]2 |\n[G,CE]2 [G,=B,F]2 [G,CE]2 [=A,CE]2 | [A,CF]2 [G,B,=E]2 [A,CF]2 [G,=B,F]2 |\n[G,CE]2 [A,DF]2 [G,=B,F]3/2 [G,=B,D]/ [G,CE]2 | [G,CE]8 |]\nV:2 clef=bass\n\"_5\"[C,,C,]2 [F,,F,]2 [G,,G,]2 [C,,C,]2 | [A,,,A,,]2 [_D,,_D,]2 [E,,E,]2 [A,,,A,,]2 |\n[G,,,G,,]2 [C,,C,]2 [D,,D,]2 [G,,,G,,]2 | [G,,,G,,]2 [^F,,,^F,,]2 [G,,,G,,]4 |\n\"_5\"C,2 =B,,2 B,,2 =A,,2 | A,,2 G,,2 F,,2 G,,2 |\nC,2 F,,2 G,,2 C,2 | [C,,C,]8 |]",
+    "goals": [
+      "Hacer cantar la nota más aguda de cada acorde (voicing) con peso del brazo relajado sin golpear las teclas.",
+      "Renovar el pedal de sustain con limpieza en cada negra para escuchar el descenso cromático del bajo (Do–Si–Sib–La–Lab–Sol–Fa–Sol–Do)."
+    ],
+    "notes": "Estudio insuperable de armonía romántica y equilibrio de acordes (voicing). Prestá especial atención al cambio de color dinámico en el compás 5.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "rep-piano-beethoven-claro-de-luna",
+    "version": 3,
+    "type": "melody",
+    "title": "L. van Beethoven — Sonata «Claro de Luna» Op. 27 n.º 2, I. Adagio sostenuto (cc. 1–9)",
+    "instruments": ["piano"],
+    "category": "repertorio",
+    "style": "clasico-romantico",
+    "level": 5,
+    "tags": ["repertorio", "piano", "clasico", "romantico", "beethoven", "sonata", "tresillos", "pedal", "ola-c"],
+    "key": "C#m",
+    "timeSignature": "4/4",
+    "tempo": { "start": 48, "target": 60, "step": 2 },
+    "form": "Introducción y primera frase temática (cc. 1–9, tresillos continuos)",
+    "rights": "public_domain",
+    "sourceRef": "Ludwig van Beethoven (1770–1827), Sonata para piano n.º 14 en Do♯ menor Op. 27 n.º 2 («Quasi una fantasia», 1801) — I. Adagio sostenuto cc. 1–9, Urtext IMSLP, Dominio público",
+    "verified": false,
+    "feeling": "ballad",
+    "focus": {
+      "piano": "Tres planos sonoros simultáneos: octavas graves profundas en MI, tresillos murmurantes ppp en el centro de MD y la línea cantable del dedo 5 entrando en el compás 5."
+    },
+    "abc": "X:1\nT:Sonata «Claro de Luna» Op. 27 n.º 2, I. Adagio sostenuto (cc. 1–9) — Beethoven\nM:4/4\nL:1/8\nK:C#m\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"(3G,CE (3G,CE (3G,CE (3G,CE | (3G,CE (3G,CE (3G,CE (3G,CE |\n(3A,CE (3A,CE (3A,=DF (3A,DF | (3G,^B,F (3G,CE (3G,CD (3F,^B,D |\n(3E,G,C (3G,CE (3G,CE (3[G,G]C[EG] | (3[G,G]DF (3G,DF (3G,DF (3[G,G]D[FG] |\n(3[G,G]CE (3G,CE (3[A,A]CF (3A,C[FA] | (3[G,G]B,E (3G,B,E (3[F,F]B,D (3F,B,D | (3[E,G]B,E (3G,B,E (3G,B,E (3G,B,E |]\nV:2 clef=bass\n\"_5\"[C,,C,]8 | \"_5\"[B,,,B,,]8 |\n\"_5\"[A,,,A,,]4 [F,,,F,,]4 | [G,,,G,,]4 [G,,,G,,]4 |\n[C,,C,]8 | [^B,,,^B,,]8 |\n[C,,C,]4 [F,,,F,,]4 | [B,,,B,,]4 [B,,,B,,]4 | [E,,,E,,]8 |]",
+    "goals": [
+      "Diferenciar tres planos dinámicos independientes: bajo profundo, tresillos pianissimo y melodía cantable en el dedo 5 a partir del compás 5.",
+      "Escuchar el color dramático del acorde napolitano (Re mayor en 1.ª inversión) en la segunda mitad del compás 3."
+    ],
+    "notes": "Mantené los dedos pegados a las teclas (sin levantarlos) en los tresillos de acompañamiento y renová el pedal en cada cambio armónico de la mano izquierda.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
   }
 ]

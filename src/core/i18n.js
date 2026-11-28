@@ -86,7 +86,13 @@ export const STYLE_LABELS = {
   barroco: 'Barroco',
   'clasico-romantico': 'Clásico-romántico',
   tradicional: 'Tradicional',
-  tango: 'Tango'
+  tango: 'Tango',
+  funk: 'Funk',
+  soul: 'Soul',
+  neosoul: 'Neo-Soul',
+  rock: 'Rock clásico',
+  'hard-rock': 'Hard Rock',
+  metal: 'Heavy Metal'
 };
 
 /**

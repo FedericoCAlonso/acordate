@@ -185,7 +185,7 @@
         "section": "B"
       }
     ],
-    "abc": "X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\nz C E F | \"C\"G4- | \"C\"G C E F | \"C\"G4- | \"C\"G C E F | \"C\"G2 E2 | \"C\"C2 E2 | \"G7\"D4- | \"G7\"D z E D |\n\"C\"C3 E | \"C7\"G2 G G | \"F\"F4- | \"F\"F z E F | \"C\"G2 E2 | \"G7\"D2 D2 | \"C\"C4- | \"C\"C4 |]",
+    "abc": "X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\nz C E F | \"C\"G4- | \"C\"G C E F | \"C\"G4- | \"C\"G C E F | \"C\"G2 E2 | \"C\"C2 E2 | \"G7\"D4- | \"G7\"D z E D |\n\"C\"C3 E | \"C7\"G2 G F | \"F\"F4- | \"F\"F z E F | \"C\"G2 E2 | \"G7\"D2 D2 | \"C\"C4- | \"C\"C4 |]",
     "notes": "Las entradas en anacrusa (silencio en el tiempo 1, entrada en 2–3–4) son la clave rítmica del tema.",
     "goals": [
       "Entrar con precisión tras el silencio del primer tiempo en cada frase.",
@@ -326,7 +326,7 @@
         "section": "B"
       }
     ],
-    "abc": "X:1\nM:6/8\nL:1/8\nK:Am clef=treble-8\nA | \"Am\"c2 d e3/2 ^f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c2 A A3/2 ^G/ A | \"E7\"B2 ^G E2 A |\n\"Am\"c2 d e3/2 ^f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c3/2 B/ A \"E7\"^G3/2 ^F/ ^G | \"Am\"A3 A3 |\n\"C\"g3 g3/2 ^f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c2 A A3/2 ^G/ A | \"E7\"B2 ^G E3 |\n\"C\"g3 g3/2 ^f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c3/2 B/ A \"E7\"^G3/2 ^F/ ^G | \"Am\"A3 A2 |]",
+    "abc": "X:1\nM:6/8\nL:1/8\nK:Am clef=treble-8\nA | \"Am\"c2 d e3/2 ^f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c2 A A3/2 ^G/ A | \"E7\"B2 ^G E2 A |\n\"Am\"c2 d e3/2 ^f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c3/2 B/ A \"E7\"^G3/2 ^F/ ^G | \"Am\"A3 A3 |\n\"C\"g3 g3/2 f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c2 A A3/2 ^G/ A | \"E7\"B2 ^G E3 |\n\"C\"g3 g3/2 f/ e | \"G\"d2 B G3/2 A/ B | \"Am\"c3/2 B/ A \"E7\"^G3/2 ^F/ ^G | \"Am\"A3 A2 |]",
     "notes": "Observá el uso clásico de las notas alteradas ^F y ^G (escala menor melódica) en las cadencias hacia E7 y Am.",
     "goals": [
       "Leer con soltura las alteraciones accidentales Fa# y Sol# en primera posición.",
@@ -706,7 +706,7 @@
         "section": "B"
       }
     ],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=treble-8\nB,CD | \"C\"E3 D E A G E | \"F\"D C A,2 z C E F | \"C\"G3 A G E C E | \"G7\"D4 z B, C D |\n\"C\"E3 D E A G E | \"F\"D C A,2 z B, C D | \"C\"E3 F \"G7\"E D C D | \"C\"C4 z G A B |\n\"F\"c3 B B A G A | \"C\"G E C2 z G A B | \"Am\"c3 B B A G E | \"G7\"D4 z G G G |\n\"C\"e3 d \"F\"d c A c | \"C\"G E C2 z B, C D | \"C\"E A G E \"G7\"D C B, D | \"C\"C4 z |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=treble-8\nB,CD | \"C\"E3 D E A G E | \"F\"D C A,2 z C E F | \"C\"G3 A G E C E | \"G7\"D4 z B, C D |\n\"C\"E3 D E A G E | \"F\"D C A,2 z B, C D | \"C\"E3 F \"G7\"E D C B, | \"C\"C4 z G A B |\n\"F\"c3 B B A G A | \"C\"G E C2 z G A B | \"Am\"c3 B B A G E | \"G7\"D4 z G G G |\n\"C\"e3 d \"F\"d c A c | \"C\"G E C2 z B, C D | \"C\"E A G E \"G7\"D C A, B, | \"C\"C4 z |]",
     "notes": "Cuidado con el salto de rango desde las notas graves en 5.ª cuerda hasta el Mi agudo (1.ª cuerda al aire) en la sección B.",
     "goals": [
       "Conectar los cambios de posición del mango sin cortar la línea cantable.",
@@ -1478,8 +1478,8 @@
       "V",
       "I"
     ],
-    "abc": "X:1\nM:4/4\nL:1/16\nK:G clef=bass\nG,,D,B,A, B,D,B,D, G,,D,B,A, B,D,B,D, | G,,E,CB, CE,CE, G,,E,CB, CE,CE, |\nG,,F,CB, CF,CF, G,,F,CB, CF,CF, | G,,G,B,A, B,G,B,G, G,,G,B,A, B,G,B,G, |\nG,,E,B,A, B,G,F,G, E,G,F,G, B,,D,^C,B,, | G,,^C,A,G, A,^C,A,^C, G,,^C,A,G, A,^C,A,^C, |\nG,,D,A,G, A,F,D,F, G,,D,A,G, A,F,D,F, | G,,D,B,A, B,D,B,D, G,,4 z4 |]",
-    "notes": "Transcrito al rango real del bajo de 4 cuerdas (G,, = 4.ª cuerda traste 3, MIDI 31, hasta C = 1.ª cuerda traste 5, MIDI 48). Confirmar articulación con tu edición IMSLP.",
+    "abc": "X:1\nM:4/4\nL:1/16\nK:G clef=bass\nG,,D,B,A, B,D,B,D, G,,D,B,A, B,D,B,D, | G,,E,CB, CE,CE, G,,E,CB, CE,CE, |\nG,,F,CB, CF,CF, G,,F,CB, CF,CF, | G,,G,B,A, B,G,B,G, G,,G,B,A, B,G,F,G, |\nG,,E,B,A, B,G,F,G, E,G,F,G, B,,D,^C,B,, | ^C,G,A,G, A,G,A,G, ^C,G,A,G, A,G,A,G, |\nD,A,D^C DA,G,A, F,A,G,A, D,F,E,D, | G,,D,B,A, B,D,B,D, G,,4 z4 |]",
+    "notes": "Transcrito fielmente al rango real del bajo de 4 cuerdas (G,, = 4.ª cuerda traste 3, MIDI 31, hasta D = 1.ª cuerda traste 7, MIDI 50). Confirmar articulación con tu edición IMSLP.",
     "goals": [
       "Tocar los 8 compases con semicorcheas parejas y sin ruidos de cruce de cuerda.",
       "Hacer cantar la voz superior cambiante (B–c–c–B–B–A–A–B) sobre el pedal en Sol."

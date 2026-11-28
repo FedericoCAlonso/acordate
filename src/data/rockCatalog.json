@@ -1,0 +1,480 @@
+[
+  {
+    "id": "g-ola-b-rock-power-chords",
+    "version": 3,
+    "type": "mixed",
+    "title": "Power chords (quintas) y corcheas firmes (E5 – C5 – G5 – D5)",
+    "instruments": ["guitarra"],
+    "category": "acordes",
+    "style": "rock",
+    "level": 1,
+    "tags": ["acordes", "rock", "power", "mano-derecha", "corcheas", "ola-b"],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": { "start": 72, "target": 116, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "E5", "bars": 1, "section": "A" },
+      { "chord": "C5", "bars": 1, "section": "A" },
+      { "chord": "G5", "bars": 1, "section": "A" },
+      { "chord": "D5", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=treble-8\n\"E5\"!>![E,B,E] [E,B,E] [E,B,E] [E,B,E] !>![E,B,E] [E,B,E] [E,B,E] [E,B,E] |\n\"C5\"!>![CGc] [CGc] [CGc] [CGc] !>![CGc] [CGc] [CGc] [CGc] |\n\"G5\"!>![G,DG] [G,DG] [G,DG] [G,DG] !>![G,DG] [G,DG] [G,DG] [G,DG] |\n\"D5\"!>![DAd] [DAd] [DAd] [DAd] !>![DAd] [DAd] [DAd] [DAd] |]",
+    "goals": [
+      "Mantener corcheas parejas con ataque firme hacia abajo (downstrokes) acentuando los tiempos 1 y 3.",
+      "Silenciar las cuerdas agudas sobrantes con la cara interna del dedo índice izquierdo."
+    ],
+    "notes": "Base esencial del rock clásico: trasladá la misma forma de quinta (dedos 1–3–4) entre 6.ª y 5.ª cuerda sin levantar de más los dedos.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-rock-palm-muting",
+    "version": 3,
+    "type": "mixed",
+    "title": "Palm muting (P.M.) y contraste abierto/apagado (A5 – G5 – D5)",
+    "instruments": ["guitarra"],
+    "category": "tecnica",
+    "style": "rock",
+    "level": 2,
+    "tags": ["tecnica", "rock", "palm-muting", "mano-derecha", "power", "ritmo", "ola-b"],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": { "start": 80, "target": 128, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "A5", "bars": 2, "section": "A" },
+      { "chord": "G5", "bars": 1, "section": "A" },
+      { "chord": "D5", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"A5\"\"^P.M.\".A, .A, !>![A,EA] \"^P.M.\".A, .A, !>![A,EA] \"^P.M.\".A, .A, |\n\"A5\"\"^P.M.\".A, .A, !>![A,EA] \"^P.M.\".A, .A, !>![A,EA]2 z |\n\"G5\"\"^P.M.\".G, .G, !>![G,DG] \"^P.M.\".G, .G, !>![G,DG] \"^P.M.\".G, .G, |\n\"D5\"\"^P.M.\".D .D !>![DAd] \"^P.M.\".D .D !>![DAd]2 z |]",
+    "goals": [
+      "Apoyar el borde cubital de la palma derecha exactamente sobre las selletas del puente en las notas P.M.",
+      "Lograr un contraste dinámico marcado entre el chug apagado y el poder de cada quinta abierta acentuada."
+    ],
+    "notes": "Si el sonido en P.M. queda totalmente muerto, corré la palma unos milímetros hacia el puente; si suena demasiado abierto, adelantala apenas sobre las cuerdas.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-rock-pentatonica-fraseo",
+    "version": 3,
+    "type": "mixed",
+    "title": "Fraseo de Rock Clásico: pentatónica menor de La y dobles paradas",
+    "instruments": ["guitarra"],
+    "category": "escala",
+    "style": "rock",
+    "level": 2,
+    "tags": ["escala", "rock", "pentatonica", "ligados", "dobles-paradas", "mano-izquierda", "ola-b"],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": { "start": 76, "target": 116, "step": 5 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Am", "bars": 1, "section": "A" },
+      { "chord": "G", "bars": 1, "section": "A" },
+      { "chord": "F", "bars": 1, "section": "A" },
+      { "chord": "E7", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"Am\"(A c) (d e) [dg]2 (e d) | \"G\"(c d) (e g) [dg]2 (d B) |\n\"F\"(A c) (d c) [Ac]2 (A G) | \"E7\"(E G) (A B) ^G4 |]",
+    "goals": [
+      "Frasear dentro de la caja I de pentatónica menor de La (trastes 5–8) destacando las dobles paradas en cuartas.",
+      "Resolver expresivamente sobre la tercera mayor (Sol♯) al llegar al acorde dominante E7."
+    ],
+    "notes": "Probá luego aplicar vibrato controlado en las notas largas finales y estirar suavemente el Re hacia Mi como variante de rock clásico.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-hardrock-riff-mixolidio",
+    "version": 3,
+    "type": "mixed",
+    "title": "Riff Hard Rock en La mixolidio: quintas, b3 y síncopa",
+    "instruments": ["guitarra"],
+    "category": "ritmo",
+    "style": "hard-rock",
+    "level": 3,
+    "tags": ["ritmo", "hard-rock", "rock", "power", "sincopa", "mixolidio", "mano-derecha", "ola-b"],
+    "key": "A",
+    "timeSignature": "4/4",
+    "tempo": { "start": 84, "target": 126, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "A5", "bars": 1, "section": "A" },
+      { "chord": "G5", "bars": 0.5, "section": "A" },
+      { "chord": "D5", "bars": 0.5, "section": "A" },
+      { "chord": "A5", "bars": 1, "section": "A" },
+      { "chord": "C5", "bars": 0.5, "section": "A" },
+      { "chord": "G5", "bars": 0.5, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:A clef=treble-8\n\"A5\"!>![A,EA]2 \"^P.M.\".A, .A, (=C C) E2 | \"G5\"!>![=G,D=G]3 !>![DAd]4 z |\n\"A5\"!>![A,EA]2 \"^P.M.\".A, .A, (=G E) D2 | \"C5\"!>![=C=G=c]3 \"G5\"!>![=G,D=G]4 z |]",
+    "goals": [
+      "Acentuar los cambios sincopados hacia G5 y D5 dejando que el groove respire en los silencios.",
+      "Dominar el roce característico del hard rock entre la 3.ª menor (=C) y la 3.ª mayor (C♯) sobre La."
+    ],
+    "notes": "Lenguaje clásico de los años 70 (Led Zeppelin / AC/DC / Aerosmith): tocá con púa firme y corte seco en los silencios de corchea.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-hardrock-triadas-inversiones",
+    "version": 3,
+    "type": "mixed",
+    "title": "Tríadas Hard Rock sobre pedal de La (cuerdas 4–3–2)",
+    "instruments": ["guitarra"],
+    "category": "inversiones",
+    "style": "hard-rock",
+    "level": 3,
+    "tags": ["inversiones", "hard-rock", "rock", "triadas", "palm-muting", "mano-derecha", "ola-b"],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": { "start": 88, "target": 132, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Am", "bars": 1, "section": "A" },
+      { "chord": "G/A", "bars": 1, "section": "A" },
+      { "chord": "F/A", "bars": 1, "section": "A" },
+      { "chord": "G/A", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"Am\"\"^P.M.\".A, .A, !>![EAc] \"^P.M.\".A, .A, !>![EAc] \"^P.M.\".A, .A, |\n\"G/A\"\"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, .A, |\n\"F/A\"\"^P.M.\".A, .A, !>![CFA] \"^P.M.\".A, .A, !>![CFA] \"^P.M.\".A, .A, |\n\"G/A\"\"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, !>![EAc]4 |]",
+    "goals": [
+      "Mantener el pedal en la 5.ª cuerda al aire (La) con palm muting mientras las tríadas descienden con nitidez.",
+      "Evitar que suene la 1.ª cuerda al atacar las tríadas en el set de cuerdas 4–3–2."
+    ],
+    "notes": "Recurso emblemático del hard rock de los 80 (Van Halen / Randy Rhoads): los acordes en inversión sobre pedal grave crean amplitud sin necesidad de distorsión excesiva.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-hardrock-legato-3nps",
+    "version": 3,
+    "type": "mixed",
+    "title": "Legato Hard Rock en 3 notas por cuerda (Mi menor)",
+    "instruments": ["guitarra"],
+    "category": "tecnica",
+    "style": "hard-rock",
+    "level": 4,
+    "tags": ["tecnica", "hard-rock", "rock", "ligados", "hammer-on", "pull-off", "mano-izquierda", "ola-b"],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": { "start": 74, "target": 118, "step": 5 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Em", "bars": 2, "section": "A" },
+      { "chord": "C", "bars": 1, "section": "A" },
+      { "chord": "D", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"Em\"(E F G A) (F G A B) (G A B c) (A B c d) |\n\"Em\"(B c d e) (d c B A) (c B A G) (B A G F) |\n\"C\"(G A B c) (A B c d) (B c d e) (c d e g) |\n\"D\"(f e d c) (e d c B) (d c B A) B4 |]",
+    "goals": [
+      "Atacar con púa solo la primera nota de cada grupo de cuatro y sostener el volumen con hammer-ons y pull-offs firmes.",
+      "Mantener relajado el pulgar izquierdo detrás del mástil para cubrir aperturas de 3 notas por cuerda sin tensión."
+    ],
+    "notes": "Estudio ideal de fluidez para solos de hard rock y rock instrumental (Joe Satriani / Steve Vai): buscá igualdad de volumen entre las notas pulsadas y las ligadas.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-metal-galopa",
+    "version": 3,
+    "type": "mixed",
+    "title": "Galopa Heavy Metal en semicorcheas con palm muting (Em – C – D)",
+    "instruments": ["guitarra"],
+    "category": "tecnica",
+    "style": "metal",
+    "level": 3,
+    "tags": ["tecnica", "metal", "rock", "palm-muting", "pua-alterna", "semicorcheas", "mano-derecha", "ola-b"],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": { "start": 84, "target": 140, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "E5", "bars": 2, "section": "A" },
+      { "chord": "C5", "bars": 1, "section": "A" },
+      { "chord": "D5", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"E5\"\"^P.M.\"E,2 E, E, E,2 E, E, E,2 E, E, !>![E,B,E]2 \"^P.M.\"E, E, |\n\"E5\"\"^P.M.\"E,2 E, E, E,2 E, E, !>![G,DG]2 \"^P.M.\"E, E, !>![F,CF]2 \"^P.M.\"E, E, |\n\"C5\"\"^P.M.\"C2 C C C2 C C C2 C C !>![CGc]2 \"^P.M.\"C C |\n\"D5\"\"^P.M.\"D2 D D D2 D D !>![DAd]4 !>![B,FB]4 |]",
+    "goals": [
+      "Ejecutar cada célula de galopa (corchea + dos semicorcheas) con púa Abajo – Abajo–Arriba manteniendo la muñeca suelta.",
+      "Subir gradualmente de 84 a 140 BPM sin apurar las dos semicorcheas ni convertirlas en tresillos."
+    ],
+    "notes": "Firma rítmica clásica del Heavy Metal (Iron Maiden / Judas Priest). Escuchá atentamente la subdivisión binaria exacta de 4 semicorcheas por tiempo.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-metal-downpicking-16",
+    "version": 3,
+    "type": "mixed",
+    "title": "Riff Thrash / Metal en Mi frigio: pedal grave y tritono (E5 – F5 – Bb5)",
+    "instruments": ["guitarra"],
+    "category": "ritmo",
+    "style": "metal",
+    "level": 4,
+    "tags": ["ritmo", "metal", "palm-muting", "pua-alterna", "semicorcheas", "frigio", "mano-derecha", "ola-b"],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": { "start": 88, "target": 144, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "E5", "bars": 2, "section": "A" },
+      { "chord": "F5", "bars": 1, "section": "A" },
+      { "chord": "E5", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"E5\"\"^P.M.\"E,2 E,2 !>![=F,C=F]2 \"^P.M.\"E,2 E,2 !>![G,DG]2 \"^P.M.\"E,2 !>![_B,=F_B]2 |\n\"E5\"\"^P.M.\"E,2 E,2 !>![A,EA]2 \"^P.M.\"E,2 !>![G,DG]2 \"^P.M.\"E,2 !>![=F,C=F]4 |\n\"F5\"\"^P.M.\"=F,2 =F,2 !>![=F,C=F]2 \"^P.M.\"=F,2 =F,2 !>![G,DG]2 \"^P.M.\"E,2 !>![=F,C=F]2 |\n\"E5\"\"^P.M.\"E, E, E, E, !>![_B,=F_B]2 !>![A,EA]2 !>![G,DG]2 !>![=F,C=F]2 !>![E,B,E]4 |]",
+    "goals": [
+      "Mantener precisión quirúrgica de mano derecha al alternar ataques apagados en Mi grave con quintas cromáticas.",
+      "Reconocer el color agresivo de la 2.ª menor (Fa natural) y la 5.ª disminuida (Sib) propias del thrash y heavy metal."
+    ],
+    "notes": "Podés estudiarlo primero con púa alterna estricta y luego probar downpicking (púa hacia abajo) en las corcheas hasta 130+ BPM.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-metal-pedal-neoclasico",
+    "version": 3,
+    "type": "mixed",
+    "title": "Pedal-tone Neoclásico / Metal en La menor armónica (púa alterna)",
+    "instruments": ["guitarra"],
+    "category": "tecnica",
+    "style": "metal",
+    "level": 4,
+    "tags": ["tecnica", "metal", "pua-alterna", "menor-armonica", "semicorcheas", "mano-derecha", "mano-izquierda", "ola-b"],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": { "start": 76, "target": 124, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Am", "bars": 1, "section": "A" },
+      { "chord": "Dm", "bars": 1, "section": "A" },
+      { "chord": "E7", "bars": 1, "section": "A" },
+      { "chord": "Am", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Am clef=treble-8\n\"Am\"a e g e f e d e c e B e A e B e |\n\"Dm\"f d e d c d B d A d G d F d G d |\n\"E7\"^g e f e d e c e B e A e ^G e B e |\n\"Am\"a e c' e b e a e ^g e b e a4 |]",
+    "goals": [
+      "Sostener púa alternada estricta en las 16 semicorcheas destacando la línea melódica que desciende contra la nota pedal.",
+      "Controlar la sonoridad dramática del salto de segunda aumentada (Fa → Sol♯) de la escala menor armónica."
+    ],
+    "notes": "Clásico recurso barroco llevado al metal neoclásico (Bach / Yngwie Malmsteen / Randy Rhoads). Evitá movimientos exagerados de púa.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "g-ola-b-metal-arpegios-menor",
+    "version": 3,
+    "type": "mixed",
+    "title": "Arpegios Metal / Progresivo en semicorcheas (Am – F – Dm – E7)",
+    "instruments": ["guitarra"],
+    "category": "arpegio",
+    "style": "metal",
+    "level": 5,
+    "tags": ["arpegio", "metal", "pua-alterna", "caged", "semicorcheas", "mano-derecha", "mano-izquierda", "ola-b"],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": { "start": 72, "target": 120, "step": 5 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Am", "bars": 1, "section": "A" },
+      { "chord": "F", "bars": 1, "section": "A" },
+      { "chord": "Dm", "bars": 1, "section": "A" },
+      { "chord": "E7", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Am clef=treble-8\n\"Am\"A c e a c' a e c A c e a c' a e c |\n\"F\"F A c f a f c A F A c f a f c A |\n\"Dm\"D F A d f d A F D F A d f d A F |\n\"E7\"^G B d f ^g f d B E ^G B e ^g4 |]",
+    "goals": [
+      "Separar limpiamente cada nota del arpegio levantando cada dedo izquierdo al pasar a la cuerda siguiente (sin que suenen como acorde).",
+      "Practicar primero con púa alterna estricta y luego probar barrido controlado (economy/sweep picking)."
+    ],
+    "notes": "En el compás 4 observá la sustitución clásica del metal neoclásico: arpegio de Sol♯ disminuido 7 (^G–B–D–F) resolviendo hacia E7 y Am.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "b-ola-b-rock-corcheas-pua",
+    "version": 3,
+    "type": "mixed",
+    "title": "Rock Clásico al bajo: corcheas parejas y pasos (Em – C – G – D)",
+    "instruments": ["bajo"],
+    "category": "ritmo",
+    "style": "rock",
+    "level": 1,
+    "tags": ["ritmo", "bajo", "rock", "corcheas", "alternancia", "mano-derecha", "ola-b"],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": { "start": 76, "target": 124, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Em", "bars": 1, "section": "A" },
+      { "chord": "C", "bars": 1, "section": "A" },
+      { "chord": "G", "bars": 1, "section": "A" },
+      { "chord": "D", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=bass\n\"Em\"E,, E,, E,, E,, E,, E,, G,, B,, | \"C\"C, C, C, C, C, C, B,, A,, |\n\"G\"G,, G,, G,, G,, G,, G,, A,, B,, | \"D\"D, D, D, D, D, C, B,, A,, |]",
+    "goals": [
+      "Sostener corcheas con volumen y ataque idénticos durante los cuatro compases (dedos i–m o púa alternada).",
+      "Conectar cada cambio de acorde en el tiempo 4 sin apresurar el pulso."
+    ],
+    "notes": "La base más útil del rock: un pulso inquebrantable en corcheas amarrado al bombo con notas de paso claras hacia cada raíz.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "b-ola-b-rock-octavas-quintas",
+    "version": 3,
+    "type": "mixed",
+    "title": "Drive Rock en octavas y quintas: energía mixolidia (A – G – D – E)",
+    "instruments": ["bajo"],
+    "category": "ritmo",
+    "style": "rock",
+    "level": 2,
+    "tags": ["ritmo", "bajo", "rock", "raiz y octava", "raiz y quinta", "mixolidio", "ola-b"],
+    "key": "A",
+    "timeSignature": "4/4",
+    "tempo": { "start": 84, "target": 130, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "A", "bars": 1, "section": "A" },
+      { "chord": "G", "bars": 1, "section": "A" },
+      { "chord": "D", "bars": 1, "section": "A" },
+      { "chord": "E", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:A clef=bass\n\"A\"A,, A, E, A, A,, A, =G, E, | \"G\"=G,, =G, D, =G, =G,, =G, E, D, |\n\"D\"D, A, D, A, D, F, A, F, | \"E\"E,, E, B,, E, E,, F,, G,, B,, |]",
+    "goals": [
+      "Saltar entre la raíz grave y su octava/quinta sin dejar sonar ambas cuerdas superpuestas.",
+      "Mantener un pulso rock propulsivo destacando la 7.ª menor (=G) en el primer compás."
+    ],
+    "notes": "Ideal para desarrollar agilidad de cruce de cuerdas en el bajo rock clásico (estilo John Paul Jones / Chris Squire).",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "b-ola-b-hardrock-riff-unisono",
+    "version": 3,
+    "type": "mixed",
+    "title": "Riff Hard Rock al unísono: pentatónica menor y blue note (Em)",
+    "instruments": ["bajo"],
+    "category": "tecnica",
+    "style": "hard-rock",
+    "level": 3,
+    "tags": ["tecnica", "bajo", "hard-rock", "rock", "pentatonica", "ligados", "mano-izquierda", "ola-b"],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": { "start": 82, "target": 124, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "E5", "bars": 2, "section": "A" },
+      { "chord": "G5", "bars": 1, "section": "A" },
+      { "chord": "A5", "bars": 0.5, "section": "A" },
+      { "chord": "G5", "bars": 0.5, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=bass\n\"E5\"E,,2 (G,, A,,) _B,, A,, G,, E,, | \"E5\"E,,2 (G,, A,,) B,,2 D,2 |\n\"G5\"G,,2 (B,, D,) E, D, B,, G,, | \"A5\"A,,2 (C, D,) \"G5\"G,,2 (B,, D,) |]",
+    "goals": [
+      "Articular con peso y claridad los ligados ascendentes y la blue note (Sib) característica del hard rock.",
+      "Sincronizar con exactitud los cierres de frase junto al riff de guitarra."
+    ],
+    "notes": "Inspirado en Geezer Butler (Black Sabbath) y Roger Glover (Deep Purple): tocá con firmeza cerca de la pastilla del puente para lograr definición en graves.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "b-ola-b-hardrock-pedal-bajo",
+    "version": 3,
+    "type": "mixed",
+    "title": "Pedal de La en Hard Rock: resistencia y cortes sincopados",
+    "instruments": ["bajo"],
+    "category": "tecnica",
+    "style": "hard-rock",
+    "level": 3,
+    "tags": ["tecnica", "bajo", "hard-rock", "rock", "alternancia", "mano-derecha", "sincopa", "ola-b"],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": { "start": 88, "target": 136, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Am", "bars": 1, "section": "A" },
+      { "chord": "G/A", "bars": 1, "section": "A" },
+      { "chord": "F/A", "bars": 1, "section": "A" },
+      { "chord": "E7", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=bass\n\"Am\"A,, A,, !>!A, A,, A,, !>!G, A,, A,, | \"G/A\"A,, A,, !>!G, A,, A,, !>!E, A,, A,, |\n\"F/A\"A,, A,, !>!F, A,, A,, !>!E, A,, A,, | \"E7\"E,, E,, !>!E, E,, !>!G, !>!^G, !>!B,2 |]",
+    "goals": [
+      "Mantener relajada la mano derecha en el pedal continuo sobre la 3.ª cuerda al aire (La) sin cansancio.",
+      "Hacer resaltar los acentos agudos en la 1.ª y 2.ª cuerda sin alterar la regularidad de las corcheas."
+    ],
+    "notes": "Complemento directo del estudio de tríadas sobre pedal en guitarra: trabajá con alternancia i–m o púa alternada.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "b-ola-b-metal-galopa-bajo",
+    "version": 3,
+    "type": "mixed",
+    "title": "Galopa Heavy Metal en bajo: alternancia veloz i–m / tres dedos (Em)",
+    "instruments": ["bajo"],
+    "category": "tecnica",
+    "style": "metal",
+    "level": 4,
+    "tags": ["tecnica", "bajo", "metal", "rock", "alternancia", "semicorcheas", "mano-derecha", "ola-b"],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": { "start": 84, "target": 144, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "E5", "bars": 2, "section": "A" },
+      { "chord": "C5", "bars": 1, "section": "A" },
+      { "chord": "D5", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=bass\n\"E5\"E,,2 E,, E,, E,,2 E,, E,, E,,2 E,, E,, E,,2 G,, B,, |\n\"E5\"E,,2 E,, E,, E,,2 E,, E,, G,,2 G,, G,, F,,2 F,, F,, |\n\"C5\"C,2 C, C, C,2 C, C, C,2 C, C, C,2 B,, A,, |\n\"D5\"D,2 D, D, D,2 D, D, D,2 C, B,, A,,2 G,, F,, |]",
+    "goals": [
+      "Sostener el patrón de galopa (corchea + 2 semicorcheas) parejo y definido con dos dedos (i–m) o tres dedos (a–m–i).",
+      "Incrementar el tempo progresivamente con el Entrenador de velocidad sin tensar el antebrazo."
+    ],
+    "notes": "Clásico entrenamiento estilo Steve Harris (Iron Maiden). Si usás técnica de 3 dedos, cuidá que el anular (a) tenga el mismo volumen que índice y medio.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  },
+  {
+    "id": "b-ola-b-metal-5c-drop-riff",
+    "version": 3,
+    "type": "mixed",
+    "title": "Bajo 5 cuerdas Metal / Progresivo: riffs graves en Si menor (B0)",
+    "instruments": ["bajo"],
+    "tuning": "bass-5",
+    "category": "tecnica",
+    "style": "metal",
+    "level": 5,
+    "tags": ["tecnica", "bajo", "bajo-5", "metal", "rock", "semicorcheas", "sincopa", "mano-izquierda", "ola-b"],
+    "key": "Bm",
+    "timeSignature": "4/4",
+    "tempo": { "start": 84, "target": 136, "step": 6 },
+    "feeling": "straight",
+    "comping": "rock-corcheas",
+    "progression": [
+      { "chord": "Bm", "bars": 1, "section": "A" },
+      { "chord": "G", "bars": 1, "section": "A" },
+      { "chord": "Em", "bars": 1, "section": "A" },
+      { "chord": "F#7", "bars": 1, "section": "A" }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Bm clef=bass\n\"Bm\"!>!B,,,2 B,,, B,,, D,,2 B,,,2 !>!F,,2 B,,, B,,, E,,2 D,,2 |\n\"G\"!>!G,,2 G,, G,, B,,2 G,,2 !>!D,2 G,, G,, C,2 B,,2 |\n\"Em\"!>!E,,2 E,, E,, G,,2 E,,2 !>!B,,2 E,, E,, A,,2 G,,2 |\n\"F#7\"!>!F,,2 F,, F,, ^A,,2 F,,2 !>!C,2 ^A,, F,, E,,2 D,,2 |]",
+    "goals": [
+      "Controlar la definición y el muteo de la 5.ª cuerda grave (Si0 / B,,,) sin que retumbe sobre las demás cuerdas.",
+      "Mantener limpieza rítmica en las síncopas de semicorchea y en el arpegio dominante F♯7 (con La♯)."
+    ],
+    "notes": "Requiere bajo de 5 cuerdas (afinación estándar B0–E1–A1–D2–G2). Apoyá el pulgar flotante sobre la 5.ª cuerda apenas pasás a tocar en Mi, La o Re.",
+    "origin": "builtin",
+    "createdAt": "2026-11-28T00:00:00.000Z"
+  }
+]

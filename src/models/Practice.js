@@ -41,7 +41,7 @@ export const VALID_RIGHTS = ['public_domain', 'harmony_only', 'user_import'];
 /**
  * Estilos musicales admitidos para filtrar el repertorio.
  */
-export const VALID_STYLES = ['jazz', 'blues', 'bossa', 'barroco', 'clasico-romantico', 'tradicional', 'tango'];
+export const VALID_STYLES = ['jazz', 'blues', 'bossa', 'barroco', 'clasico-romantico', 'tradicional', 'tango', 'funk', 'soul', 'neosoul', 'rock', 'hard-rock', 'metal'];
 
 /**
  * Orígenes válidos de una práctica: incluida (solo lectura) o creada por el usuario.

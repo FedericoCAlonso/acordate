@@ -2,8 +2,13 @@ import { ComputedObservable, Observable } from '../core/Observable.js';
 import { LEVELS } from '../models/Level.js';
 import { VALID_INSTRUMENTS } from '../models/Practice.js';
 import {
+  buildGoalRoutine,
+  getStylePathsForInstrument,
+  getTechnicalGoalsForInstrument,
+  resolveActiveGoal
+} from '../services/StudyGoalService.js';
+import {
   AREA_ORDER,
-  buildTodayRoutine,
   filterPractices,
   groupPracticesByLevel,
   pickContinueCard
@@ -11,10 +16,13 @@ import {
 
 export { AREA_ORDER };
 
+/** Pestañas válidas de la pantalla de Prácticas. */
+const VALID_SECTIONS = ['tecnica', 'caminos', 'repertorio', 'mias'];
+
 /**
- * ViewModel de la pantalla de Prácticas organizada como "Ruta".
- * Coordina filtros reactivos, sección Repertorio, Mis prácticas y delega el armado
- * de rutinas, filtrado y agrupación en `StudyRoutineService`.
+ * ViewModel de la pantalla de Prácticas organizada por Objetivos Técnicos y Caminos de Estilo.
+ * Coordina las 4 pestañas (`Técnica`, `Caminos`, `Repertorio`, `Mis prácticas`),
+ * filtros reactivos, selección de objetivo activo y armado de rutinas.
  */
 export class PracticeListViewModel {
   /**
@@ -29,7 +37,7 @@ export class PracticeListViewModel {
     this.instrumentFilter = new Observable(appVm.settings.value.defaultInstrument || 'guitarra');
     /** Filtro de tipo ('todos' | 'melody' | 'harmony' | 'mixed'). */
     this.typeFilter = new Observable('todos');
-    /** Filtro de nivel ('todos' | 1..5). */
+    /** Filtro de dificultad/nivel ('todos' | 1..5). */
     this.levelFilter = new Observable('todos');
     /** Filtro de área/categoría ('todos' | categoría). */
     this.categoryFilter = new Observable('todos');
@@ -37,17 +45,23 @@ export class PracticeListViewModel {
     this.originFilter = new Observable('todos');
     /** Filtro por etiqueta. */
     this.tagFilter = new Observable('');
+    /** Filtro rápido de dificultad dentro de Técnica / Caminos ('todos' | 1..5). */
+    this.goalDifficultyFilter = new Observable('todos');
     /** Filtro de estilo en Repertorio. */
     this.repertoireStyleFilter = new Observable('todos');
     /** Filtro de derechos en Repertorio. */
     this.repertoireRightsFilter = new Observable('todos');
-    /** Filtro de nivel en Repertorio. */
+    /** Filtro de dificultad en Repertorio. */
     this.repertoireLevelFilter = new Observable('todos');
     /** Texto libre de búsqueda en la Search Bar. */
     this.searchQuery = new Observable('');
-    /** Pestaña activa dentro de Prácticas ('ruta' | 'repertorio' | 'mias'). */
-    this.activeSection = new Observable('ruta');
-    /** Nivel actualmente seleccionado en la ruta de niveles (null = automático). */
+    /** Pestaña activa dentro de Prácticas ('tecnica' | 'caminos' | 'repertorio' | 'mias'). */
+    this.activeSection = new Observable('tecnica');
+    /** Objetivo técnico actualmente seleccionado (null = automático). */
+    this.selectedTechnicalGoalId = new Observable(null);
+    /** Camino de estilo actualmente seleccionado (null = automático). */
+    this.selectedStylePathId = new Observable(null);
+    /** Nivel actualmente seleccionado (compatibilidad heredada). */
     this.expandedLevel = new Observable(null);
 
     /** Prácticas pertenecientes al instrumento seleccionado actualmente. */
@@ -60,10 +74,39 @@ export class PracticeListViewModel {
       }
     );
 
-    /** Estado de desbloqueo y anillo de progreso por nivel para el instrumento activo. */
+    /** Estado por nivel (mantenido por compatibilidad con APIs previas). */
     this.levelsStatus = new ComputedObservable(
       [this.instrumentPractices, appVm.progress],
       () => appVm.progress.value.getLevelsStatus(this.instrumentPractices.value)
+    );
+
+    /** Objetivos técnicos (6 pilares) para el instrumento activo con métricas en vivo. */
+    this.technicalGoals = new ComputedObservable(
+      [this.instrumentFilter, this.instrumentPractices, appVm.progress],
+      () => getTechnicalGoalsForInstrument(this.instrumentFilter.value, this.instrumentPractices.value, appVm.progress.value)
+    );
+
+    /** Caminos de estilo pertinentes al instrumento activo con etapas pedagógicas y métricas. */
+    this.stylePaths = new ComputedObservable(
+      [this.instrumentFilter, this.instrumentPractices, appVm.progress],
+      () => getStylePathsForInstrument(this.instrumentFilter.value, this.instrumentPractices.value, appVm.progress.value)
+    );
+
+    /** Referencia persistida del objetivo activo elegido para el instrumento actual. */
+    this.activeGoalRef = new ComputedObservable(
+      [appVm.settings, this.instrumentFilter],
+      () => appVm.settings.value.activeGoalByInstrument?.[this.instrumentFilter.value] || null
+    );
+
+    /** Objetivo activo completo resuelto (técnico o camino de estilo). */
+    this.activeGoal = new ComputedObservable(
+      [this.instrumentFilter, this.activeGoalRef, this.instrumentPractices, appVm.progress],
+      () => resolveActiveGoal(
+        this.instrumentFilter.value,
+        this.activeGoalRef.value,
+        this.instrumentPractices.value,
+        appVm.progress.value
+      )
     );
 
     /** Cantidad de filtros secundarios activos dentro del bottom sheet. */
@@ -114,7 +157,7 @@ export class PracticeListViewModel {
       () => this.instrumentPractices.value.filter((p) => p.origin === 'user')
     );
 
-    /** Piezas de la sección Repertorio filtradas por instrumento, estilo, derechos y nivel. */
+    /** Piezas de la sección Repertorio filtradas por instrumento, estilo, derechos y dificultad. */
     this.repertoirePractices = new ComputedObservable(
       [
         this.instrumentPractices,
@@ -153,13 +196,13 @@ export class PracticeListViewModel {
       () => pickContinueCard(this.instrumentPractices.value, appVm.progress.value, this.instrumentFilter.value)
     );
 
-    /** Rutina sugerida "Sesión de hoy" (~15 minutos). */
+    /** Rutina sugerida "Sesión de hoy" enfocada en el objetivo activo (~15 minutos). */
     this.todayRoutine = new ComputedObservable(
-      [this.instrumentPractices, this.levelsStatus, appVm.progress],
-      () => buildTodayRoutine(this.instrumentPractices.value, this.levelsStatus.value, appVm.progress.value)
+      [this.activeGoal, this.instrumentPractices, appVm.progress],
+      () => buildGoalRoutine(this.activeGoal.value, this.instrumentPractices.value, appVm.progress.value)
     );
 
-    /** Ruta de los 5 niveles con sus prácticas agrupadas por área pedagógica. */
+    /** Agrupación heredada por niveles (mantenida por compatibilidad con tests existentes). */
     this.groupedByLevel = new ComputedObservable(
       [this.filteredPractices, this.levelsStatus],
       () => groupPracticesByLevel(this.filteredPractices.value, this.levelsStatus.value)
@@ -180,12 +223,88 @@ export class PracticeListViewModel {
     });
   }
 
-  /** Cambia la pestaña activa dentro de Prácticas ('ruta' | 'repertorio' | 'mias'). */
+  /**
+   * Cambia la pestaña activa dentro de Prácticas ('tecnica' | 'caminos' | 'repertorio' | 'mias').
+   * Acepta el alias histórico 'ruta' redirigiéndolo limpiamente a 'tecnica'.
+   * @param {string} tab Nombre de pestaña.
+   */
   setActiveSection(tab) {
-    const valid = ['ruta', 'repertorio', 'mias'].includes(tab) ? tab : 'ruta';
+    const normalized = tab === 'ruta' ? 'tecnica' : tab;
+    const valid = VALID_SECTIONS.includes(normalized) ? normalized : 'tecnica';
     if (this.activeSection.value !== valid) {
       this.activeSection.set(valid);
     }
+  }
+
+  /** Selecciona un objetivo técnico concreto para inspeccionar sus ejercicios. */
+  selectTechnicalGoal(goalId) {
+    this.selectedTechnicalGoalId.set(goalId || null);
+    this.goalDifficultyFilter.set('todos');
+  }
+
+  /** Selecciona un camino de estilo concreto para inspeccionar sus etapas. */
+  selectStylePath(pathId) {
+    this.selectedStylePathId.set(pathId || null);
+    this.goalDifficultyFilter.set('todos');
+  }
+
+  /**
+   * Devuelve el objetivo técnico actualmente visible (elegido manualmente, activo si es técnico, o el primero disponible).
+   * @returns {object|null} Objetivo técnico seleccionado.
+   */
+  getSelectedTechnicalGoal() {
+    const goals = this.technicalGoals.value;
+    if (goals.length === 0) return null;
+    const explicit = this.selectedTechnicalGoalId.value;
+    if (explicit) {
+      const found = goals.find((g) => g.id === explicit);
+      if (found) return found;
+    }
+    const active = this.activeGoalRef.value;
+    if (active?.kind === 'technical') {
+      const found = goals.find((g) => g.id === active.id);
+      if (found) return found;
+    }
+    return goals.find((g) => g.practices.length > 0) || goals[0];
+  }
+
+  /**
+   * Devuelve el camino de estilo actualmente visible (elegido manualmente, activo si es camino, o el primero disponible).
+   * @returns {object|null} Camino de estilo seleccionado.
+   */
+  getSelectedStylePath() {
+    const paths = this.stylePaths.value;
+    if (paths.length === 0) return null;
+    const explicit = this.selectedStylePathId.value;
+    if (explicit) {
+      const found = paths.find((p) => p.id === explicit);
+      if (found) return found;
+    }
+    const active = this.activeGoalRef.value;
+    if (active?.kind === 'path') {
+      const found = paths.find((p) => p.id === active.id);
+      if (found) return found;
+    }
+    return paths.find((p) => p.practices.length > 0) || paths[0];
+  }
+
+  /** Fija un objetivo técnico o camino de estilo como objetivo activo del instrumento actual. */
+  async setActiveGoal(kind, id, label = '') {
+    const inst = this.instrumentFilter.value;
+    if (!VALID_INSTRUMENTS.includes(inst)) return;
+    await this._appVm.setActiveStudyGoal(inst, kind, id, label);
+  }
+
+  /** Inicia una sesión guiada enfocada específicamente en el objetivo o camino indicado. */
+  startGoalRoutine(goal) {
+    const routine = buildGoalRoutine(goal, this.instrumentPractices.value, this._appVm.progress.value);
+    if (!routine || routine.items.length === 0) return;
+    this._appVm.startStudySession(routine);
+  }
+
+  /** Establece el filtro rápido de dificultad dentro de Técnica / Caminos. */
+  setGoalDifficulty(value) {
+    this.goalDifficultyFilter.set(value === 'todos' ? 'todos' : Number(value));
   }
 
   /** Establece filtro de tipo de práctica. */
@@ -194,12 +313,15 @@ export class PracticeListViewModel {
   /** Cambia el instrumento fijo superior y lo recuerda en Ajustes. */
   setInstrument(value) {
     this.instrumentFilter.set(value);
+    this.selectedTechnicalGoalId.set(null);
+    this.selectedStylePathId.set(null);
+    this.goalDifficultyFilter.set('todos');
     if (VALID_INSTRUMENTS.includes(value)) {
       this._appVm.updateSettings({ defaultInstrument: value });
     }
   }
 
-  /** Establece filtro de nivel. */
+  /** Establece filtro de dificultad/nivel. */
   setLevel(value) { this.levelFilter.set(value === 'todos' ? 'todos' : Number(value)); }
   /** Establece filtro de categoría/área. */
   setCategory(value) { this.categoryFilter.set(value); }
@@ -220,13 +342,13 @@ export class PracticeListViewModel {
     this.searchQuery.set('');
   }
 
-  /** Abre o colapsa un nivel específico en la ruta. */
+  /** Abre o colapsa un nivel específico (compatibilidad heredada). */
   toggleLevelExpanded(levelNumber) {
     const current = this.getActiveExpandedLevel();
     this.expandedLevel.set(current === levelNumber ? 0 : levelNumber);
   }
 
-  /** Determina qué nivel debe mostrarse expandido por defecto. */
+  /** Determina qué nivel debe mostrarse expandido por defecto (compatibilidad heredada). */
   getActiveExpandedLevel() {
     if (this.expandedLevel.value !== null) return this.expandedLevel.value;
     const statusMap = this.levelsStatus.value;
@@ -254,7 +376,7 @@ export class PracticeListViewModel {
   /** Navega al editor para crear una práctica nueva. */
   createNewPractice() { this._appVm.navigate('#/editor/nueva'); }
 
-  /** Desbloquea un nivel manualmente si el usuario decide saltarlo. */
+  /** Desbloquea un nivel manualmente (compatibilidad heredada). */
   skipLevel(levelNumber) { this._appVm.skipToLevel(levelNumber); }
 
   /**
@@ -278,6 +400,10 @@ export class PracticeListViewModel {
     this.filteredPractices.dispose();
     this.isFiltering.dispose();
     this.activeFilterCount.dispose();
+    this.activeGoal.dispose();
+    this.activeGoalRef.dispose();
+    this.stylePaths.dispose();
+    this.technicalGoals.dispose();
     this.levelsStatus.dispose();
     this.instrumentPractices.dispose();
   }

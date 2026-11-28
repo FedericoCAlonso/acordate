@@ -1,0 +1,232 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { EventBus } from '../src/core/EventBus.js';
+import { Router } from '../src/core/Router.js';
+import { loadBuiltinCatalog } from '../src/data/catalog.js';
+import { Practice, VALID_INSTRUMENTS } from '../src/models/Practice.js';
+import { Settings } from '../src/models/Settings.js';
+import { STYLE_PATHS, TECHNICAL_GOALS, getDifficultyLabel } from '../src/models/StudyGoal.js';
+import { ImportExportService } from '../src/services/ImportExportService.js';
+import {
+  buildGoalRoutine,
+  classifyPracticeTechnicalGoals,
+  getStylePathsForInstrument,
+  getTechnicalGoalsForInstrument,
+  resolveActiveGoal
+} from '../src/services/StudyGoalService.js';
+import { AppViewModel } from '../src/viewmodels/AppViewModel.js';
+import { HomeViewModel } from '../src/viewmodels/HomeViewModel.js';
+import { PracticeListViewModel } from '../src/viewmodels/PracticeListViewModel.js';
+import { ProgressViewModel } from '../src/viewmodels/ProgressViewModel.js';
+
+function createMemoryEnv(practices) {
+  let savedSettings = null;
+  let savedProgress = null;
+  const storageService = {
+    getUserPractices: async () => [],
+    saveUserPractice: async () => {},
+    deleteUserPractice: async () => {},
+    loadSettings: async () => savedSettings,
+    saveSettings: async (s) => { savedSettings = s; },
+    loadProgress: async () => savedProgress,
+    saveProgress: async (p) => { savedProgress = p; },
+    loadPracticeMixes: async () => ({}),
+    savePracticeMixes: async () => {},
+    loadStudySessions: async () => [],
+    saveStudySessions: async () => {},
+    loadDraft: async () => null,
+    saveDraft: async () => {},
+    clearDraft: async () => {}
+  };
+  const router = new Router(null);
+  const appVm = new AppViewModel({
+    storageService,
+    themeService: { apply: () => {} },
+    wakeLockService: { setEnabled: () => {}, request: () => {}, release: () => {} },
+    router,
+    eventBus: new EventBus(),
+    loadCatalogFn: async () => practices
+  });
+  return { appVm, router, getSavedSettings: () => savedSettings };
+}
+
+test('Objetivos Técnicos: 0 prácticas huérfanas, los 6 pilares poblados en los 4 instrumentos y ordenados por dificultad', async () => {
+  const catalog = await loadBuiltinCatalog();
+  const nonRep = catalog.filter((p) => !p.isRepertoire && p.category !== 'repertorio');
+  assert.ok(nonRep.length >= 140, 'Debe haber al menos 140 prácticas de estudio no-repertorio');
+
+  for (const pr of nonRep) {
+    const goals = classifyPracticeTechnicalGoals(pr);
+    assert.ok(goals.length >= 1, `La práctica ${pr.id} no puede quedar huérfana de objetivos técnicos`);
+  }
+
+  for (const inst of VALID_INSTRUMENTS) {
+    const instList = catalog.filter((p) => p.instruments.includes(inst));
+    const techGoals = getTechnicalGoalsForInstrument(inst, instList);
+    assert.equal(techGoals.length, TECHNICAL_GOALS.length);
+
+    for (const g of techGoals) {
+      assert.ok(g.totalCount >= 1, `${inst} / ${g.id} debe tener al menos 1 práctica`);
+      assert.ok(g.subtitle.length > 10, `${inst} / ${g.id} debe tener subtítulo adaptado al instrumento`);
+      // Verifica orden progresivo ascendente por dificultad (level 1..5)
+      for (let i = 1; i < g.practices.length; i += 1) {
+        assert.ok(
+          g.practices[i].level >= g.practices[i - 1].level,
+          `${inst} / ${g.id} debe estar ordenado de menor a mayor dificultad`
+        );
+      }
+    }
+  }
+
+  assert.equal(getDifficultyLabel(1), 'Inicial');
+  assert.equal(getDifficultyLabel(3), 'Intermedio');
+  assert.equal(getDifficultyLabel(5), 'Maestro');
+});
+
+test('Caminos de Estilo: curados por instrumento (incluye Bach en Bajo, Jazz en 3 instrumentos, Clásico en Piano, Funk, Soul y Rock)', async () => {
+  const catalog = await loadBuiltinCatalog();
+
+  const expectedPathsByInstrument = {
+    'guitarra-clasica': ['camino-barroco', 'camino-clasico-romantico', 'camino-popular'],
+    guitarra: ['camino-jazz', 'camino-blues', 'camino-funk', 'camino-soul-neosoul', 'camino-rock-metal', 'camino-popular'],
+    bajo: ['camino-barroco', 'camino-jazz', 'camino-blues', 'camino-funk', 'camino-soul-neosoul', 'camino-rock-metal', 'camino-popular'],
+    piano: ['camino-barroco', 'camino-clasico-romantico', 'camino-jazz', 'camino-blues', 'camino-funk', 'camino-soul-neosoul', 'camino-popular']
+  };
+
+  for (const [inst, expectedIds] of Object.entries(expectedPathsByInstrument)) {
+    const instList = catalog.filter((p) => p.instruments.includes(inst));
+    const paths = getStylePathsForInstrument(inst, instList);
+    assert.deepEqual(paths.map((p) => p.id), expectedIds, `Caminos esperados para ${inst}`);
+    for (const path of paths) {
+      assert.ok(path.totalCount >= 1, `${inst} / ${path.id} debe incluir prácticas reales desde Etapa 1`);
+      assert.ok(path.stages.length >= 1, `${inst} / ${path.id} debe organizarse en etapas pedagógicas`);
+    }
+  }
+
+  // Verifica que Bach / Barroco en Bajo incluya las Suites de Bach en la etapa Repertorio
+  const bassList = catalog.filter((p) => p.instruments.includes('bajo'));
+  const bassBaroque = getStylePathsForInstrument('bajo', bassList).find((p) => p.id === 'camino-barroco');
+  const repStage = bassBaroque.stages.find((s) => s.id === 'repertorio');
+  assert.ok(repStage && repStage.practices.length >= 2, 'Barroco en Bajo debe incluir las obras de Bach en etapa Repertorio');
+  assert.ok(STYLE_PATHS.length >= 8);
+});
+
+test('Relación N a M + persistencia de objetivo activo: dominar una práctica actualiza Técnica, Camino, Inicio y Progreso', async () => {
+  const catalog = await loadBuiltinCatalog();
+  const { appVm, getSavedSettings } = createMemoryEnv(catalog);
+  await appVm.init();
+
+  const listVm = new PracticeListViewModel(appVm);
+  const homeVm = new HomeViewModel(appVm);
+  const progVm = new ProgressViewModel(appVm, new ImportExportService());
+
+  // 4 pestañas + alias histórico 'ruta' -> 'tecnica'
+  assert.equal(listVm.activeSection.value, 'tecnica');
+  listVm.setActiveSection('caminos');
+  assert.equal(listVm.activeSection.value, 'caminos');
+  listVm.setActiveSection('ruta');
+  assert.equal(listVm.activeSection.value, 'tecnica');
+
+  // Cambiamos a Bajo y fijamos el camino "Dominar el Barroco" como objetivo activo
+  listVm.setInstrument('bajo');
+  await listVm.setActiveGoal('path', 'camino-barroco', 'Dominar el Barroco');
+  assert.deepEqual(appVm.settings.value.activeGoalByInstrument.bajo, { kind: 'path', id: 'camino-barroco' });
+  assert.deepEqual(getSavedSettings().activeGoalByInstrument.bajo, { kind: 'path', id: 'camino-barroco' });
+
+  // Settings deserializa correctamente activeGoalByInstrument
+  const rehydrated = new Settings(getSavedSettings());
+  assert.deepEqual(rehydrated.activeGoalByInstrument.bajo, { kind: 'path', id: 'camino-barroco' });
+
+  // Home refleja inmediatamente el objetivo activo y arma la rutina enfocada en Barroco
+  assert.equal(homeVm.activeGoal.value.id, 'camino-barroco');
+  assert.ok(homeVm.todayRoutine.value.title.includes('Barroco'));
+  assert.ok(homeVm.todayRoutine.value.items.length >= 2);
+  assert.ok(homeVm.activeGoalSummary.value.recommended.length >= 1);
+
+  // Dominar "Alternancia índice–medio (i–m)" (práctica técnica de bajo presente también en Barroco y Funk)
+  const altIm = catalog.find((p) => p.id === 'b-ola1-n1-alt-im');
+  assert.ok(altIm);
+  await appVm.recordPracticeSession({
+    practiceId: altIm.id,
+    bpm: altIm.tempo.target,
+    targetBpm: altIm.tempo.target,
+    repetitions: 3,
+    studySeconds: 180,
+    instruments: altIm.instruments
+  });
+
+  // Cuenta simultáneamente en el Objetivo Técnico "Mano derecha" Y en el Camino "Barroco"
+  const bassRightHand = progVm.technicalGoalsOverview.value.find((g) => g.id === 'mano-derecha');
+  const bassBaroque = progVm.stylePathsOverview.value.find((p) => p.id === 'camino-barroco');
+  assert.ok(bassRightHand.masteredCount >= 1, 'Debe avanzar en Mano derecha');
+  assert.ok(bassBaroque.masteredCount >= 1, 'Debe avanzar automáticamente en el camino Barroco');
+
+  // buildGoalRoutine y resolveActiveGoal funcionan incluso en catálogos mínimos
+  const tinyPractice = new Practice({
+    id: 'tiny-1', version: 2, type: 'melody', title: 'Prueba', instruments: ['piano'],
+    category: 'tecnica', level: 1, key: 'C', timeSignature: '4/4',
+    tempo: { start: 60, target: 80, step: 5 },
+    abc: 'X:1\nM:4/4\nL:1/4\nK:C clef=treble\nC D E F |]', origin: 'builtin'
+  });
+  const resolved = resolveActiveGoal('piano', null, [tinyPractice]);
+  assert.ok(resolved);
+  const routine = buildGoalRoutine(resolved, [tinyPractice]);
+  assert.equal(routine.items.length, 1);
+
+  listVm.dispose();
+  homeVm.dispose();
+  progVm.dispose();
+  appVm.dispose();
+});
+
+test('Ola A (Funk, Soul y Neo-Soul): 21 prácticas auditadas para Guitarra, Bajo y Piano integradas en Caminos', async () => {
+  const catalog = await loadBuiltinCatalog();
+  const olaA = catalog.filter((p) => p.tags.includes('ola-a'));
+  assert.equal(olaA.length, 21, 'Ola A debe aportar exactamente 21 prácticas (7 guitarra, 7 bajo, 7 piano)');
+
+  for (const inst of ['guitarra', 'bajo', 'piano']) {
+    const instOlaA = olaA.filter((p) => p.instruments.includes(inst));
+    assert.equal(instOlaA.length, 7, `${inst} debe tener 7 prácticas dedicadas en Ola A`);
+
+    const instList = catalog.filter((p) => p.instruments.includes(inst));
+    const paths = getStylePathsForInstrument(inst, instList);
+    const funk = paths.find((p) => p.id === 'camino-funk');
+    const soul = paths.find((p) => p.id === 'camino-soul-neosoul');
+    assert.ok(funk && funk.totalCount >= 7, `${inst} / camino-funk debe tener al menos 7 prácticas (actual: ${funk?.totalCount})`);
+    assert.ok(soul && soul.totalCount >= 10, `${inst} / camino-soul-neosoul debe tener al menos 10 prácticas (actual: ${soul?.totalCount})`);
+    assert.equal(funk.plannedWaveLabel, null, 'camino-funk ya no debe mostrar aviso de ola pendiente');
+    assert.equal(soul.plannedWaveLabel, null, 'camino-soul-neosoul ya no debe mostrar aviso de ola pendiente');
+  }
+});
+
+test('Ola B (Rock Clásico, Hard Rock y Heavy Metal): 16 prácticas auditadas para Guitarra y Bajo integradas en Caminos', async () => {
+  const catalog = await loadBuiltinCatalog();
+  const olaB = catalog.filter((p) => p.tags.includes('ola-b'));
+  assert.equal(olaB.length, 16, 'Ola B debe aportar exactamente 16 prácticas (10 guitarra, 6 bajo)');
+  assert.equal(olaB.filter((p) => p.instruments.includes('guitarra')).length, 10);
+  assert.equal(olaB.filter((p) => p.instruments.includes('bajo')).length, 6);
+
+  for (const inst of ['guitarra', 'bajo']) {
+    const instList = catalog.filter((p) => p.instruments.includes(inst));
+    const rockPath = getStylePathsForInstrument(inst, instList).find((p) => p.id === 'camino-rock-metal');
+    assert.ok(rockPath && rockPath.totalCount >= 15, `${inst} / camino-rock-metal debe tener al menos 15 prácticas`);
+    assert.equal(rockPath.plannedWaveLabel, null, 'camino-rock-metal ya no debe mostrar aviso de ola pendiente');
+  }
+
+  const bass5Metal = olaB.find((p) => p.id === 'b-ola-b-metal-5c-drop-riff');
+  assert.equal(bass5Metal?.tuning, 'bass-5');
+});
+
+test('Ola C (Piano Clásico y Romántico): 6 prácticas en gran pentagrama integradas al camino Clásico / Romántico', async () => {
+  const catalog = await loadBuiltinCatalog();
+  const olaC = catalog.filter((p) => p.tags.includes('ola-c'));
+  assert.equal(olaC.length, 6, 'Ola C debe aportar exactamente 6 prácticas de piano clásico/romántico');
+  assert.ok(olaC.every((p) => p.instruments.includes('piano') && p.abc.includes('%%staves {1 2}')));
+
+  const pianoList = catalog.filter((p) => p.instruments.includes('piano'));
+  const classicPath = getStylePathsForInstrument('piano', pianoList).find((p) => p.id === 'camino-clasico-romantico');
+  const repStage = classicPath.stages.find((s) => s.id === 'repertorio');
+  assert.ok(repStage && repStage.practices.length >= 8, `Piano Clásico/Romántico debe tener al menos 8 obras de repertorio (hay ${repStage?.practices.length})`);
+  assert.equal(classicPath.plannedWaveLabel, null, 'camino-clasico-romantico ya no debe mostrar aviso de ola pendiente');
+});

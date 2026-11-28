@@ -1,4 +1,5 @@
 import { CATEGORY_LABELS, INSTRUMENT_LABELS, PRACTICE_TYPE_LABELS, RIGHTS_LABELS, STYLE_LABELS, formatKeyName } from '../core/i18n.js';
+import { DIFFICULTY_LABELS, getDifficultyLabel } from '../models/StudyGoal.js';
 import { ABC_IMPORT_RIGHTS_NOTICE } from '../services/ImportExportService.js';
 import {
   createFloatingField,
@@ -18,9 +19,10 @@ const INSTRUMENT_TABS = [
 ];
 
 /**
- * Vista de la pantalla de Prácticas (#/practicas) organizada en 3 pestañas claras:
- * - Ruta (Niveles 1–5 con selector de pasos sin acordeones anidados)
- * - Repertorio (filtros compactos por estilo, nivel y derechos en una sola barra)
+ * Vista de la pantalla de Prácticas (#/practicas) organizada en 4 pestañas claras:
+ * - Técnica (6 objetivos técnicos de fundamento sin candados, ordenados por dificultad)
+ * - Caminos (objetivos musicales integradores por estilo pertinentes al instrumento)
+ * - Repertorio (filtros compactos por estilo, dificultad y derechos)
  * - Mis prácticas (creación, importación .json/.abc y sesiones propias)
  * Al seleccionar cualquier práctica abre directamente el Modo Atril (#/practica/:id).
  */
@@ -32,7 +34,7 @@ export class PracticeListView {
    * @param {import('../services/ImportExportService.js').ImportExportService} [ioService] Servicio para importar sets.
    */
   constructor(vm, appVm, ioService = null) {
-    /** ViewModel de la ruta de prácticas. */
+    /** ViewModel de la lista de prácticas. */
     this._vm = vm;
     /** ViewModel global. */
     this._appVm = appVm;
@@ -45,7 +47,7 @@ export class PracticeListView {
   }
 
   /**
-   * Abre una pestaña específica desde el router hash (#/practicas/ruta|repertorio|mias).
+   * Abre una pestaña específica desde el router hash (#/practicas/tecnica|caminos|repertorio|mias).
    * @param {string} tab Nombre de pestaña.
    */
   openSection(tab) {
@@ -68,7 +70,7 @@ export class PracticeListView {
 
     this._searchInput = el('input', {
       type: 'search',
-      placeholder: 'Buscar práctica o tono…',
+      placeholder: 'Buscar práctica, estilo o tono…',
       'aria-label': 'Buscar prácticas',
       value: this._vm.searchQuery.value,
       onInput: (e) => this._vm.setSearchQuery(e.target.value)
@@ -114,7 +116,18 @@ export class PracticeListView {
       }),
       this._vm.activeFilterCount.subscribe(() => this._syncFilterButton()),
       this._vm.isFiltering.subscribe(() => this._renderBody()),
-      this._vm.groupedByLevel.subscribe(() => this._renderBody()),
+      this._vm.filteredPractices.subscribe(() => {
+        if (this._vm.isFiltering.value) this._renderBody();
+      }),
+      this._vm.technicalGoals.subscribe(() => this._renderBody()),
+      this._vm.stylePaths.subscribe(() => {
+        this._renderSectionTabs();
+        this._renderBody();
+      }),
+      this._vm.selectedTechnicalGoalId.subscribe(() => this._renderBody()),
+      this._vm.selectedStylePathId.subscribe(() => this._renderBody()),
+      this._vm.goalDifficultyFilter.subscribe(() => this._renderBody()),
+      this._vm.activeGoalRef.subscribe(() => this._renderBody()),
       this._vm.userPractices.subscribe(() => {
         this._renderSectionTabs();
         this._renderBody();
@@ -123,7 +136,6 @@ export class PracticeListView {
         this._renderSectionTabs();
         this._renderBody();
       }),
-      this._vm.expandedLevel.subscribe(() => this._renderBody()),
       this._appVm.studySessions.subscribe(() => this._renderBody()),
       this._appVm.settings.subscribe(() => this._renderBody()),
       this._appVm.progress.subscribe(() => this._renderBody())
@@ -142,7 +154,7 @@ export class PracticeListView {
     this._container = null;
   }
 
-  /** Renderiza el selector de instrumento y el botón integrado "+ Nueva" (sin FAB flotante). */
+  /** Renderiza el selector de instrumento y el botón integrado "+ Nueva". */
   _renderInstrumentBar() {
     if (!this._instBar) return;
     const active = this._vm.instrumentFilter.value;
@@ -182,15 +194,17 @@ export class PracticeListView {
     this._instBar.append(seg, newBtn);
   }
 
-  /** Renderiza las 3 pestañas principales de Prácticas: Ruta · Repertorio · Mis prácticas. */
+  /** Renderiza las 4 pestañas principales de Prácticas: Técnica · Caminos · Repertorio · Mis prácticas. */
   _renderSectionTabs() {
     if (!this._sectionTabs) return;
     const active = this._vm.activeSection.value;
+    const pathsCount = this._vm.stylePaths.value.length;
     const repCount = this._vm.repertoirePractices.value.length;
     const myCount = this._vm.userPractices.value.length;
 
     const tabs = [
-      { id: 'ruta', label: 'Ruta', count: null },
+      { id: 'tecnica', label: 'Técnica', count: null },
+      { id: 'caminos', label: 'Caminos', count: pathsCount },
       { id: 'repertorio', label: 'Repertorio', count: repCount },
       { id: 'mias', label: 'Mis prácticas', count: myCount }
     ];
@@ -227,32 +241,27 @@ export class PracticeListView {
     this._filterBtn.appendChild(el('span', {}, [count > 0 ? `Filtros (${count})` : 'Filtros']));
   }
 
-  /** Renderiza una tira rápida de áreas principales (Técnica, Lectura, Ritmo, Escalas, Acordes, Arpegios). */
-  _buildQuickAreaChips() {
-    const activeCat = this._vm.categoryFilter.value;
-    const quickAreas = [
-      { value: 'todos', label: 'Todas' },
-      { value: 'tecnica', label: 'Técnica' },
-      { value: 'lectura', label: 'Lectura' },
-      { value: 'ritmo', label: 'Ritmo' },
-      { value: 'escala', label: 'Escalas' },
-      { value: 'acordes', label: 'Acordes' },
-      { value: 'arpegio', label: 'Arpegios' }
+  /** Renderiza una tira compacta de filtro por dificultad dentro de Técnica / Caminos. */
+  _buildDifficultyFilterChips() {
+    const activeDiff = this._vm.goalDifficultyFilter.value;
+    const options = [
+      { value: 'todos', label: 'Todas las dificultades' },
+      ...[1, 2, 3, 4, 5].map((n) => ({ value: n, label: DIFFICULTY_LABELS[n] }))
     ];
     return el(
       'div',
-      { className: 'm3-chip-row', role: 'group', 'aria-label': 'Filtro rápido por área', style: 'margin-bottom:10px' },
-      quickAreas.map((area) =>
+      { className: 'm3-chip-row', role: 'group', 'aria-label': 'Filtrar por dificultad' },
+      options.map((opt) =>
         el(
           'button',
           {
             type: 'button',
             className: 'm3-chip m3-chip--compact',
             ripple: true,
-            'aria-pressed': String(activeCat === area.value),
-            onClick: () => this._vm.setCategory(area.value)
+            'aria-pressed': String(activeDiff === opt.value),
+            onClick: () => this._vm.setGoalDifficulty(opt.value)
           },
-          [area.label]
+          [opt.label]
         )
       )
     );
@@ -263,121 +272,225 @@ export class PracticeListView {
     if (!this._bodyHost) return;
     this._bodyHost.innerHTML = '';
 
-    const tab = this._vm.activeSection.value;
     if (this._vm.isFiltering.value) {
-      if (tab === 'ruta') this._bodyHost.appendChild(this._buildQuickAreaChips());
       this._renderSearchResults();
       return;
     }
 
-    if (tab === 'repertorio') {
+    const tab = this._vm.activeSection.value;
+    if (tab === 'caminos') {
+      this._bodyHost.appendChild(this._buildStylePathsSection());
+    } else if (tab === 'repertorio') {
       this._bodyHost.appendChild(this._buildRepertoireSection());
     } else if (tab === 'mias') {
       this._bodyHost.appendChild(this._buildMyPracticesSection());
     } else {
-      this._bodyHost.appendChild(this._buildQuickAreaChips());
-      this._bodyHost.appendChild(this._buildLevelsRouteSection());
+      this._bodyHost.appendChild(this._buildTechnicalGoalsSection());
     }
   }
 
   /**
-   * Pestaña 1 — Ruta de niveles (1–5) con barra de pasos horizontal (sin acordeones anidados).
-   * @returns {HTMLElement} Sección de Ruta.
+   * Pestaña 1 — Objetivos Técnicos (6 fundamentos adaptados al instrumento, sin candados).
+   * @returns {HTMLElement} Sección de Técnica por objetivos.
    */
-  _buildLevelsRouteSection() {
-    const groups = this._vm.groupedByLevel.value;
-    const activeLvlNum = this._vm.getActiveExpandedLevel() || 1;
-    const activeGroup = groups.find((g) => g.level.number === activeLvlNum) || groups[0];
+  _buildTechnicalGoalsSection() {
+    const goals = this._vm.technicalGoals.value;
+    const selected = this._vm.getSelectedTechnicalGoal();
+    const activeRef = this._vm.activeGoalRef.value;
 
-    // Selector horizontal de niveles N1..N5
-    const levelPills = el(
+    const selectorGrid = el(
       'div',
-      { className: 'level-stepper', role: 'tablist', 'aria-label': 'Seleccionar nivel de la ruta' },
-      groups.map((g) => {
-        const isCurrent = g.level.number === activeGroup?.level.number;
-        const { status, level } = g;
-        const badgeIcon = status.completed ? icon('check', 15) : !status.unlocked ? icon('lock', 14) : null;
+      { className: 'goal-selector-grid', role: 'tablist', 'aria-label': 'Objetivos técnicos' },
+      goals.map((g) => {
+        const isCurrent = g.id === selected?.id;
+        const isActiveFocus = activeRef?.kind === 'technical' && activeRef?.id === g.id;
         return el(
           'button',
           {
             type: 'button',
             role: 'tab',
-            className: `level-pill ${isCurrent ? 'level-pill--active' : ''} ${status.completed ? 'level-pill--done' : ''} ${!status.unlocked ? 'level-pill--locked' : ''}`,
+            className: `goal-pill ${isCurrent ? 'goal-pill--active' : ''} ${g.completed ? 'goal-pill--done' : ''}`,
             ripple: true,
             'aria-selected': String(isCurrent),
-            onClick: () => this._vm.expandedLevel.set(level.number)
+            onClick: () => this._vm.selectTechnicalGoal(g.id)
           },
           [
-            el('span', { className: 'level-pill__num' }, [badgeIcon, `Nivel ${level.number}`]),
-            el('span', { className: 'level-pill__name' }, [level.name])
+            el('div', { className: 'goal-pill__top' }, [
+              el('span', { className: 'goal-pill__icon' }, [icon(g.icon || 'target', 16)]),
+              el('span', { className: 'goal-pill__count' }, [`${g.masteredCount}/${g.totalCount}`]),
+              isActiveFocus ? el('span', { className: 'goal-pill__star', title: 'Objetivo activo' }, [icon('star', 14)]) : null
+            ]),
+            el('span', { className: 'goal-pill__title' }, [g.shortTitle])
           ]
         );
       })
     );
 
-    if (!activeGroup) {
-      return el('div', { className: 'route-stack' }, [levelPills]);
+    if (!selected) {
+      return el('div', { className: 'route-stack' }, [selectorGrid]);
     }
 
-    const { level, status, areas } = activeGroup;
-    const ratio = status.requiredCount > 0 ? Math.min(1, status.completedCount / status.requiredCount) : 0;
+    const isGoalActive = activeRef?.kind === 'technical' && activeRef?.id === selected.id;
+    const diffFilter = this._vm.goalDifficultyFilter.value;
+    const visiblePractices = diffFilter === 'todos'
+      ? selected.practices
+      : selected.practices.filter((p) => p.level === Number(diffFilter));
 
-    let stateText;
-    if (status.completed) stateText = `Completo · ${status.completedCount}/${status.requiredCount} prácticas clave al objetivo`;
-    else if (status.unlocked) stateText = `En curso · ${status.completedCount}/${status.requiredCount} prácticas clave al objetivo`;
-    else {
-      const rem = status.remainingToUnlock || 2;
-      stateText = `Te falta${rem === 1 ? '' : 'n'} ${rem} práctica${rem === 1 ? '' : 's'} clave del nivel ${level.number - 1}`;
-    }
+    const headerCard = this._buildGoalSummaryStrip(selected, isGoalActive);
+    const diffChips = this._buildDifficultyFilterChips();
 
-    const pct = Math.round(ratio * 100);
-    const levelHeaderCard = el('section', { className: `level-summary-strip ${!status.unlocked ? 'level-step--locked' : ''}` }, [
-      el('div', { className: 'level-summary-strip__main' }, [
-        el('div', { className: 'level-summary-strip__text' }, [
-          el('strong', {}, [level.subtitle]),
-          el('span', { className: 'm3-body-md' }, [stateText])
-        ]),
-        el('div', { className: 'm3-linear-progress', style: 'max-width:220px' }, [
-          el('div', {
-            className: `m3-linear-progress__fill ${status.completed ? 'm3-linear-progress__fill--done' : ''}`,
-            style: `width:${pct}%`
-          })
-        ])
-      ]),
-      !status.unlocked
-        ? el(
-            'button',
-            {
-              type: 'button',
-              className: 'm3-btn m3-btn--compact m3-btn--tonal',
-              ripple: true,
-              onClick: () => this._vm.skipLevel(level.number)
-            },
-            [icon('check', 16), `Saltar a N${level.number}`]
-          )
-        : null
-    ]);
+    const listEl = visiblePractices.length > 0
+      ? el('div', { className: 'practice-grid practice-grid--responsive' }, visiblePractices.map((pr) => this._buildCompactPracticeCard(pr)))
+      : el('div', { className: 'empty-state' }, [
+          el('div', { className: 'm3-title-md' }, ['Sin ejercicios en esa dificultad']),
+          el('p', { className: 'm3-body-md' }, ['Probá seleccionando "Todas las dificultades" para ver el recorrido completo de este objetivo.'])
+        ]);
 
-    // Agrupación limpia por área pedagógica con encabezados planos (sin acordeones dentro de acordeones)
-    const areaSections = areas.map((areaGroup) =>
-      el('section', { className: 'area-block' }, [
-        el('div', { className: 'area-block__header' }, [
-          el('h3', { className: 'm3-title-md' }, [CATEGORY_LABELS[areaGroup.area] || areaGroup.area]),
-          el('span', { className: 'm3-label' }, [`${areaGroup.practices.length} práctica${areaGroup.practices.length === 1 ? '' : 's'}`])
-        ]),
-        el(
-          'div',
-          { className: 'practice-grid practice-grid--responsive' },
-          areaGroup.practices.map((pr) => this._buildCompactPracticeCard(pr))
-        )
-      ])
-    );
-
-    return el('div', { className: 'route-stack' }, [levelPills, levelHeaderCard, ...areaSections]);
+    return el('div', { className: 'route-stack' }, [selectorGrid, headerCard, diffChips, listEl]);
   }
 
   /**
-   * Pestaña 2 — Repertorio con barra compacta de filtros desplegables (estilo, nivel, derechos).
+   * Pestaña 2 — Caminos de estilo (objetivos musicales integradores con etapas progresivas).
+   * @returns {HTMLElement} Sección de Caminos.
+   */
+  _buildStylePathsSection() {
+    const paths = this._vm.stylePaths.value;
+    const selected = this._vm.getSelectedStylePath();
+    const activeRef = this._vm.activeGoalRef.value;
+
+    const selectorGrid = el(
+      'div',
+      { className: 'goal-selector-grid', role: 'tablist', 'aria-label': 'Caminos de estilo' },
+      paths.map((p) => {
+        const isCurrent = p.id === selected?.id;
+        const isActiveFocus = activeRef?.kind === 'path' && activeRef?.id === p.id;
+        return el(
+          'button',
+          {
+            type: 'button',
+            role: 'tab',
+            className: `goal-pill ${isCurrent ? 'goal-pill--active' : ''} ${p.completed ? 'goal-pill--done' : ''}`,
+            ripple: true,
+            'aria-selected': String(isCurrent),
+            onClick: () => this._vm.selectStylePath(p.id)
+          },
+          [
+            el('div', { className: 'goal-pill__top' }, [
+              el('span', { className: 'goal-pill__icon' }, [icon(p.icon || 'music', 16)]),
+              el('span', { className: 'goal-pill__count' }, [`${p.masteredCount}/${p.totalCount}`]),
+              isActiveFocus ? el('span', { className: 'goal-pill__star', title: 'Objetivo activo' }, [icon('star', 14)]) : null
+            ]),
+            el('span', { className: 'goal-pill__title' }, [p.shortTitle])
+          ]
+        );
+      })
+    );
+
+    if (!selected) {
+      return el('div', { className: 'route-stack' }, [selectorGrid]);
+    }
+
+    const isPathActive = activeRef?.kind === 'path' && activeRef?.id === selected.id;
+    const diffFilter = this._vm.goalDifficultyFilter.value;
+    const headerCard = this._buildGoalSummaryStrip(selected, isPathActive);
+    const diffChips = this._buildDifficultyFilterChips();
+
+    const stageBlocks = selected.stages
+      .map((stage) => {
+        const items = diffFilter === 'todos'
+          ? stage.practices
+          : stage.practices.filter((p) => p.level === Number(diffFilter));
+        return { ...stage, practices: items };
+      })
+      .filter((st) => st.practices.length > 0)
+      .map((stage) =>
+        el('section', { className: 'area-block' }, [
+          el('div', { className: 'area-block__header' }, [
+            el('h3', { className: 'm3-title-md' }, [stage.title]),
+            el('span', { className: 'm3-label' }, [`${stage.practices.length} práctica${stage.practices.length === 1 ? '' : 's'}`])
+          ]),
+          el(
+            'div',
+            { className: 'practice-grid practice-grid--responsive' },
+            stage.practices.map((pr) => this._buildCompactPracticeCard(pr, { showRepertoireBadges: pr.isRepertoire }))
+          )
+        ])
+      );
+
+    const body = stageBlocks.length > 0
+      ? stageBlocks
+      : [
+          el('div', { className: 'empty-state' }, [
+            el('div', { className: 'm3-title-md' }, ['Sin prácticas en esa dificultad']),
+            el('p', { className: 'm3-body-md' }, ['Probá seleccionando "Todas las dificultades" para ver todas las etapas de este camino.'])
+          ])
+        ];
+
+    return el('div', { className: 'route-stack' }, [selectorGrid, headerCard, diffChips, ...body]);
+  }
+
+  /**
+   * Construye la cabecera común de resumen y acciones para un Objetivo Técnico o Camino de Estilo.
+   * @param {object} goal Objetivo técnico o camino enriquecido.
+   * @param {boolean} isActive Indica si es el objetivo activo actual del instrumento.
+   * @returns {HTMLElement} Tarjeta de cabecera.
+   */
+  _buildGoalSummaryStrip(goal, isActive) {
+    const progressText = goal.totalCount > 0
+      ? `${goal.masteredCount}/${goal.totalCount} dominadas (${goal.progressPct}%)`
+      : 'Sin prácticas disponibles todavía';
+
+    return el('section', { className: 'goal-summary-strip' }, [
+      el('div', { className: 'goal-summary-strip__main' }, [
+        el('div', { className: 'goal-summary-strip__title-row' }, [
+          el('h2', { className: 'm3-title-md' }, [goal.title]),
+          isActive ? el('span', { className: 'm3-badge m3-badge--success' }, [icon('star', 13), 'Objetivo activo']) : null
+        ]),
+        el('p', { className: 'm3-body-md' }, [goal.subtitle]),
+        goal.plannedWaveLabel
+          ? el('span', { className: 'm3-badge m3-badge--tertiary', style: 'align-self:flex-start' }, [goal.plannedWaveLabel])
+          : null,
+        el('div', { className: 'goal-summary-strip__progress' }, [
+          el('div', { className: 'm3-linear-progress', style: 'max-width:220px; flex:1 1 140px' }, [
+            el('div', {
+              className: `m3-linear-progress__fill ${goal.completed ? 'm3-linear-progress__fill--done' : ''}`,
+              style: `width:${goal.progressPct}%`
+            })
+          ]),
+          el('span', { className: 'm3-label' }, [progressText])
+        ])
+      ]),
+      el('div', { className: 'm3-chip-row', style: 'align-self:flex-start' }, [
+        !isActive
+          ? el(
+              'button',
+              {
+                type: 'button',
+                className: 'm3-btn m3-btn--compact m3-btn--tonal',
+                ripple: true,
+                onClick: () => this._vm.setActiveGoal(goal.kind, goal.id, goal.title)
+              },
+              [icon('starOutline', 16), 'Fijar objetivo']
+            )
+          : null,
+        goal.practices.length > 0
+          ? el(
+              'button',
+              {
+                type: 'button',
+                className: 'm3-btn m3-btn--compact m3-btn--filled',
+                ripple: true,
+                onClick: () => this._vm.startGoalRoutine(goal)
+              },
+              [icon('play', 16), 'Iniciar rutina']
+            )
+          : null
+      ])
+    ]);
+  }
+
+  /**
+   * Pestaña 3 — Repertorio con barra compacta de filtros desplegables (estilo, dificultad, derechos).
    * @returns {HTMLElement} Sección Repertorio.
    */
   _buildRepertoireSection() {
@@ -405,12 +518,12 @@ export class PracticeListView {
       'select',
       {
         className: 'm3-field__select compact-select',
-        'aria-label': 'Filtrar repertorio por nivel',
+        'aria-label': 'Filtrar repertorio por dificultad',
         onChange: (e) => this._vm.repertoireLevelFilter.set(e.target.value === 'todos' ? 'todos' : Number(e.target.value))
       },
       [
-        el('option', { value: 'todos' }, ['Nivel: Todos']),
-        ...[1, 2, 3, 4, 5].map((n) => el('option', { value: String(n) }, [`Nivel ${n}`]))
+        el('option', { value: 'todos' }, ['Dificultad: Todas']),
+        ...[1, 2, 3, 4, 5].map((n) => el('option', { value: String(n) }, [DIFFICULTY_LABELS[n]]))
       ]
     );
     levelSelect.value = String(lvlF);
@@ -455,7 +568,7 @@ export class PracticeListView {
       ? el('div', { className: 'practice-grid practice-grid--responsive' }, items.map((pr) => this._buildCompactPracticeCard(pr, { showRepertoireBadges: true })))
       : el('div', { className: 'empty-state' }, [
           el('div', { className: 'm3-title-md' }, ['Sin piezas con esos filtros']),
-          el('p', { className: 'm3-body-md' }, ['Probá cambiando el estilo, el nivel o el instrumento activo.'])
+          el('p', { className: 'm3-body-md' }, ['Probá cambiando el estilo, la dificultad o el instrumento activo.'])
         ]);
 
     return el('section', { className: 'route-stack', 'aria-label': 'Repertorio' }, [
@@ -473,7 +586,7 @@ export class PracticeListView {
   }
 
   /**
-   * Pestaña 3 — Mis prácticas + sesiones personalizadas + importación .json / .abc.
+   * Pestaña 4 — Mis prácticas + sesiones personalizadas + importación .json / .abc.
    * @returns {HTMLElement} Sección Mis prácticas.
    */
   _buildMyPracticesSection() {
@@ -663,29 +776,6 @@ export class PracticeListView {
     return el('section', { className: 'route-stack', 'aria-label': 'Mis prácticas' }, [actionsCard, content]);
   }
 
-  /** Dibuja un anillo SVG de progreso de nivel (46x46 px). */
-  _buildProgressRing(levelNumber, ratio, isCompleted, isLocked) {
-    const r = 19;
-    const c = 2 * Math.PI * r;
-    const dashOffset = c * (1 - Math.max(0, Math.min(1, ratio)));
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 46 46');
-    svg.setAttribute('width', '46');
-    svg.setAttribute('height', '46');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = `
-      <circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--md-sys-color-outline-variant)" stroke-width="4"/>
-      <circle cx="23" cy="23" r="${r}" fill="none" stroke="${isCompleted ? 'var(--md-sys-color-success)' : 'var(--md-sys-color-primary)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/>
-    `;
-    const center = isCompleted
-      ? icon('check', 18)
-      : isLocked
-        ? icon('lock', 16)
-        : el('span', { className: 'level-ring__label' }, [String(levelNumber)]);
-    return el('div', { className: 'level-ring' }, [svg, center]);
-  }
-
   /** Dibuja una ilustración vectorial liviana para el estado vacío de Mis prácticas. */
   _buildEmptyIllustration() {
     const ns = 'http://www.w3.org/2000/svg';
@@ -748,7 +838,7 @@ export class PracticeListView {
   }
 
   /**
-   * Construye una tarjeta limpia y legible de práctica (sin sobrecarga de insignias).
+   * Construye una tarjeta limpia y legible de práctica (sin candados ni sobrecarga de insignias).
    * @param {import('../models/Practice.js').Practice} pr Instancia de práctica.
    * @param {{ showRepertoireBadges?: boolean }} [opts={}] Opciones de visualización.
    * @returns {HTMLElement} Botón tarjeta.
@@ -762,6 +852,7 @@ export class PracticeListView {
 
     const statusIconName = status === 'dominada' ? 'check' : status === 'en-curso' ? 'progress' : 'circle';
     const statusLabel = status === 'dominada' ? 'Dominada' : status === 'en-curso' ? 'En curso' : 'Nueva';
+    const diffLabel = getDifficultyLabel(pr.level);
 
     const repBadges = [];
     if (showRepertoireBadges && pr.style) {
@@ -793,7 +884,7 @@ export class PracticeListView {
           )
         ]),
         el('div', { className: 'm3-body-md' }, [
-          `${PRACTICE_TYPE_LABELS[pr.type] || 'Melodía'} · Nivel ${pr.level} · ${formatKeyName(pr.key, notation)} · ${pr.timeSignature}${pr.origin === 'user' ? ' · Propia' : ''}`
+          `${diffLabel} · ${PRACTICE_TYPE_LABELS[pr.type] || 'Melodía'} · ${formatKeyName(pr.key, notation)} · ${pr.timeSignature}${pr.origin === 'user' ? ' · Propia' : ''}`
         ]),
         repBadges.length > 0 ? el('div', { className: 'm3-chip-row', style: 'gap:4px' }, repBadges) : null,
         el('div', { className: 'practice-card__progress-row' }, [
@@ -811,7 +902,7 @@ export class PracticeListView {
     );
   }
 
-  /** Abre el Bottom/Side Sheet de filtros secundarios (Tipo, Área, Nivel, Origen y Etiqueta). */
+  /** Abre el Bottom/Side Sheet de filtros secundarios (Tipo, Área, Dificultad, Origen y Etiqueta). */
   _openFiltersSheet() {
     const content = el('div', { style: 'display:flex; flex-direction:column; gap:14px' });
 
@@ -844,8 +935,8 @@ export class PracticeListView {
       );
 
       const levelRow = this._buildFilterChipGroup(
-        'Nivel',
-        [{ value: 'todos', label: 'Todos' }, ...[1, 2, 3, 4, 5].map((n) => ({ value: n, label: `Nivel ${n}` }))],
+        'Dificultad',
+        [{ value: 'todos', label: 'Todas' }, ...[1, 2, 3, 4, 5].map((n) => ({ value: n, label: DIFFICULTY_LABELS[n] }))],
         this._vm.levelFilter.value,
         (v) => {
           this._vm.setLevel(v);
@@ -973,7 +1064,7 @@ export class PracticeListView {
               selected[idx].practiceId = e.target.value;
             }
           },
-          pool.map((p) => el('option', { value: p.id, selected: p.id === entry.practiceId }, [`N${p.level} · ${p.title}`]))
+          pool.map((p) => el('option', { value: p.id, selected: p.id === entry.practiceId }, [`${getDifficultyLabel(p.level)} · ${p.title}`]))
         );
         prSelect.value = entry.practiceId;
 

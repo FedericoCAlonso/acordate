@@ -1,10 +1,18 @@
 import { formatDateEsAR, formatStudyDuration } from '../core/i18n.js';
 import { el, icon, openConfirmDialog } from './uiHelpers.js';
 
+/** Instrumentos seleccionables en el desglose de objetivos de Progreso. */
+const INSTRUMENT_TABS = [
+  { value: 'guitarra-clasica', label: 'Clásica', fullLabel: 'Guitarra clásica' },
+  { value: 'guitarra', label: 'Guitarra', fullLabel: 'Guitarra' },
+  { value: 'bajo', label: 'Bajo', fullLabel: 'Bajo' },
+  { value: 'piano', label: 'Piano', fullLabel: 'Piano' }
+];
+
 /**
  * Vista de Progreso (#/progreso).
- * Presenta racha diaria, resumen semanal visual, desbloqueo de niveles (con salto manual),
- * historial por práctica y respaldo JSON del progreso.
+ * Presenta racha diaria, resumen semanal visual, avance por objetivos técnicos y caminos de estilo
+ * (sin candados de nivel), historial por práctica y respaldo JSON del progreso.
  */
 export class ProgressView {
   /**
@@ -25,27 +33,26 @@ export class ProgressView {
    * @param {HTMLElement} container Elemento destino.
    */
   mount(container) {
+    this.unmount();
     this._container = container;
     this._unsubs = [
+      this._vm.instrument.subscribe(() => this._render()),
       this._vm.totals.subscribe(() => this._render()),
-      this._vm.levelsOverview.subscribe(() => this._render()),
+      this._vm.technicalGoalsOverview.subscribe(() => this._render()),
+      this._vm.stylePathsOverview.subscribe(() => this._render()),
       this._vm.studiedPractices.subscribe(() => this._render())
     ];
     this._render();
   }
 
-  /**
-   * Limpia suscripciones al desmontar.
-   */
+  /** Limpia suscripciones al desmontar. */
   unmount() {
     for (const unsub of this._unsubs) unsub();
     this._unsubs = [];
     this._container = null;
   }
 
-  /**
-   * Renderiza todas las secciones de la pantalla de progreso.
-   */
+  /** Renderiza todas las secciones de la pantalla de progreso. */
   _render() {
     if (!this._container) return;
     this._container.innerHTML = '';
@@ -53,8 +60,10 @@ export class ProgressView {
     const totals = this._vm.totals.value;
     const streak = this._vm.streakDays.value;
     const weekly = this._vm.weeklySummary.value;
-    const levels = this._vm.levelsOverview.value;
+    const techGoals = this._vm.technicalGoalsOverview.value;
+    const stylePaths = this._vm.stylePathsOverview.value;
     const studied = this._vm.studiedPractices.value;
+    const activeInst = this._vm.instrument.value;
 
     const importInput = el('input', {
       type: 'file',
@@ -127,43 +136,76 @@ export class ProgressView {
       weeklyBars
     ]);
 
-    // Estado de desbloqueo por nivel
-    const levelsCard = el('div', { className: 'm3-card' }, [
-      el('h2', { className: 'm3-title-md', style: 'margin-bottom:12px' }, ['Avance y desbloqueo de niveles']),
-      el(
-        'div',
-        { className: 'controls-grid' },
-        levels.map((item) =>
-          el('div', { className: 'm3-card m3-card--filled' }, [
-            el('div', { className: 'player-toolbar' }, [
-              el('strong', {}, [`Nivel ${item.level.number}: ${item.level.name}`]),
-              item.unlocked
-                ? el('span', { className: 'm3-badge m3-badge--success' }, [icon('check', 13), item.skipped ? 'Saltado' : 'Activo'])
-                : el('span', { className: 'm3-badge' }, [icon('lock', 13), 'Pendiente'])
-            ]),
-            el('p', { className: 'm3-body-md', style: 'margin:6px 0' }, [
-              item.unlocked
-                ? `${item.level.subtitle} · ${item.completedCount}/${item.requiredCount} prácticas clave al BPM objetivo`
-                : `${item.level.subtitle} · Te faltan ${item.remainingToUnlock || 2} prácticas clave del nivel ${item.level.number - 1}`
-            ]),
-            !item.unlocked
-              ? el(
-                  'button',
-                  {
-                    type: 'button',
-                    className: 'm3-btn m3-btn--tonal',
-                    ripple: true,
-                    onClick: () => this._vm.skipToLevel(item.level.number)
-                  },
-                  ['Saltar a este nivel']
-                )
-              : null
-          ])
+    // Avance por Objetivos Técnicos y Caminos de Estilo (sin candados)
+    const instSeg = el(
+      'div',
+      { className: 'm3-segmented practices-inst-seg', role: 'group', 'aria-label': 'Instrumento del desglose' },
+      INSTRUMENT_TABS.map((inst) =>
+        el(
+          'button',
+          {
+            type: 'button',
+            className: 'm3-segmented__btn',
+            ripple: true,
+            title: inst.fullLabel,
+            'aria-pressed': String(activeInst === inst.value),
+            onClick: () => this._vm.setInstrument(inst.value)
+          },
+          [inst.label]
         )
       )
+    );
+
+    const buildGoalCard = (item) =>
+      el(
+        'button',
+        {
+          type: 'button',
+          className: 'm3-card m3-card--filled goal-progress-card',
+          ripple: true,
+          onClick: () => this._vm.openGoal(item.kind, item.id, item.title)
+        },
+        [
+          el('div', { className: 'player-toolbar' }, [
+            el('strong', { style: 'display:inline-flex; align-items:center; gap:6px' }, [
+              icon(item.icon || 'target', 16),
+              item.shortTitle || item.title
+            ]),
+            item.completed
+              ? el('span', { className: 'm3-badge m3-badge--success' }, [icon('check', 13), 'Dominado'])
+              : el('span', { className: 'm3-badge' }, [`${item.masteredCount}/${item.totalCount}`])
+          ]),
+          el('p', { className: 'm3-body-md', style: 'margin:4px 0 8px' }, [item.subtitle]),
+          el('div', { className: 'practice-card__progress-row' }, [
+            el('div', { className: 'm3-linear-progress', style: 'flex:1 1 auto' }, [
+              el('div', {
+                className: `m3-linear-progress__fill ${item.completed ? 'm3-linear-progress__fill--done' : ''}`,
+                style: `width:${item.progressPct}%`
+              })
+            ]),
+            el('span', { className: 'm3-label', style: 'font-variant-numeric:tabular-nums' }, [`${item.progressPct}%`])
+          ])
+        ]
+      );
+
+    const goalsCard = el('div', { className: 'm3-card', style: 'display:flex; flex-direction:column; gap:14px' }, [
+      el('div', { className: 'player-toolbar' }, [
+        el('h2', { className: 'm3-title-md' }, ['Avance por objetivos']),
+        instSeg
+      ]),
+      el('div', { style: 'display:flex; flex-direction:column; gap:8px' }, [
+        el('span', { className: 'm3-label' }, ['OBJETIVOS TÉCNICOS']),
+        el('div', { className: 'controls-grid' }, techGoals.map(buildGoalCard))
+      ]),
+      stylePaths.length > 0
+        ? el('div', { style: 'display:flex; flex-direction:column; gap:8px' }, [
+            el('span', { className: 'm3-label' }, ['CAMINOS DE ESTILO']),
+            el('div', { className: 'controls-grid' }, stylePaths.map(buildGoalCard))
+          ])
+        : null
     ]);
 
-    // Tabla en escritorio + tarjetas apiladas limpias en móvil (cero scroll horizontal de tabla)
+    // Tabla en escritorio + tarjetas apiladas limpias en móvil
     const historyContent =
       studied.length === 0
         ? el('p', { className: 'm3-body-md' }, [
@@ -247,7 +289,7 @@ export class ProgressView {
     ]);
 
     this._container.appendChild(
-      el('div', { className: 'player-layout' }, [summaryCards, weeklyCard, levelsCard, historyCard])
+      el('div', { className: 'player-layout' }, [summaryCards, weeklyCard, goalsCard, historyCard])
     );
   }
 

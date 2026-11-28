@@ -768,3 +768,36 @@ test('Sincronización audio/visual: compensación de outputLatency, getOutputTim
   assert.equal(new Settings({ audioVisualOffsetMs: 999 }).audioVisualOffsetMs, 250);
   assert.equal(new Settings({ audioVisualOffsetMs: -999 }).audioVisualOffsetMs, -250);
 });
+
+test('Auditoría musicológica v1.6.1: Asturias (urtext Em), Bach BWV 1007 (D/G), Minueto BWV Anh. 114, Romance, Saints, Danny Boy y Greensleeves', async () => {
+  const catalog = await loadBuiltinCatalog();
+
+  const asturias = catalog.find((p) => p.id === 'rep-clas-albeniz-asturias');
+  assert.ok(asturias);
+  assert.match(asturias.abc, /"p"E z "p"B z "p"c z \| "p"A z "p"B z "p"G z \| "p"A z "p"F z "p"G z \| "p"E z "p"F z "p"\^D z/);
+
+  const celloGuitar = catalog.find((p) => p.id === 'rep-clas-bach-cello-1007');
+  assert.ok(celloGuitar);
+  assert.match(celloGuitar.abc, /"p"\^G"i"d"m"e"i"d "m"e"i"d"m"e"i"d/);
+  assert.match(celloGuitar.abc, /"p"A"i"e"m"a"i"\^g "m"a"i"e"m"d"i"e/);
+
+  const celloBass = catalog.find((p) => p.id === 'rep-bass-bach-cello-suite1');
+  assert.ok(celloBass);
+  assert.match(celloBass.abc, /\^C,G,A,G, A,G,A,G,/);
+  assert.match(celloBass.abc, /D,A,D\^C DA,G,A, F,A,G,A, D,F,E,D,/);
+
+  const romance = catalog.find((p) => p.id === 'rep-clas-romance-anonimo');
+  assert.ok(romance);
+  assert.match(romance.abc, /"a"\(3\^d"m"A"i"F/);
+  assert.doesNotMatch(romance.abc, /"a"\(3\^d"m"A"i"\^D/);
+
+  const saints = catalog.find((p) => p.id === 'rep-trad-saints');
+  assert.match(saints.abc, /"C7"G2 G F/);
+
+  const danny = catalog.find((p) => p.id === 'rep-trad-danny-boy');
+  assert.match(danny.abc, /"C"E3 F "G7"E D C B,/);
+  assert.match(danny.abc, /"C"E A G E "G7"D C A, B,/);
+
+  const greensleeves = catalog.find((p) => p.id === 'rep-trad-greensleeves');
+  assert.match(greensleeves.abc, /"C"g3 g3\/2 f\/ e/);
+});

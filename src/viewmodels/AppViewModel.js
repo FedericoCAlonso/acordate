@@ -151,6 +151,20 @@ export class AppViewModel {
   // --- Delegación a SettingsStore ---
   /** Actualiza parcialmente los ajustes de la app y persiste. */
   updateSettings(patch) { return this.settingsStore.updateSettings(patch); }
+  /** Fija el objetivo o camino activo de estudio para un instrumento dado. */
+  async setActiveStudyGoal(instrument, kind, id, label = '') {
+    if (!instrument || !['technical', 'path'].includes(kind) || !id) return;
+    const prev = this.settings.value.activeGoalByInstrument || {};
+    await this.settingsStore.updateSettings({
+      activeGoalByInstrument: {
+        ...prev,
+        [instrument]: { kind, id }
+      }
+    });
+    if (label) {
+      this.showSnackbar(`Objetivo activo: ${label}.`);
+    }
+  }
 
   // --- Delegación a StudySessionRunner ---
   /** Guarda una sesión de estudio personalizada. */

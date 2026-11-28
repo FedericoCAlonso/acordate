@@ -1,4 +1,5 @@
 import { INSTRUMENT_LABELS, PRACTICE_TYPE_LABELS, formatKeyName } from '../core/i18n.js';
+import { getDifficultyLabel } from '../models/StudyGoal.js';
 import { openNotationGuideModal } from './NotationGuideModal.js';
 import { createFloatingField, el, icon, openModalDialog } from './uiHelpers.js';
 
@@ -15,9 +16,9 @@ const INSTRUMENT_TABS = [
  * Ofrece un tablero claro y sin ruido para decidir en 2 segundos qué tocar hoy:
  * - Selector de instrumento + racha y meta diaria de estudio.
  * - Tarjeta principal "Retomar ahora" / "Para empezar".
- * - "Sesión guiada de hoy" (~15 min) con acceso rápido a iniciar o armar sesión.
- * - Avance del nivel activo con acceso directo a las próximas prácticas clave.
- * - Accesos directos a Biblioteca/Repertorio, Acordes, Escalas, Metrónomo, Editor y Guía de símbolos.
+ * - "Sesión guiada de hoy" (~15 min) adaptada al objetivo activo + constructor de sesiones.
+ * - Tarjeta "Tu objetivo activo" (técnico o camino de estilo) con cambio rápido y próximas prácticas.
+ * - Accesos directos a Prácticas, Acordes, Escalas, Metrónomo, Editor y Guía de símbolos.
  */
 export class HomeView {
   /**
@@ -48,7 +49,7 @@ export class HomeView {
       this._vm.continueCard.subscribe(() => this._render()),
       this._vm.todayRoutine.subscribe(() => this._render()),
       this._vm.savedSessions.subscribe(() => this._render()),
-      this._vm.currentLevelSummary.subscribe(() => this._render()),
+      this._vm.activeGoalSummary.subscribe(() => this._render()),
       this._vm.dailyStats.subscribe(() => this._render()),
       this._appVm.settings.subscribe(() => this._render()),
       this._appVm.progress.subscribe(() => this._render())
@@ -128,14 +129,14 @@ export class HomeView {
       this._buildTodaySessionCard()
     ]);
 
-    // 3) Tu nivel actual (anillo + 3 prácticas directas + enlace a la Ruta completa)
-    const levelCard = this._buildCurrentLevelCard(notation);
+    // 3) Tu objetivo activo (anillo + 3 prácticas directas + cambio rápido de objetivo)
+    const activeGoalCard = this._buildActiveGoalCard(notation);
 
-    // 4) Accesos rápidos del estudio (Escalas, Acordes, Repertorio, Metrónomo, Editor, Referencias)
+    // 4) Accesos rápidos del estudio
     const toolsSection = this._buildQuickToolsSection(stats);
 
     this._container.appendChild(
-      el('div', { className: 'home-layout' }, [headerBar, heroGrid, levelCard, toolsSection])
+      el('div', { className: 'home-layout' }, [headerBar, heroGrid, activeGoalCard, toolsSection])
     );
   }
 
@@ -146,7 +147,7 @@ export class HomeView {
       return el('section', { className: 'continue-card home-continue-card', 'aria-label': 'Empezar a practicar' }, [
         el('span', { className: 'm3-label' }, ['TU ESTUDIO']),
         el('h2', { className: 'm3-headline' }, ['Elegí una práctica para empezar']),
-        el('p', { className: 'm3-body-md' }, ['Explorá la ruta de niveles, el repertorio o creá tu propio ejercicio.']),
+        el('p', { className: 'm3-body-md' }, ['Explorá los objetivos técnicos, caminos de estilo o el repertorio.']),
         el('div', { style: 'margin-top:auto; padding-top:6px' }, [
           el(
             'button',
@@ -154,7 +155,7 @@ export class HomeView {
               type: 'button',
               className: 'm3-btn m3-btn--filled',
               ripple: true,
-              onClick: () => this._vm.navigate('#/practicas')
+              onClick: () => this._vm.navigate('#/practicas/tecnica')
             },
             [icon('music', 18), 'Ir a Prácticas']
           )
@@ -169,7 +170,7 @@ export class HomeView {
     return el('section', { className: 'continue-card home-continue-card', 'aria-label': 'Retomar práctica' }, [
       el('div', { className: 'player-toolbar' }, [
         el('span', { className: 'm3-label' }, [isFresh ? 'RECOMENDADA PARA EMPEZAR' : 'RETOMAR AHORA']),
-        el('span', { className: 'm3-badge' }, [`Nivel ${practice.level} · ${formatKeyName(practice.key, notation)}`])
+        el('span', { className: 'm3-badge' }, [`${getDifficultyLabel(practice.level)} · ${formatKeyName(practice.key, notation)}`])
       ]),
       el('h2', { className: 'm3-headline' }, [practice.title]),
       el('p', { className: 'm3-body-md' }, [
@@ -201,7 +202,7 @@ export class HomeView {
             type: 'button',
             className: 'm3-btn m3-btn--text home-continue-card__secondary',
             ripple: true,
-            onClick: () => this._vm.navigate('#/practicas/ruta')
+            onClick: () => this._vm.navigate('#/practicas/tecnica')
           },
           ['Elegir otra']
         )
@@ -209,7 +210,7 @@ export class HomeView {
     ]);
   }
 
-  /** Tarjeta "Sesión guiada de hoy" con pasos, botón iniciar y constructor de sesión propia. */
+  /** Tarjeta "Sesión guiada de hoy" enfocada en el objetivo activo. */
   _buildTodaySessionCard() {
     const routine = this._vm.todayRoutine.value;
     const savedSessions = this._vm.savedSessions.value;
@@ -248,7 +249,7 @@ export class HomeView {
       el('div', { className: 'home-session-card__head' }, [
         el('div', { style: 'min-width:0' }, [
           el('h2', { className: 'm3-title-md' }, [routine.title]),
-          el('span', { className: 'm3-body-md' }, ['Rutina guiada con temporizador'])
+          el('span', { className: 'm3-body-md' }, ['Rutina guiada según tu objetivo activo'])
         ]),
         el('span', { className: 'm3-badge m3-badge--tertiary' }, [`~${routine.totalMinutes} min`])
       ]),
@@ -279,14 +280,15 @@ export class HomeView {
     ]);
   }
 
-  /** Tarjeta "Tu nivel actual" con anillo SVG y 3 prácticas pendientes de acceso en 1 clic. */
-  _buildCurrentLevelCard(notation) {
-    const summary = this._vm.currentLevelSummary.value;
-    const { level, status, recommended } = summary;
-    const prog = this._appVm.progress.value;
-    const ratio = status.requiredCount > 0 ? Math.min(1, status.completedCount / status.requiredCount) : 0;
+  /** Tarjeta "Tu objetivo activo" (técnico o camino de estilo) con anillo SVG y 3 prácticas directas. */
+  _buildActiveGoalCard(notation) {
+    const summary = this._vm.activeGoalSummary.value;
+    const { goal, recommended } = summary;
+    if (!goal) return null;
 
-    const ring = this._buildProgressRing(level.number, ratio, status.completed);
+    const prog = this._appVm.progress.value;
+    const ratio = goal.totalCount > 0 ? Math.min(1, goal.masteredCount / goal.totalCount) : 0;
+    const ring = this._buildProgressRing(goal.progressPct, ratio, goal.completed);
 
     const cards = recommended.map((pr) => {
       const pStats = prog.getPracticeStats(pr.id);
@@ -308,7 +310,7 @@ export class HomeView {
             el('span', { className: `practice-card__status practice-card__status--${pStatus}` }, [icon(statusIconName, 16)])
           ]),
           el('div', { className: 'm3-body-md' }, [
-            `${PRACTICE_TYPE_LABELS[pr.type] || 'Melodía'} · ${formatKeyName(pr.key, notation)} · ${pr.timeSignature}`
+            `${getDifficultyLabel(pr.level)} · ${PRACTICE_TYPE_LABELS[pr.type] || 'Melodía'} · ${formatKeyName(pr.key, notation)} · ${pr.timeSignature}`
           ]),
           el('div', { className: 'practice-card__progress-row' }, [
             el('div', { className: 'm3-linear-progress', style: 'flex:1 1 auto' }, [
@@ -325,40 +327,104 @@ export class HomeView {
       );
     });
 
-    return el('section', { className: 'm3-card home-level-card', 'aria-label': 'Tu nivel actual' }, [
+    const targetTab = goal.kind === 'path' ? 'caminos' : 'tecnica';
+    const kindLabel = goal.kind === 'path' ? 'CAMINO ACTIVO' : 'OBJETIVO TÉCNICO ACTIVO';
+
+    return el('section', { className: 'm3-card home-level-card', 'aria-label': 'Tu objetivo activo' }, [
       el('div', { className: 'player-toolbar' }, [
         el('div', { style: 'display:flex; align-items:center; gap:12px; min-width:0' }, [
           ring,
           el('div', { style: 'min-width:0' }, [
-            el('h2', { className: 'm3-title-md' }, [`Nivel ${level.number}: ${level.name}`]),
+            el('span', { className: 'm3-label' }, [kindLabel]),
+            el('h2', { className: 'm3-title-md' }, [goal.title]),
             el('span', { className: 'm3-body-md' }, [
-              `${level.subtitle} · ${status.completedCount}/${status.requiredCount} prácticas clave al objetivo`
+              `${goal.masteredCount}/${goal.totalCount} prácticas dominadas · ${goal.subtitle}`
             ])
           ])
         ]),
-        el(
-          'button',
-          {
-            type: 'button',
-            className: 'm3-btn m3-btn--compact m3-btn--text',
-            ripple: true,
-            onClick: () => this._vm.navigate('#/practicas/ruta')
-          },
-          ['Ver ruta completa', icon('arrowRight', 16)]
-        )
+        el('div', { className: 'm3-chip-row' }, [
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'm3-btn m3-btn--compact m3-btn--tonal',
+              ripple: true,
+              onClick: () => this._openGoalPickerDialog()
+            },
+            [icon('target', 16), 'Cambiar objetivo']
+          ),
+          el(
+            'button',
+            {
+              type: 'button',
+              className: 'm3-btn m3-btn--compact m3-btn--text',
+              ripple: true,
+              onClick: () => this._vm.navigate(`#/practicas/${targetTab}`)
+            },
+            ['Ver todo', icon('arrowRight', 16)]
+          )
+        ])
       ]),
       el('div', { className: 'home-recommended-grid' }, cards)
     ]);
+  }
+
+  /** Abre un selector rápido para cambiar el objetivo activo (Camino de estilo u Objetivo técnico). */
+  _openGoalPickerDialog() {
+    const active = this._vm.activeGoal.value;
+    const paths = this._vm.stylePaths.value;
+    const tech = this._vm.technicalGoals.value;
+
+    const buildOptionBtn = (g, closeFn) => {
+      const isSelected = active?.kind === g.kind && active?.id === g.id;
+      return el(
+        'button',
+        {
+          type: 'button',
+          className: `goal-picker-item ${isSelected ? 'goal-picker-item--active' : ''}`,
+          ripple: true,
+          onClick: async () => {
+            await this._vm.setActiveGoal(g.kind, g.id, g.title);
+            closeFn();
+          }
+        },
+        [
+          el('span', { className: 'goal-picker-item__icon' }, [icon(g.icon || 'target', 18)]),
+          el('div', { className: 'goal-picker-item__text' }, [
+            el('strong', {}, [g.title]),
+            el('span', { className: 'm3-body-md' }, [g.subtitle])
+          ]),
+          el('span', { className: 'm3-badge' }, [`${g.masteredCount}/${g.totalCount}`])
+        ]
+      );
+    };
+
+    const body = el('div', { style: 'display:flex; flex-direction:column; gap:14px; max-height:60dvh; overflow-y:auto' });
+
+    const modal = openModalDialog({
+      title: `Elegir objetivo (${INSTRUMENT_LABELS[this._vm.instrument.value] || ''})`,
+      body,
+      actions: [{ label: 'Cerrar', variant: 'm3-btn--text', onClick: (close) => close() }]
+    });
+
+    if (paths.length > 0) {
+      body.appendChild(el('span', { className: 'm3-label' }, ['CAMINOS DE ESTILO']));
+      body.appendChild(el('div', { className: 'goal-picker-list' }, paths.map((p) => buildOptionBtn(p, modal.close))));
+    }
+    if (tech.length > 0) {
+      body.appendChild(el('span', { className: 'm3-label' }, ['OBJETIVOS TÉCNICOS']));
+      body.appendChild(el('div', { className: 'goal-picker-list' }, tech.map((t) => buildOptionBtn(t, modal.close))));
+    }
   }
 
   /** Grilla de accesos rápidos del estudio + Guía de referencias y símbolos. */
   _buildQuickToolsSection(stats) {
     const tiles = [
       {
-        title: 'Biblioteca y Repertorio',
-        desc: 'Niveles, standards, obras clásicas y tus prácticas',
+        title: 'Caminos y Repertorio',
+        desc: 'Barroco, Jazz, Blues, Funk, Soul, Rock y tus prácticas',
         iconName: 'music',
-        onClick: () => this._vm.navigate('#/practicas/repertorio')
+        onClick: () => this._vm.navigate('#/practicas/caminos')
       },
       {
         title: 'Acordes y Armonía',
@@ -445,8 +511,8 @@ export class HomeView {
     ]);
   }
 
-  /** Dibuja el anillo SVG de avance del nivel actual. */
-  _buildProgressRing(levelNumber, ratio, isCompleted) {
+  /** Dibuja el anillo SVG de avance porcentual del objetivo activo. */
+  _buildProgressRing(pct, ratio, isCompleted) {
     const r = 19;
     const c = 2 * Math.PI * r;
     const dashOffset = c * (1 - Math.max(0, Math.min(1, ratio)));
@@ -460,7 +526,7 @@ export class HomeView {
       <circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--md-sys-color-outline-variant)" stroke-width="4"/>
       <circle cx="23" cy="23" r="${r}" fill="none" stroke="${isCompleted ? 'var(--md-sys-color-success)' : 'var(--md-sys-color-primary)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/>
     `;
-    const center = isCompleted ? icon('check', 18) : el('span', { className: 'level-ring__label' }, [String(levelNumber)]);
+    const center = isCompleted ? icon('check', 18) : el('span', { className: 'level-ring__label', style: 'font-size:0.72rem' }, [`${pct}%`]);
     return el('div', { className: 'level-ring' }, [svg, center]);
   }
 
