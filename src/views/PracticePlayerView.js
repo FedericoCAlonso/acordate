@@ -87,6 +87,12 @@ export class PracticePlayerView {
     this._previewedStepVar = new Map();
     /** Índice de tarjeta actualmente mostrando un diagrama de variación en vivo durante la reproducción. */
     this._liveCardOverrideStepIdx = null;
+    /** Instante (ms) en que se mostró la última variación en vivo (retención mínima anti-parpadeo). */
+    this._liveCardVarShownAt = 0;
+    /** Instante (ms) en que se mostró la última variación en la bandeja sobre pentagrama/cifrado. */
+    this._liveTrayVarShownAt = 0;
+    /** Paso activo al momento de la última variación en la bandeja. */
+    this._liveTrayVarStepIdx = -1;
     /** Clave del último diagrama en vivo aplicado a la tarjeta activa (evita redibujos redundantes). */
     this._lastLiveCardSig = '';
     /** Clave del último diagrama mostrado en la bandeja en vivo (evita redibujos redundantes). */
@@ -1397,22 +1403,53 @@ export class PracticePlayerView {
 
     const liveEv = this._vm.liveCompingEvent.value;
     const activeIdx = this._vm.activeChordStepIndex.value;
-    const stepIdx = Number.isInteger(liveEv?.stepIndex) ? liveEv.stepIndex : (activeIdx >= 0 ? activeIdx : 0);
+    // Ignora eventos rezagados de otro paso cuando ya avanzó activeChordStepIndex
+    const isStaleLiveEv = Boolean(
+      liveEv &&
+      activeIdx >= 0 &&
+      Number.isInteger(liveEv.stepIndex) &&
+      liveEv.stepIndex !== activeIdx
+    );
+    const effectiveLiveEv = isStaleLiveEv ? null : liveEv;
+    const stepIdx = activeIdx >= 0
+      ? activeIdx
+      : (Number.isInteger(effectiveLiveEv?.stepIndex) ? effectiveLiveEv.stepIndex : 0);
     const step = steps[stepIdx] || steps[0];
     const vInst = normalizeVoicingInstrument(this._vm.voicingInstrument.value);
     const isPiano = vInst === 'piano';
     const tuning = isPiano ? null : getTuningForVoicingInstrument(vInst);
     const notation = this._appVm.settings.value.chordNotation;
-    const labelMode = this._appVm.settings.value.chordLabelMode || 'fingers';
+    const labelMode = this._appVm.settings.value.diagramLabelMode || (this._vm.showFingerings.value ? 'fingers' : 'functions');
     const leftHanded = Boolean(this._appVm.settings.value.leftHanded);
 
-    const isVar = Boolean(liveEv?.isVariation);
-    let displayVoicing = liveEv?.voicing || null;
-    let motionHint = liveEv?.motionHint || '';
-    if (!displayVoicing && isVar && liveEv?.displaySymbol) {
-      const resolved = this._vm.resolveVariationVoicingInfo(liveEv.displaySymbol, {
+    // Retención anti-parpadeo: si acaba de mostrarse una variación en este mismo paso (< 900 ms)
+    // y llega un golpe base inmediato, mantiene visible la variación para que el ojo pueda leerla.
+    const nowMs = Date.now();
+    if (
+      !force &&
+      effectiveLiveEv &&
+      !effectiveLiveEv.isVariation &&
+      this._liveTrayVarStepIdx === stepIdx &&
+      nowMs - this._liveTrayVarShownAt < 900
+    ) {
+      return;
+    }
+
+    const isVar = Boolean(effectiveLiveEv?.isVariation);
+    if (isVar) {
+      this._liveTrayVarShownAt = nowMs;
+      this._liveTrayVarStepIdx = stepIdx;
+    } else if (this._liveTrayVarStepIdx !== stepIdx || force) {
+      this._liveTrayVarShownAt = 0;
+      this._liveTrayVarStepIdx = -1;
+    }
+
+    let displayVoicing = effectiveLiveEv?.voicing || null;
+    let motionHint = effectiveLiveEv?.motionHint || '';
+    if (!displayVoicing && isVar && effectiveLiveEv?.displaySymbol) {
+      const resolved = this._vm.resolveVariationVoicingInfo(effectiveLiveEv.displaySymbol, {
         stepIndex: stepIdx,
-        variant: liveEv.variant || (liveEv.isAnticipation ? 'anticipation' : 'base')
+        variant: effectiveLiveEv.variant || (effectiveLiveEv.isAnticipation ? 'anticipation' : 'base')
       });
       displayVoicing = resolved?.voicing || null;
       motionHint = motionHint || resolved?.motionHint || '';
@@ -1421,9 +1458,9 @@ export class PracticePlayerView {
       displayVoicing = step?.voicing || null;
     }
 
-    const displaySymbol = liveEv?.displaySymbol || step?.chord || 'C';
-    const baseSymbol = liveEv?.baseSymbol || step?.chord || displaySymbol;
-    const techniqueLabel = liveEv?.techniqueLabel || 'Posición base';
+    const displaySymbol = effectiveLiveEv?.displaySymbol || step?.chord || 'C';
+    const baseSymbol = effectiveLiveEv?.baseSymbol || step?.chord || displaySymbol;
+    const techniqueLabel = effectiveLiveEv?.techniqueLabel || 'Posición base';
     const voicingKey = displayVoicing?.id || (displayVoicing?.frets ? displayVoicing.frets.join(',') : 'none');
     const sig = `${vInst}|${notation}|${labelMode}|${leftHanded}|${displaySymbol}|${baseSymbol}|${isVar}|${techniqueLabel}|${motionHint}|${voicingKey}|${this._vm.viewMode.value}`;
     if (!force && sig === this._lastLiveTraySig) return;
@@ -1505,6 +1542,9 @@ export class PracticePlayerView {
   /**
    * Actualiza in-place el diagrama de la tarjeta activa dentro de la vista Diagramas / Mixto
    * cuando suena un acorde agregado en Orgánico o Vivo, sin reconstruir toda la tira ni perder scroll.
+   * - En anticipaciones (`→`): resalta directamente la tarjeta del paso siguiente (lectura hacia adelante).
+   * - En adornos/colores del paso actual: aplica retención mínima anti-parpadeo (900 ms) para evitar
+   *   el rebote Base → Variación → Base en pocos milisegundos.
    */
   _syncLiveVariationOnActiveCard() {
     if (!this._harmonyEl || this._harmonyEl.style.display === 'none') return;
@@ -1513,36 +1553,71 @@ export class PracticePlayerView {
     const steps = this._vm.harmonySteps.value || [];
     const liveEv = this._vm.liveCompingEvent.value;
 
+    const clearAnticipating = () => {
+      this._harmonyEl.querySelectorAll('.harmony-step-card--anticipating').forEach((c) => {
+        c.classList.remove('harmony-step-card--anticipating');
+      });
+    };
+
     // Si se detuvo la reproducción, volvió a modo Fijo o está en Walking: restaura cualquier tarjeta en vivo
     if (!liveEv || feel === 'fijo' || isWalking) {
+      clearAnticipating();
       if (this._liveCardOverrideStepIdx !== null) {
         const prevCard = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${this._liveCardOverrideStepIdx}"]`);
         if (prevCard) this._restoreHarmonyCardToBase(prevCard, this._liveCardOverrideStepIdx);
         this._liveCardOverrideStepIdx = null;
+        this._liveCardVarShownAt = 0;
         this._lastLiveCardSig = '';
       }
       return;
     }
 
     const activeIdx = this._vm.activeChordStepIndex.value;
-    const stepIdx = Number.isInteger(liveEv.stepIndex) ? liveEv.stepIndex : activeIdx;
+    // Ignora cualquier golpe rezagado de un paso anterior una vez que activeChordStepIndex ya avanzó
+    if (activeIdx >= 0 && Number.isInteger(liveEv.stepIndex) && liveEv.stepIndex !== activeIdx) {
+      return;
+    }
+    const stepIdx = activeIdx >= 0
+      ? activeIdx
+      : (Number.isInteger(liveEv.stepIndex) ? liveEv.stepIndex : -1);
     if (stepIdx < 0 || !steps[stepIdx]) return;
 
-    // Si cambió el paso, restaura primero la tarjeta anterior
+    // Si cambió el paso, restaura de inmediato la tarjeta anterior (siempre avanzando hacia adelante)
     if (this._liveCardOverrideStepIdx !== null && this._liveCardOverrideStepIdx !== stepIdx) {
       const prevCard = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${this._liveCardOverrideStepIdx}"]`);
       if (prevCard) this._restoreHarmonyCardToBase(prevCard, this._liveCardOverrideStepIdx);
       this._liveCardOverrideStepIdx = null;
+      this._liveCardVarShownAt = 0;
       this._lastLiveCardSig = '';
     }
 
     const card = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${stepIdx}"]`);
     if (!card) return;
 
+    // Anticipación (→): en lugar de sobreescribir la tarjeta vieja con el acorde siguiente
+    // (lo que provocaba "va atrás y vuelve" al pasar de compás), ilumina la tarjeta SIGUIENTE que ya lo muestra.
+    if (liveEv.isAnticipation && steps.length > 1) {
+      clearAnticipating();
+      const nextIdx = (stepIdx + 1) % steps.length;
+      const nextCard = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${nextIdx}"]`);
+      if (nextCard) nextCard.classList.add('harmony-step-card--anticipating');
+      card.querySelectorAll('.harmony-var-chip').forEach((chip) => {
+        const match = chip.dataset.varAnt === 'true' && chip.dataset.varSymbol === liveEv.displaySymbol;
+        chip.classList.toggle('harmony-var-chip--live', match);
+      });
+      return;
+    }
+
+    clearAnticipating();
+
+    const nowMs = Date.now();
     if (!liveEv.isVariation) {
+      // Retención mínima anti-parpadeo: evita volver bruscamente a base 180 ms después de mostrar un adorno
       if (this._liveCardOverrideStepIdx === stepIdx) {
+        if (nowMs - this._liveCardVarShownAt < 900) return;
         this._restoreHarmonyCardToBase(card, stepIdx);
         this._liveCardOverrideStepIdx = null;
+        this._liveCardVarShownAt = 0;
         this._lastLiveCardSig = '';
       }
       return;
@@ -1552,7 +1627,7 @@ export class PracticePlayerView {
     const isPiano = vInst === 'piano';
     const tuning = isPiano ? null : getTuningForVoicingInstrument(vInst);
     const notation = this._appVm.settings.value.chordNotation;
-    const labelMode = this._appVm.settings.value.chordLabelMode || 'fingers';
+    const labelMode = this._appVm.settings.value.diagramLabelMode || (this._vm.showFingerings.value ? 'fingers' : 'functions');
     const leftHanded = Boolean(this._appVm.settings.value.leftHanded);
 
     let liveVoicing = liveEv.voicing || null;
@@ -1560,7 +1635,7 @@ export class PracticePlayerView {
     if (!liveVoicing && liveEv.displaySymbol) {
       const info = this._vm.resolveVariationVoicingInfo(liveEv.displaySymbol, {
         stepIndex: stepIdx,
-        variant: liveEv.variant || (liveEv.isAnticipation ? 'anticipation' : 'base')
+        variant: liveEv.variant || 'base'
       });
       liveVoicing = info?.voicing || null;
       motionHint = motionHint || info?.motionHint || '';
@@ -1569,6 +1644,7 @@ export class PracticePlayerView {
 
     const voicingKey = liveVoicing.id || (liveVoicing.frets ? liveVoicing.frets.join(',') : 'v');
     const sig = `${stepIdx}|${liveEv.displaySymbol}|${liveEv.techniqueLabel}|${motionHint}|${voicingKey}`;
+    this._liveCardVarShownAt = nowMs;
     if (sig === this._lastLiveCardSig) return;
     this._lastLiveCardSig = sig;
     this._liveCardOverrideStepIdx = stepIdx;
@@ -1603,7 +1679,8 @@ export class PracticePlayerView {
 
     const motionEl = card.querySelector('.harmony-step-card__motion');
     if (motionEl) {
-      motionEl.textContent = [liveEv.techniqueLabel, motionHint].filter(Boolean).join(' · ');
+      motionEl.textContent = motionHint || liveEv.techniqueLabel || '';
+      motionEl.title = [liveEv.techniqueLabel, motionHint].filter(Boolean).join(' · ');
     }
 
     // Resalta el chip correspondiente dentro de la tarjeta
@@ -1628,7 +1705,7 @@ export class PracticePlayerView {
     const isPiano = vInst === 'piano';
     const tuning = isPiano ? null : getTuningForVoicingInstrument(vInst);
     const notation = this._appVm.settings.value.chordNotation;
-    const labelMode = this._appVm.settings.value.chordLabelMode || 'fingers';
+    const labelMode = this._appVm.settings.value.diagramLabelMode || (this._vm.showFingerings.value ? 'fingers' : 'functions');
     const leftHanded = Boolean(this._appVm.settings.value.leftHanded);
     const activePreviewVar = this._previewedStepVar.get(stepIdx) || null;
     const displayVoicing = activePreviewVar?.voicing || step.voicing;
@@ -2078,6 +2155,17 @@ export class PracticePlayerView {
     if (!this._harmonyEl) return;
     if (stepIndex < 0) {
       this._lastScrolledSystemKey = null;
+    }
+    // Restaura inmediatamente cualquier tarjeta anterior que estuviera mostrando una variación en vivo
+    this._harmonyEl.querySelectorAll('.harmony-step-card--anticipating').forEach((c) => {
+      c.classList.remove('harmony-step-card--anticipating');
+    });
+    if (this._liveCardOverrideStepIdx !== null && this._liveCardOverrideStepIdx !== stepIndex) {
+      const prevCard = this._harmonyEl.querySelector(`.harmony-step-card[data-step-index="${this._liveCardOverrideStepIdx}"]`);
+      if (prevCard) this._restoreHarmonyCardToBase(prevCard, this._liveCardOverrideStepIdx);
+      this._liveCardOverrideStepIdx = null;
+      this._liveCardVarShownAt = 0;
+      this._lastLiveCardSig = '';
     }
     const vInst = normalizeVoicingInstrument(this._vm.voicingInstrument.value);
     if ((vInst === 'bajo' || vInst === 'bajo-5') && stepIndex >= 0) {

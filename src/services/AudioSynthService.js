@@ -1178,7 +1178,8 @@ export class AudioSynthService {
           memory: this._compingMemory
         });
     for (const hit of hits) {
-      const t = Math.max(ctx.currentTime, startTime + hit.beatOffset * secPerBeat + (hit.humanizeMs || 0) / 1000);
+      const gridTime = Math.max(ctx.currentTime, startTime + hit.beatOffset * secPerBeat);
+      const t = Math.max(ctx.currentTime, gridTime + (hit.humanizeMs || 0) / 1000);
       const durSec = Math.max(0.12, hit.durationBeats * secPerBeat);
       this._scheduleVoicingAt(
         ctx,
@@ -1190,9 +1191,12 @@ export class AudioSynthService {
         Math.min(1.15, volume * hit.volumeScale),
         hit.strumMs
       );
+      // El evento visual usa la grilla cuantizada (nunca antes del cambio de paso ni después del siguiente acorde)
+      const maxVisualTime = startTime + Math.max(0.02, durationBeats * secPerBeat - 0.01);
+      const visualTime = Math.min(maxVisualTime, gridTime + 0.001);
       this._visualQueue.push({
-        time: t,
-        endTime: t + durSec,
+        time: visualTime,
+        endTime: visualTime + durSec,
         isCompingHit: true,
         liveComping: {
           baseSymbol: hit.baseSymbol || chordSymbol,

@@ -1494,10 +1494,16 @@
   align-items: center;
   gap: 4px;
   padding: 8px;
+  width: 176px;
   border-radius: var(--md-sys-shape-md);
   border: 1.5px solid var(--md-sys-color-outline-variant);
   background: var(--md-sys-color-surface-container-low);
   flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.harmony-strip--piano .harmony-step-card {
+  width: 224px;
 }
 
 .harmony-step-card--active {
@@ -1624,7 +1630,8 @@
     grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
   }
 
-  .harmony-step-card {
+  .harmony-step-card,
+  .harmony-strip--piano .harmony-step-card {
     flex-shrink: 1;
     width: 100%;
     min-width: 0;
@@ -3535,32 +3542,43 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
 }
 
+.harmony-step-card--anticipating {
+  border-color: var(--md-sys-color-tertiary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-sys-color-tertiary) 32%, transparent);
+}
+
 .harmony-step-card__diagram {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  min-height: 112px;
+  height: 122px;
+  overflow: hidden;
 }
 
 .harmony-step-card__motion {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  display: block;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--md-sys-color-primary);
   background: color-mix(in srgb, var(--md-sys-color-primary-container) 70%, transparent);
   border-radius: 999px;
-  padding: 2px 8px;
-  min-height: 20px;
+  padding: 0 8px;
+  height: 20px;
+  line-height: 20px;
   text-align: center;
+  width: 100%;
   max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: opacity 140ms ease;
 }
 
 .harmony-step-card__motion:empty {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Bandeja opcional de digitación en vivo sobre Pentagrama y Cifrado (apoyo con precaución pedagógica) */
@@ -3571,10 +3589,12 @@
   flex-wrap: wrap;
   gap: 10px 14px;
   padding: 10px 14px;
+  min-height: 136px;
   border-radius: 14px;
   background: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
   transition: border-color 140ms ease, background-color 140ms ease;
+  box-sizing: border-box;
 }
 
 .live-voicing-tray--variation {
@@ -3587,6 +3607,8 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
+  min-width: 122px;
+  min-height: 116px;
 }
 
 .live-voicing-tray__info {

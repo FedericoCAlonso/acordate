@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v35 · App v1.10.0: digitaciones en vivo con economía de movimiento para modos Orgánico y Vivo + bandeja opcional con precaución pedagógica sobre Pentagrama y Cifrado).
+ * Versión del caché estático de la PWA Acordate (v36 · App v1.10.1: estabilización visual de digitaciones en vivo — cero saltos de layout, retención anti-parpadeo, anticipación hacia adelante y grilla visual cuantizada).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v35';
+const CACHE_NAME = 'acordate-static-v36';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline

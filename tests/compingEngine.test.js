@@ -541,5 +541,32 @@ test('PracticePlayerViewModel: precalcula digitaciones económicas en chorusPlan
     assert.ok(step0Vars.some((v) => v.voicing), 'stepVariations debe precalcular voicing tocable para los chips');
   }
 
+  // Regresión v1.10.1: los eventos visuales liveComping deben quedar estrictamente acotados
+  // dentro del rango temporal del acorde (nunca antes del inicio por humanizeMs negativo ni después del cambio)
+  const fakeMetronome = { ensureAudioContext: () => null };
+  const audio = new AudioSynthService(fakeMetronome);
+  audio._scheduleVoicingAt = () => {};
+  const fakeCtx = { currentTime: 10.0 };
+  audio._scheduleOrganicComping(fakeCtx, {
+    chordSymbol: 'G7',
+    voicingMidis: [43, 53, 59, 62],
+    startTime: 12.0,
+    durationBeats: 4,
+    beatsPerMeasure: 4,
+    secPerBeat: 0.5,
+    pattern: 'shuffle',
+    feel: 'vivo',
+    context: { nextChordSymbol: 'C7', nextVoicingMidis: [48, 52, 58, 60] },
+    instrument: 'acoustic-guitar',
+    volume: 0.7,
+    preplannedHits: [
+      { beatOffset: 0, durationBeats: 1, midis: [43, 53, 59], mode: 'strum-down', volumeScale: 1, strumMs: 14, humanizeMs: -18, baseSymbol: 'G7', displaySymbol: 'G7', techniqueLabel: 'Base', isVariation: false, stepIndex: 0 },
+      { beatOffset: 3.98, durationBeats: 0.5, midis: [44, 54, 60], mode: 'block', volumeScale: 0.8, strumMs: 6, humanizeMs: 22, baseSymbol: 'G7', displaySymbol: 'Ab7', techniqueLabel: 'Aprox. cromática +½', isVariation: true, stepIndex: 0 }
+    ]
+  });
+  assert.equal(audio._visualQueue.length, 2);
+  assert.ok(audio._visualQueue[0].time >= 12.0, 'El evento visual no debe dispararse antes del inicio del paso por humanizeMs negativo');
+  assert.ok(audio._visualQueue[1].time < 14.0, 'El evento visual no debe invadir el paso siguiente por humanizeMs positivo');
+
   vm.dispose();
 });
