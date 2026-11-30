@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v44 · App v1.13.0: catálogo modular de 12 micro-técnicas por instrumento, campo auditCue con callout de Prueba auditiva, technicalGoals/pathIds explícitos y timbre cristalino de armónicos en Web Audio).
+ * Versión del caché estático de la PWA Acordate (v45 · App v1.13.1: acompañamiento armónico refinado — fallback en bloque con decaimiento suave (pad-decay), mezcla por tipo de práctica, implementación de rock-corcheas/funk-16/pop-sincopa/blues-shuffle/balada-arpegio y dinámica suavizada en negras-abajo).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v44';
+const CACHE_NAME = 'acordate-static-v45';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline

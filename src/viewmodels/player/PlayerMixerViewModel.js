@@ -65,7 +65,8 @@ export class PlayerMixerViewModel {
     const rawComping = practice.comping;
     const resolvedComping =
       typeof rawComping === 'object' && rawComping !== null ? rawComping.pattern : rawComping;
-    this.compingPattern.set(resolvedComping || 'negras-abajo');
+    const fallbackComping = practice.type === 'harmony' ? 'negras-abajo' : 'bloque';
+    this.compingPattern.set(resolvedComping || fallbackComping);
     const isPlayAlongStyle = Boolean(
       practice.type === 'harmony' ||
       ['jazz', 'blues', 'bossa', 'tango'].includes(practice.style) ||

@@ -42,10 +42,23 @@ export class PracticeMixStore {
     if (saved) {
       return sanitizePracticeMix(saved);
     }
-    const isBass = typeof practiceOrId === 'object' && practiceOrId?.instruments?.includes('bajo');
+    const pr = typeof practiceOrId === 'object' && practiceOrId ? practiceOrId : null;
+    const isBass = Boolean(pr?.instruments?.includes('bajo'));
+    let defaultChords = DEFAULT_PRACTICE_MIX.chords;
+    if (pr) {
+      if (pr.type === 'harmony') {
+        defaultChords = 0.6;
+      } else if (pr.type === 'mixed' && (pr.isRepertoire || pr.category === 'repertorio')) {
+        defaultChords = 0.3;
+      } else {
+        // Prácticas escritas (melody o mixed de técnica/ritmo/riffs): colchón armónico muy suave
+        defaultChords = 0.22;
+      }
+    }
     return sanitizePracticeMix({
       ...DEFAULT_PRACTICE_MIX,
       melody: 1.0,
+      chords: defaultChords,
       bass: isBass ? 1.0 : 0.7
     });
   }

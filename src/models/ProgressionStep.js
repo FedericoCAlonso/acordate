@@ -91,6 +91,30 @@ export const COMPING_PATTERNS = {
     feeling: 'tango',
     mode: 'tango-marcato',
     hitsPerBar: 4
+  },
+  'rock-corcheas': {
+    id: 'rock-corcheas',
+    label: 'Rock sobrio (tiempos 1 y 3)',
+    patternDisplay: '■  ·  ■  ·  (rock)',
+    feeling: 'straight',
+    mode: 'rock-halves',
+    hitsPerBar: 2
+  },
+  'funk-16': {
+    id: 'funk-16',
+    label: 'Funk sincopado (corto y aireado)',
+    patternDisplay: '■ ·  · ↑  ·  ■  (funk)',
+    feeling: 'straight',
+    mode: 'funk-syncopated',
+    hitsPerBar: 3
+  },
+  'pop-sincopa': {
+    id: 'pop-sincopa',
+    label: 'Pop sincopado (aireado)',
+    patternDisplay: '↓  · ↑  ·  ↓  (pop)',
+    feeling: 'straight',
+    mode: 'pop-syncopated',
+    hitsPerBar: 3
   }
 };
 

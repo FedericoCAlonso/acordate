@@ -277,7 +277,9 @@ export class Practice {
       },
       abc: rawAbc,
       progression: hasProgression ? data.progression.map((s) => new ProgressionStep(s).toJSON()) : [],
-      comping: (typeof data.comping === 'object' && data.comping !== null ? data.comping.pattern : data.comping) || 'negras-abajo',
+      comping:
+        (typeof data.comping === 'object' && data.comping !== null ? data.comping.pattern : data.comping) ||
+        (inferredType === 'harmony' ? 'negras-abajo' : 'bloque'),
       customVoicings: Array.isArray(data.customVoicings)
         ? data.customVoicings.map((v) => new Voicing(v).toJSON())
         : [],

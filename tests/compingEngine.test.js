@@ -665,3 +665,137 @@ test('PracticePlayerViewModel: precalcula digitaciones económicas en chorusPlan
 
   vm.dispose();
 });
+
+test('Acompañamiento armónico v1.13.1: fallback bloque con pad-decay, mezcla por tipo y patrones rock/funk/pop/shuffle', async () => {
+  const { Practice } = await import('../src/models/Practice.js');
+  const { PracticeMixStore } = await import('../src/stores/PracticeMixStore.js');
+
+  // 1) Fallback de comping: melody/mixed sin comping -> 'bloque'; harmony sin comping -> 'negras-abajo'
+  const melodyPr = new Practice({
+    id: 'test-mel-fallback',
+    title: 'Escala con cifrado',
+    instruments: ['guitarra'],
+    category: 'escala',
+    level: 1,
+    key: 'C',
+    timeSignature: '4/4',
+    tempo: { start: 60, target: 90, step: 5 },
+    abc: 'X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\n"C"C D E F |]'
+  });
+  assert.equal(melodyPr.comping, 'bloque', 'Práctica melody sin comping debe usar bloque en vez de negras-abajo');
+
+  const mixedTechPr = new Practice({
+    id: 'test-mixed-tech',
+    title: 'Riff técnico mixto',
+    instruments: ['guitarra'],
+    category: 'tecnica',
+    level: 2,
+    key: 'C',
+    timeSignature: '4/4',
+    tempo: { start: 60, target: 90, step: 5 },
+    progression: [{ chord: 'C', bars: 1 }],
+    abc: 'X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\n"C"C D E F |]'
+  });
+  assert.equal(mixedTechPr.comping, 'bloque', 'Práctica mixed sin comping debe usar bloque');
+
+  const mixedRepPr = new Practice({
+    id: 'test-mixed-rep',
+    title: 'Tema tradicional',
+    instruments: ['guitarra'],
+    category: 'repertorio',
+    rights: 'public_domain',
+    level: 2,
+    key: 'C',
+    timeSignature: '4/4',
+    tempo: { start: 80, target: 110, step: 5 },
+    progression: [{ chord: 'C', bars: 1 }],
+    abc: 'X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\n"C"C D E F |]'
+  });
+
+  const harmonyPr = new Practice({
+    id: 'test-harm-fallback',
+    title: 'Solo armonía',
+    instruments: ['guitarra'],
+    category: 'cambios',
+    level: 1,
+    key: 'C',
+    timeSignature: '4/4',
+    tempo: { start: 60, target: 90, step: 5 },
+    progression: [{ chord: 'C', bars: 1 }]
+  });
+  assert.equal(harmonyPr.comping, 'negras-abajo', 'Práctica harmony sin comping conserva negras-abajo');
+
+  // 2) Mezcla inteligente por tipo de práctica (y respeto a mezclas guardadas por el usuario)
+  const mixStore = new PracticeMixStore({ storageService: {} });
+  assert.equal(mixStore.getPracticeMix(harmonyPr).chords, 0.6, 'Harmony debe tener acordes protagonistas (0.60)');
+  assert.equal(mixStore.getPracticeMix(mixedRepPr).chords, 0.3, 'Mixed de repertorio debe tener acompañamiento suave (0.30)');
+  assert.equal(mixStore.getPracticeMix(mixedTechPr).chords, 0.22, 'Mixed de técnica debe usar colchón muy suave (0.22)');
+  assert.equal(mixStore.getPracticeMix(melodyPr).chords, 0.22, 'Melody escrita debe usar colchón muy suave (0.22)');
+  await mixStore.savePracticeMix(mixedTechPr.id, { melody: 1, chords: 0.75, bass: 0.7, metronome: 0.65, chordsEnabled: true, metronomeEnabled: true });
+  assert.equal(mixStore.getPracticeMix(mixedTechPr).chords, 0.75, 'Debe respetar la mezcla personalizada guardada por el usuario');
+
+  // 3) Patrones en AudioSynthService._scheduleCompingPattern: 0 caídas a negras planas
+  const synth = new AudioSynthService();
+  const captured = [];
+  synth._scheduleVoicingAt = (_ctx, midis, startTime, duration, mode, _inst, volume, _strum, expr) => {
+    captured.push({ count: midis.length, startTime, duration, mode, volume, expr });
+  };
+
+  const runPattern = (pattern) => {
+    captured.length = 0;
+    synth._scheduleCompingPattern({}, [48, 52, 55, 60], 0, 4, 0.5, pattern, 'acoustic-guitar', 1.0, false);
+    return [...captured];
+  };
+
+  const bloqueHits = runPattern('bloque');
+  assert.equal(bloqueHits.length, 1);
+  assert.equal(bloqueHits[0].expr?.articulation, 'pad-decay', 'bloque debe usar pad-decay');
+
+  const rockHits = runPattern('rock-corcheas');
+  assert.equal(rockHits.length, 2, 'rock-corcheas debe hacer 2 apoyos sobrios (tiempos 1 y 3), no 4 negras');
+  assert.ok(rockHits.every((h) => h.expr?.articulation === 'pad-decay'));
+
+  const funkHits = runPattern('funk-16');
+  assert.equal(funkHits.length, 3, 'funk-16 debe ejecutar 3 golpes sincopados cortos');
+  assert.ok(funkHits.every((h) => h.expr?.articulation === 'staccato'));
+
+  const popHits = runPattern('pop-sincopa');
+  assert.equal(popHits.length, 3, 'pop-sincopa debe ejecutar patrón aireado de 3 ataques');
+
+  const bluesHits = runPattern('blues-shuffle');
+  assert.equal(bluesHits.length, 8, 'blues-shuffle debe ejecutar shuffle con corchea atresillada (8 ataques en 4/4)');
+
+  const arpegioHits = runPattern('balada-arpegio');
+  assert.ok(arpegioHits.every((h) => h.mode === 'arpeggio-asc'), 'balada-arpegio debe mapear a arpeggio-asc');
+
+  const negrasHits = runPattern('negras-abajo');
+  assert.equal(negrasHits.length, 4);
+  assert.ok(negrasHits[1].volume < negrasHits[0].volume * 0.7, 'negras-abajo debe bajar sensiblemente los tiempos débiles');
+  assert.equal(negrasHits[1].expr?.articulation, 'pad-decay');
+
+  // 4) Envolvente pad-decay: confirma caída exponencial progresiva hacia el silencio
+  const gainRamps = [];
+  const fakeParam = (log) => ({
+    setValueAtTime: (v, t) => log && log.push({ op: 'set', v, t }),
+    linearRampToValueAtTime: (v, t) => log && log.push({ op: 'lin', v, t }),
+    exponentialRampToValueAtTime: (v, t) => log && log.push({ op: 'exp', v, t }),
+    cancelScheduledValues: () => {},
+    setTargetAtTime: () => {}
+  });
+  const fakeCtx = {
+    currentTime: 0,
+    destination: {},
+    createGain: () => {
+      const log = gainRamps.length === 0 ? gainRamps : null;
+      return { gain: fakeParam(log), connect: () => {} };
+    },
+    createBiquadFilter: () => ({ type: 'lowpass', frequency: fakeParam(null), connect: () => {} }),
+    createOscillator: () => ({ type: 'triangle', frequency: fakeParam(null), connect: () => {}, start: () => {}, stop: () => {}, onended: null })
+  };
+  const synth2 = new AudioSynthService();
+  synth2._playPluckedNote(fakeCtx, 60, 0, 1.5, 'nylon-guitar', 0.5, { articulation: 'pad-decay' });
+  const peakOp = gainRamps.find((r) => r.op === 'lin');
+  const expOps = gainRamps.filter((r) => r.op === 'exp');
+  assert.ok(peakOp && expOps.length >= 2, 'pad-decay debe programar ataque y decaimiento exponencial');
+  assert.ok(expOps[1].v < peakOp.v * 0.08, `pad-decay debe perder sustain hacia el silencio (final=${expOps[1].v} vs pico=${peakOp.v})`);
+});

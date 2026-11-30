@@ -323,14 +323,14 @@ export class AudioSynthService {
    * @param {number} volume Volumen base (0..1).
    * @param {number} [strumMs=20] Desfase entre cuerdas para rasgueo (10-30 ms).
    */
-  _scheduleVoicingAt(ctx, rawMidis, startTime, duration, mode, instrument, volume, strumMs = 20) {
+  _scheduleVoicingAt(ctx, rawMidis, startTime, duration, mode, instrument, volume, strumMs = 20, expression = {}) {
     const midis = [...rawMidis].sort((a, b) => a - b);
     if (midis.length === 0) return;
 
     if (mode === 'block') {
       midis.forEach((m) => {
         const finalM = applyListeningRegister(m, this.listeningRegister);
-        this._playPluckedNote(ctx, finalM, startTime, duration, instrument, volume * 0.55);
+        this._playPluckedNote(ctx, finalM, startTime, duration, instrument, volume * 0.55, expression);
       });
       return;
     }
@@ -341,7 +341,7 @@ export class AudioSynthService {
       ordered.forEach((m, idx) => {
         const accent = idx === 0 ? 1.0 : 0.88;
         const finalM = applyListeningRegister(m, this.listeningRegister);
-        this._playPluckedNote(ctx, finalM, startTime + idx * spreadSec, duration, instrument, volume * 0.56 * accent);
+        this._playPluckedNote(ctx, finalM, startTime + idx * spreadSec, duration, instrument, volume * 0.56 * accent, expression);
       });
       return;
     }
@@ -353,7 +353,7 @@ export class AudioSynthService {
       const step = Math.min(0.24, Math.max(0.08, duration / Math.max(4, seq.length)));
       seq.forEach((m, idx) => {
         const finalM = applyListeningRegister(m, this.listeningRegister);
-        this._playPluckedNote(ctx, finalM, startTime + idx * step, Math.max(0.35, duration - idx * step * 0.5), instrument, volume * (idx === 0 ? 0.72 : 0.6));
+        this._playPluckedNote(ctx, finalM, startTime + idx * step, Math.max(0.35, duration - idx * step * 0.5), instrument, volume * (idx === 0 ? 0.72 : 0.6), expression);
       });
       return;
     }
@@ -363,7 +363,7 @@ export class AudioSynthService {
     const step = Math.min(0.22, Math.max(0.075, duration / Math.max(4, ordered.length)));
     ordered.forEach((m, idx) => {
       const finalM = applyListeningRegister(m, this.listeningRegister);
-      this._playPluckedNote(ctx, finalM, startTime + idx * step, Math.max(0.3, duration - idx * step * 0.4), instrument, volume * 0.64);
+      this._playPluckedNote(ctx, finalM, startTime + idx * step, Math.max(0.3, duration - idx * step * 0.4), instrument, volume * 0.64, expression);
     });
   }
 
@@ -969,6 +969,13 @@ export class AudioSynthService {
       release = 0.035;
       attackScale = 1.2;
       brightScale = 0.85;
+    } else if (articulation === 'pad-decay') {
+      // Colchón armónico cálido que pierde sustain progresivamente y se apaga hacia el silencio
+      durScale = 0.96;
+      release = 0.3;
+      attackScale = 1.65;
+      brightScale = 0.68;
+      volScale = 0.92;
     }
 
     if (isAccent) {
@@ -1000,17 +1007,21 @@ export class AudioSynthService {
       const releaseEnd = Math.max(holdEnd + 0.03, safeStart + totalDur);
 
       const safePeak = Math.max(0.002, peak * effectiveVol);
-      const sustainStart = Math.max(0.002, safePeak * sustainStartRatio);
-      const sustainEnd = Math.max(0.002, safePeak * sustainEndRatio);
+      const isPadDecay = articulation === 'pad-decay';
+      const effSustainStartRatio = isPadDecay ? Math.min(sustainStartRatio, 0.42) : sustainStartRatio;
+      const effSustainEndRatio = isPadDecay ? 0.035 : sustainEndRatio;
+      const effFilterClose = isPadDecay ? filterClose * 0.72 : filterClose;
+      const sustainStart = Math.max(0.002, safePeak * effSustainStartRatio);
+      const sustainEnd = Math.max(0.0015, safePeak * effSustainEndRatio);
 
       filter.frequency.setValueAtTime(filterOpen, safeStart);
       if (decayEnd > atkEnd + 0.005) {
         filter.frequency.exponentialRampToValueAtTime(Math.max(160, filterMid), decayEnd);
       }
       if (holdEnd > decayEnd + 0.005) {
-        filter.frequency.exponentialRampToValueAtTime(Math.max(150, filterClose), holdEnd);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(150, effFilterClose), holdEnd);
       }
-      filter.frequency.exponentialRampToValueAtTime(Math.max(140, filterClose * 0.85), releaseEnd);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(140, effFilterClose * 0.85), releaseEnd);
 
       masterGain.gain.setValueAtTime(0.001, safeStart);
       masterGain.gain.linearRampToValueAtTime(safePeak, atkEnd);
@@ -1486,11 +1497,11 @@ export class AudioSynthService {
     }
 
     if (pattern === 'bloque') {
-      this._scheduleVoicingAt(ctx, sorted, startTime, totalSec, 'block', instrument, volume, 0);
+      this._scheduleVoicingAt(ctx, sorted, startTime, totalSec, 'block', instrument, volume, 0, { articulation: 'pad-decay' });
       return;
     }
 
-    if (pattern === 'arpegio-pima' || pattern === 'arpegio-asc') {
+    if (pattern === 'arpegio-pima' || pattern === 'arpegio-asc' || pattern === 'balada-arpegio') {
       const mode = pattern === 'arpegio-pima' ? 'arpeggio-pima' : 'arpeggio-asc';
       const chunks = Math.max(1, Math.floor(durationBeats / 2));
       const chunkSec = totalSec / chunks;
@@ -1554,13 +1565,13 @@ export class AudioSynthService {
       return;
     }
 
-    if (pattern === 'shuffle') {
+    if (pattern === 'shuffle' || pattern === 'blues-shuffle') {
       // Shuffle blues con corchea atresillada (2/3 de pulso)
       const beats = Math.max(1, Math.round(durationBeats));
       for (let b = 0; b < beats; b++) {
-        this._scheduleVoicingAt(ctx, sorted, startTime + b * secPerBeat, secPerBeat * 0.55, 'strum-down', instrument, volume * (b % 2 === 0 ? 1.0 : 0.78), 18);
+        this._scheduleVoicingAt(ctx, sorted, startTime + b * secPerBeat, secPerBeat * 0.55, 'strum-down', instrument, volume * (b % 2 === 0 ? 1.0 : 0.72), 18);
         if (b + 0.67 < durationBeats) {
-          this._scheduleVoicingAt(ctx, sorted, startTime + (b + 0.67) * secPerBeat, secPerBeat * 0.28, 'strum-up', instrument, volume * 0.62, 16);
+          this._scheduleVoicingAt(ctx, sorted, startTime + (b + 0.67) * secPerBeat, secPerBeat * 0.28, 'strum-up', instrument, volume * 0.56, 16);
         }
       }
       return;
@@ -1571,7 +1582,52 @@ export class AudioSynthService {
       for (let h = 0; h < halves; h++) {
         const offset = h * 2;
         if (offset < durationBeats) {
-          this._scheduleVoicingAt(ctx, sorted, startTime + offset * secPerBeat, Math.min(2, durationBeats - offset) * secPerBeat * 0.95, 'strum-down', instrument, volume * (h === 0 ? 0.92 : 0.72), 26);
+          this._scheduleVoicingAt(ctx, sorted, startTime + offset * secPerBeat, Math.min(2, durationBeats - offset) * secPerBeat * 0.95, 'strum-down', instrument, volume * (h === 0 ? 0.9 : 0.68), 26, { articulation: 'pad-decay' });
+        }
+      }
+      return;
+    }
+
+    if (pattern === 'rock-corcheas') {
+      // Apoyo sobrio en tiempos 1 y 3 con decaimiento suave, dejando respirar el riff escrito
+      const halves = Math.max(1, Math.ceil(durationBeats / 2));
+      for (let h = 0; h < halves; h++) {
+        const offset = h * 2;
+        if (offset < durationBeats) {
+          const hitBeats = Math.min(1.65, durationBeats - offset);
+          this._scheduleVoicingAt(ctx, sorted, startTime + offset * secPerBeat, hitBeats * secPerBeat, 'block', instrument, volume * (h === 0 ? 0.86 : 0.62), 12, { articulation: 'pad-decay' });
+        }
+      }
+      return;
+    }
+
+    if (pattern === 'funk-16') {
+      // Comping funk corto y espaciado (tiempo 1 + síncopa en 2.5 + respuesta en 4)
+      const upper = sorted.length > 2 ? sorted.slice(-3) : sorted;
+      const hits = [
+        { offset: 0, notes: sorted, dur: 0.42, accent: 0.84, expr: { articulation: 'staccato' } },
+        { offset: 1.5, notes: upper, dur: 0.36, accent: 0.62, expr: { articulation: 'staccato' } },
+        { offset: 3.0, notes: upper, dur: 0.38, accent: 0.66, expr: { articulation: 'staccato' } }
+      ];
+      for (const h of hits) {
+        if (h.offset < durationBeats) {
+          this._scheduleVoicingAt(ctx, h.notes, startTime + h.offset * secPerBeat, Math.min(h.dur, durationBeats - h.offset) * secPerBeat, 'block', instrument, volume * h.accent, 10, h.expr);
+        }
+      }
+      return;
+    }
+
+    if (pattern === 'pop-sincopa') {
+      // Patrón pop aireado: tiempo 1 + síncopa en 2.5 + apoyo suave en 4
+      const upper = sorted.length > 1 ? sorted.slice(1) : sorted;
+      const hits = [
+        { offset: 0, notes: sorted, dur: 1.25, mode: 'strum-down', accent: 0.86, expr: { articulation: 'pad-decay' } },
+        { offset: 1.5, notes: upper, dur: 0.85, mode: 'strum-up', accent: 0.64, expr: { articulation: 'pad-decay' } },
+        { offset: 3.0, notes: sorted, dur: 0.85, mode: 'strum-down', accent: 0.62, expr: { articulation: 'pad-decay' } }
+      ];
+      for (const h of hits) {
+        if (h.offset < durationBeats) {
+          this._scheduleVoicingAt(ctx, h.notes, startTime + h.offset * secPerBeat, Math.min(h.dur, durationBeats - h.offset) * secPerBeat, h.mode, instrument, volume * h.accent, 20, h.expr);
         }
       }
       return;
@@ -1586,19 +1642,23 @@ export class AudioSynthService {
       return;
     }
 
-    // Por defecto ('negras-abajo' / 'swing-negras'): rasgueo firme en cada negra con acento en 1 y 3 (o 2 y 4 en swing)
+    // Por defecto ('negras-abajo' / 'swing-negras'): rasgueo con dinámica real (tiempos débiles suaves y aire entre pulsos)
     const beats = Math.max(1, Math.round(durationBeats));
     for (let b = 0; b < beats; b++) {
       const isSwing = pattern === 'swing-negras';
-      const accent = isSwing ? (b % 2 === 1 ? 1.0 : 0.78) : (b % 4 === 0 ? 1.0 : 0.82);
-      const dur = isSwing ? secPerBeat * 0.62 : secPerBeat * 0.92;
-      this._scheduleVoicingAt(ctx, sorted, startTime + b * secPerBeat, dur, 'strum-down', instrument, volume * accent, 18);
+      const beatInBar = b % 4;
+      const accent = isSwing
+        ? (b % 2 === 1 ? 0.96 : 0.68)
+        : (beatInBar === 0 ? 0.86 : beatInBar === 2 ? 0.72 : 0.52);
+      const dur = isSwing ? secPerBeat * 0.58 : secPerBeat * 0.72;
+      const expr = !isSwing && beatInBar % 2 === 1 ? { articulation: 'pad-decay' } : {};
+      this._scheduleVoicingAt(ctx, sorted, startTime + b * secPerBeat, dur, 'strum-down', instrument, volume * accent, 18, expr);
     }
   }
 
   /**
-   * Reproduce un rasgueo suave de acompañamiento para el acorde cifrado sin aplicar desplazamientos
-   * dobles de octava sobre la nota grave.
+   * Reproduce un colchón armónico suave para el acorde cifrado que entra limpio
+   * y pierde sustain progresivamente hacia el silencio (sin duplicar la melodía/escala).
    * @param {AudioContext} ctx Contexto Web Audio.
    * @param {string} chordSymbol Símbolo del acorde americano.
    * @param {number} startTime Instante de inicio.
@@ -1609,6 +1669,8 @@ export class AudioSynthService {
     const voicing = getChordVoicingMidi(chordSymbol, 52);
     if (!voicing) return;
 
+    const padDur = Math.min(Math.max(0.45, duration * 0.94), 2.4);
+
     if (this.chordsVolume > 0.01) {
       const strumSpread = 0.018;
       voicing.chordMidis.forEach((midi, idx) => {
@@ -1617,9 +1679,10 @@ export class AudioSynthService {
           ctx,
           finalMidi,
           startTime + idx * strumSpread,
-          Math.min(duration, 1.8),
+          padDur,
           'nylon-guitar',
-          this.chordsVolume * 0.36
+          this.chordsVolume * 0.34,
+          { articulation: 'pad-decay' }
         );
       });
     }
@@ -1631,9 +1694,10 @@ export class AudioSynthService {
         ctx,
         finalBass,
         startTime,
-        Math.min(duration, 1.8),
+        padDur,
         'acoustic-bass',
-        this.bassVolume * 0.38
+        this.bassVolume * 0.34,
+        { articulation: 'pad-decay' }
       );
     }
   }
