@@ -230,3 +230,56 @@ test('Ola C (Piano Clásico y Romántico): 6 prácticas en gran pentagrama integ
   assert.ok(repStage && repStage.practices.length >= 8, `Piano Clásico/Romántico debe tener al menos 8 obras de repertorio (hay ${repStage?.practices.length})`);
   assert.equal(classicPath.plannedWaveLabel, null, 'camino-clasico-romantico ya no debe mostrar aviso de ola pendiente');
 });
+
+test('Auditoría técnica v1.12.1 (Ola 1): %%staves (1 2), tresillos ABC 2.1, ejecutabilidad física, metadatos y ghost notes "^x"', async () => {
+  const { AbcService, validateAbcInstrumentRange, validateAbcMeasures } = await import('../src/services/AbcService.js');
+  const catalog = await loadBuiltinCatalog();
+  const byId = (id) => catalog.find((p) => p.id === id);
+
+  // 1) Guitarra clásica polifónica (#25–#30): %%staves (1 2) + stem=up/down en las 6 prácticas
+  for (const id of [
+    'gc-ola1-n2-apoyando-ma',
+    'gc-ola1-n2-media-cejilla',
+    'gc-ola1-n2-ligados-clasicos',
+    'gc-ola1-n3-cambio-posicion',
+    'gc-ola1-n4-prep-tremolo',
+    'gc-ola1-n4-armonicos'
+  ]) {
+    const p = byId(id);
+    assert.ok(p?.abc.includes('%%staves (1 2)'), `${id} debe declarar %%staves (1 2)`);
+    assert.ok(p.abc.includes('V:1 stem=up') && p.abc.includes('V:2 stem=down'), `${id} debe declarar plicas V:1 stem=up / V:2 stem=down`);
+    assert.equal(validateAbcMeasures(p.abc).valid, true, `${id} debe tener suma exacta de compases`);
+    assert.equal(validateAbcInstrumentRange(p.abc, 'guitarra-clasica').valid, true, `${id} debe respetar rango físico`);
+  }
+
+  // 2) Ejecutabilidad física puntual
+  assert.ok(byId('gc-ola1-n4-armonicos').abc.includes('\"^XII\"[gbe\']3'), 'Armónicos c.8 debe usar [gbe\'] en traste XII');
+  assert.ok(!byId('gc-ola1-n3-cambio-posicion').abc.includes('G,6'), 'Cambio de posición c.3 no debe exigir G,6 con pos. VII');
+  assert.ok(!byId('gc-ola1-n2-ligados-clasicos').abc.includes('D4'), 'Ligados clásicos cc.5–6 no deben cortar bajo en 4.ª al aire');
+  assert.ok(byId('g-ola1-n3-dobles-paradas').abc.includes('[Ec]2 [Fd] [Ge] [Af]2 [Bg]2'), 'Dobles paradas c.7 debe usar sextas diatónicas');
+  assert.ok(byId('g-ola1-n3-dobles-paradas').abc.includes('[e=g]'), 'Dobles paradas c.3 debe usar Sol natural [e=g] sobre D');
+  assert.ok(byId('b-ola1-n3-5c-pos5').abc.includes('\"^④\"C,2') && byId('b-ola1-n3-5c-pos5').abc.includes('\"^④\"G,,2'));
+
+  // 3) Tresillos ABC 2.1, escala Fa y blues 12/8
+  const poli = byId('p-ola1-n4-polirritmia-3-2');
+  assert.ok(!/"[\^_]\d"\(3/.test(poli.abc), 'Ninguna digitación debe preceder al operador (3');
+  assert.ok(poli.abc.includes('(3\"^1\"F\"^2\"G\"^3\"A') && poli.abc.includes('(3\"_5\"F,\"_4\"G,\"_3\"A,'));
+  assert.equal(validateAbcMeasures(poli.abc).valid, true);
+  assert.ok(byId('p-ola1-n2-escala-fa').abc.includes('\"_5\"F,,'), 'Escala de Fa V:2 debe escribirse en F,,..F,');
+  assert.ok(byId('p-ola1-n3-blues-gran-pent').abc.includes('z3') && !byId('p-ola1-n3-blues-gran-pent').abc.includes('z2 z'));
+
+  // 4) Alineación de metadatos y comping
+  const funkComp = byId('g-ola1-n3-funk-comping');
+  assert.equal(funkComp.progression.at(-1).chord, 'Am7');
+  assert.equal(funkComp.progression.at(-1).bars, 0.5);
+  assert.equal(byId('b-ola1-n5-5c-fusion').comping, 'negras-abajo');
+  assert.equal(byId('b-ola1-n3-latin-tumbao').comping, 'bloque');
+  assert.ok(byId('b-ola1-n3-latin-tumbao').abc.includes('C,2- | \"C\"C,2'));
+
+  // 5) Detección de notas fantasma "^x" en AbcService
+  const abcSvc = new AbcService();
+  const ghostPr = byId('b-ola1-n2-muting-ghost');
+  const tl = abcSvc.extractTimeline(null, ghostPr.abc, { instrument: 'bajo', isBass: true, timeSignature: '4/4' });
+  const ghostNotes = tl.notes.filter((n) => n.articulation === 'ghost');
+  assert.ok(ghostNotes.length >= 6, `b-ola1-n2-muting-ghost debe detectar las notas fantasma "^x" (detectadas: ${ghostNotes.length})`);
+});

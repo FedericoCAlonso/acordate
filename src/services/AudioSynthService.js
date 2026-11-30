@@ -804,6 +804,58 @@ export class AudioSynthService {
   }
 
   /**
+   * Sintetiza una nota fantasma (dead note / ghost note marcada con `"^x"`):
+   * golpe percusivo breve y seco sin sostén tonal resonante (bajo/guitarra).
+   */
+  _playGhostNote(ctx, freq, startTime, instrument, volume) {
+    const isBass = String(instrument || '').includes('bass');
+    const dur = isBass ? 0.055 : 0.042;
+    const masterGain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(
+      isBass ? Math.min(480, Math.max(140, freq * 2.2)) : Math.min(1200, Math.max(320, freq * 1.8)),
+      startTime
+    );
+    filter.Q.setValueAtTime(1.4, startTime);
+
+    masterGain.gain.setValueAtTime(0.0001, startTime);
+    masterGain.gain.linearRampToValueAtTime(Math.max(0.05, volume * (isBass ? 0.42 : 0.34)), startTime + 0.003);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+    // Pulso grave amortiguado (cuerda apagada con la mano izquierda)
+    const osc = ctx.createOscillator();
+    osc.type = 'triangle';
+    const baseF = isBass ? Math.max(55, Math.min(180, freq)) : Math.max(120, Math.min(360, freq * 0.7));
+    osc.frequency.setValueAtTime(baseF * 1.35, startTime);
+    osc.frequency.exponentialRampToValueAtTime(baseF * 0.55, startTime + dur);
+    osc.connect(filter);
+
+    // Transiente de ruido corto (ataque de dedo/púa sobre cuerda muteada)
+    if (typeof ctx.createBuffer === 'function' && ctx.sampleRate) {
+      const sampleLen = Math.max(64, Math.floor(ctx.sampleRate * dur));
+      const buf = ctx.createBuffer(1, sampleLen, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < sampleLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / sampleLen);
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.65, startTime);
+      noise.connect(noiseGain);
+      noiseGain.connect(filter);
+      noise.start(startTime);
+      noise.stop(startTime + dur + 0.01);
+    }
+
+    filter.connect(masterGain);
+    masterGain.connect(ctx.destination);
+    osc.start(startTime);
+    osc.stop(startTime + dur + 0.015);
+  }
+
+  /**
    * Sintetiza una nota pulsada en Web Audio API modelada según el instrumento elegido
    * y la articulación/expresión musical (normal, legato/ligado, staccato, tenuto, fermata, acento, gracia).
    * No realiza desplazamientos de octava propios: reproduce exactamente la altura MIDI recibida.
@@ -821,6 +873,12 @@ export class AudioSynthService {
     const freq = midiToFrequency(midi);
     const articulation = expression?.articulation || 'normal';
     const isAccent = Boolean(expression?.accent);
+
+    // Nota fantasma ("^x"): golpe percusivo seco y apagado (dead note), sin altura resonante sostenida
+    if (articulation === 'ghost') {
+      this._playGhostNote(ctx, freq, safeStart, instrument, Math.min(1.1, volume * (isAccent ? 1.15 : 0.9)));
+      return;
+    }
 
     // Modela duración, ataque y brillo según articulación (ligado, staccato, tenuto, fermata, acento)
     let durScale = 1.0;

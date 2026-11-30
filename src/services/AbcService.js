@@ -1169,8 +1169,19 @@ export class AbcService {
             const wasInSlur = slurDepth > 0;
             if (startSlurCount > 0) slurDepth += startSlurCount;
 
+            const isGhostNote =
+              Array.isArray(elem.chord) &&
+              elem.chord.some(
+                (c) =>
+                  c &&
+                  (c.position === 'above' || c.position === 'below') &&
+                  String(c.name || '').trim().toLowerCase() === 'x'
+              );
+
             let articulation = 'normal';
-            if (decs.includes('staccato') || decs.includes('wedge')) {
+            if (isGhostNote) {
+              articulation = 'ghost';
+            } else if (decs.includes('staccato') || decs.includes('wedge')) {
               articulation = 'staccato';
             } else if (wasInSlur) {
               articulation = 'legato';
@@ -1369,24 +1380,32 @@ export class AbcService {
     let barAcc = {};
     /** Ligadura de prolongación abierta en el parser de respaldo (midi -> soundNote). */
     let activeTie = null;
+    /** Marca pendiente de nota fantasma ("^x" / "_x") para el siguiente ataque. */
+    let pendingGhost = false;
 
     const tokenRegex = /"([^"]+)"|(\|)|(z|x)(\d*\/?\d*)|(\^{1,2}|_{1,2}|=)?([A-Ga-g])([,']*)(\d*\/?\d*)(-)?/g;
     let match;
     while ((match = tokenRegex.exec(musicBody)) !== null) {
       if (match[1]) {
         const txt = match[1].trim();
-        if (isAbcChordSymbol(txt)) {
+        if (/^[\^_]x$/i.test(txt)) {
+          pendingGhost = true;
+        } else if (isAbcChordSymbol(txt)) {
           chords.push({ beat: currentBeat, durationBeats: beatsPerMeasure, symbol: txt, measureIndex });
         }
       } else if (match[2]) {
         barAcc = {};
+        pendingGhost = false;
         if (currentBeat > 0) measureIndex += 1;
       } else if (match[3]) {
         activeTie = null;
+        pendingGhost = false;
         const dur = unitBeats * this._parseAbcDurationFactor(match[4]);
         notes.push({ beat: currentBeat, durationBeats: dur, midis: [], soundNotes: [], isRest: true, measureIndex, svgElements: [] });
         currentBeat += dur;
       } else if (match[6]) {
+        const isGhost = pendingGhost;
+        pendingGhost = false;
         const pitchStr = `${match[5] || ''}${match[6]}${match[7] || ''}`;
         const writtenMidi = abcPitchToMidi(pitchStr, keyMap, barAcc);
         const soundingMidi = writtenMidi !== null ? writtenMidiToSoundingMidi(writtenMidi, policyTarget, 'real') : null;
@@ -1403,6 +1422,7 @@ export class AbcService {
             soundNotes: [],
             isTiedContinuation: true,
             isRest: false,
+            articulation: 'normal',
             measureIndex,
             isBassVoice: isBassPiece,
             svgElements: []
@@ -1418,6 +1438,7 @@ export class AbcService {
             soundNotes: soundNote ? [soundNote] : [],
             isTiedContinuation: false,
             isRest: false,
+            articulation: isGhost ? 'ghost' : 'normal',
             measureIndex,
             isBassVoice: isBassPiece,
             svgElements: []

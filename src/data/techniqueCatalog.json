@@ -16,7 +16,7 @@
       "Mantener alternancia estricta índice–medio (i–m) al subir de la 4.ª a la 1.ª cuerda.",
       "Practicar arrastre controlado (raking) o alternancia limpia al descender de 1.ª a 4.ª cuerda sin acentos desparejos."
     ],
-    "notes": "Apoyá el pulgar derecho sobre la pastilla o la cuerda inmediatamente superior (técnica de pulgar móvil) para silenciar las cuerdas graves cuando subís a Re y Sol.",
+    "notes": "Apoyá el pulgar derecho sobre la pastilla o la cuerda inmediatamente superior (técnica de pulgar móvil) para silenciar las cuerdas graves cuando subís a Re y Sol. Las indicaciones impresas \"i\" y \"m\" en cc. 3 y 6 corresponden a alternancia estricta; para practicar raking, repetí el mismo dedo al descender a la cuerda contigua más grave.",
     "origin": "builtin",
     "createdAt": "2026-11-25T00:00:00.000Z"
   },
@@ -87,7 +87,7 @@
     ],
     "abc": "X:1\nM:12/8\nL:1/8\nK:A clef=bass\n\"A7\"A,,2 A,, C,2 C, E,2 E, F,2 F, | \"A7\"=G,2 G, F,2 F, E,2 E, C,2 C, | \"A7\"A,,2 A,, C,2 C, E,2 E, F,2 F, | \"A7\"=G,2 G, F,2 F, E,2 E, C,2 C, |\n\"D7\"D,2 D, F,2 F, A,2 A, B,2 B, | \"D7\"=C2 C B,2 B, A,2 A, F,2 F, | \"A7\"A,,2 A,, C,2 C, E,2 E, F,2 F, | \"A7\"=G,2 G, F,2 F, E,2 E, C,2 C, |\n\"E7\"E,,2 E,, G,,2 G,, B,,2 B,, C,2 C, | \"D7\"D,2 D, F,2 F, A,2 A, F,2 F, | \"A7\"A,,2 A,, C,2 C, E,2 E, F,2 F, | \"E7\"E,,2 E,, G,,2 G,, B,,2 B,, G,,2 G,, |]",
     "goals": [
-      "Mantener el balanceo ternario del shuffle (2 corcheas largas + 1 corta en 12/8) en los 12 compases.",
+      "Mantener el balanceo ternario del shuffle (negra + corchea en proporción 2:1 en 12/8) en los 12 compases.",
       "Reconocer auditivamente la 3.ª mayor, 5.ª, 6.ª y ♭7 de cada acorde dominante."
     ],
     "notes": "Línea clásica de blues en patrón de caja (box pattern). Trasponela desde la barra superior a Mi, Sol y Do para dominar las tonalidades habituales de jam session.",
@@ -109,7 +109,7 @@
     "abc": "X:1\nM:4/4\nL:1/8\nK:G clef=bass\n\"^pos. II\"G,,2 B,,2 D,2 B,,2 | C,2 D, E, D,4 | G,,2 A,, B,, C,2 D,2 | E,2 F, G, D,4 |\nG,2 F, E, D,2 C,2 | B,,2 C, D, A,,4 | B,,2 D,2 C,2 A,,2 | G,,2 D,2 G,,4 |]",
     "goals": [
       "Leer corcheas con armadura de Sol mayor (Fa#) manteniéndote estable entre los trastes 2 y 5.",
-      "Evitar mirar la mano izquierda durante las figuras ligadas y por grado conjunto."
+      "Evitar mirar la mano izquierda durante las corcheas por grado conjunto y saltos de tercera."
     ],
     "notes": "Usá dedo 2 en Sol (traste 3 de 4.ª cuerda), dedo 1 en Si (traste 2 de 3.ª) y dedo 4 en Re (traste 5 de 3.ª) para consolidar la digitación cerrada.",
     "origin": "builtin",
@@ -201,7 +201,7 @@
     "timeSignature": "4/4",
     "tempo": { "start": 76, "target": 116, "step": 5 },
     "feeling": "straight",
-    "comping": "bossa",
+    "comping": "bloque",
     "progression": [
       { "chord": "C", "bars": 2, "section": "A" },
       { "chord": "F", "bars": 2, "section": "A" },
@@ -209,12 +209,12 @@
       { "chord": "F", "bars": 1, "section": "B" },
       { "chord": "C", "bars": 1, "section": "B" }
     ],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=bass\n\"C\"z3 G,,2 z C,2- | \"C\"C,2 z G,,2 z F,,2- | \"F\"F,,2 z C,2 z F,2- | \"F\"F,2 z C,2 z G,,2- |\n\"G7\"G,,2 z D,2 z G,2- | \"G7\"G,2 z D,2 z F,,2- | \"F\"F,,2 z C,2 z G,,2- | \"C\"G,,2 z G,, C,4 |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=bass\n\"C\"z3 G,,2 z C,2- | \"C\"C,2 z G,,2 z F,,2- | \"F\"F,,2 z C,2 z F,2- | \"F\"F,2 z C,2 z G,,2- |\n\"G7\"G,,2 z D,2 z G,2- | \"G7\"G,2 z D,2 z F,,2- | \"F\"F,,2 z C,2 z C,2- | \"C\"C,2 z G,, C,4 |]",
     "goals": [
       "Acentuar el «y» del tiempo 2 y anticipar el cambio armónico en el tiempo 4 ligado al tiempo 1 del compás siguiente.",
       "Dejar respirar el tiempo 1 del primer compás sin perder la sensación del pulso de clave."
     ],
-    "notes": "En el tumbao clásico el bajo se acopla al golpe abierto de la conga en el tiempo 4, anunciando la raíz del compás siguiente antes de que llegue el tiempo 1.",
+    "notes": "En el tumbao clásico el bajo se acopla al golpe abierto de la conga en el tiempo 4, anunciando la raíz del compás siguiente antes de que llegue el tiempo 1. El acompañamiento en acordes en bloque deja espacio limpio al pulso de clave y a las síncopas del bajo.",
     "origin": "builtin",
     "createdAt": "2026-11-25T00:00:00.000Z"
   },
@@ -231,7 +231,7 @@
     "key": "C",
     "timeSignature": "4/4",
     "tempo": { "start": 68, "target": 108, "step": 5 },
-    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=bass\n\"^pos. V ⑤\"E,,2 B,,2 E,2 B,,2 | \"^⑤\"F,,2 C,2 F,2 C,2 | \"^⑤\"G,,2 D,2 G,2 D,2 | \"^③\"C,2 G,2 C2 G,2 |\n\"^④\"A,,2 E,2 A,2 E,2 | \"^⑤\"D,,2 A,,2 D,2 A,,2 | \"^⑤\"G,,2 D,2 \"^⑤\"C,,2 G,,2 | \"^⑤\"B,,,2 \"^⑤\"C,,2 C,4 |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=bass\n\"^pos. V ⑤\"E,,2 B,,2 E,2 B,,2 | \"^⑤\"F,,2 C,2 F,2 C,2 | \"^⑤\"G,,2 D,2 G,2 D,2 | \"^④\"C,2 G,2 C2 G,2 |\n\"^④\"A,,2 E,2 A,2 E,2 | \"^⑤\"D,,2 A,,2 D,2 A,,2 | \"^④\"G,,2 D,2 \"^⑤\"C,,2 G,,2 | \"^⑤\"B,,,2 \"^⑤\"C,,2 C,4 |]",
     "goals": [
       "Tocar E1, F1 y G1 en la 5.ª cuerda (trastes 5, 6 y 8) durante los cc. 1–5 sin desplazar la mano izquierda hacia la cejuela.",
       "Cerrar en cc. 6–8 descendiendo limpiamente a Posición I hasta B0 al aire."
@@ -335,7 +335,7 @@
     "timeSignature": "4/4",
     "tempo": { "start": 88, "target": 132, "step": 6 },
     "feeling": "straight",
-    "comping": "swing-negras",
+    "comping": "negras-abajo",
     "progression": [
       { "chord": "Bm7", "bars": 1, "section": "A" },
       { "chord": "Em7", "bars": 1, "section": "A" },
@@ -487,7 +487,7 @@
       { "chord": "E7", "bars": 2, "section": "B" },
       { "chord": "A", "bars": 2, "section": "B" }
     ],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:A clef=treble-8\n\"A\"[Ac]2 [Bd] [ce] [Ac]4 | \"A\"[Ec]2 [Fd] [Ge] [Ec]4 | \"D\"[df]2 [eg] [fa] [df]4 | \"D\"[Fd]2 [Ge] [Af] [Fd]4 |\n\"E7\"[eg]2 [fa] [gb] [eg]2 [df]2 | \"E7\"[ce]2 [Bd] [Ac] [GB]4 | \"A\"[Ec]2 [Gd] [Ae] [Bf]2 [cg]2 | \"A\"[Ac]2 [Ec]2 [A,EA]4 |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:A clef=treble-8\n\"A\"[Ac]2 [Bd] [ce] [Ac]4 | \"A\"[Ec]2 [Fd] [Ge] [Ec]4 | \"D\"[df]2 [e=g] [fa] [df]4 | \"D\"[Fd]2 [Ge] [Af] [Fd]4 |\n\"E7\"[eg]2 [fa] [gb] [eg]2 [df]2 | \"E7\"[ce]2 [Bd] [Ac] [GB]4 | \"A\"[Ec]2 [Fd] [Ge] [Af]2 [Bg]2 | \"A\"[Ac]2 [Ec]2 [A,EA]4 |]",
     "goals": [
       "Hacer sonar ambas notas de cada intervalo simultáneamente con igual volumen y afinación.",
       "Deslizar suavemente entre terceras y sextas diatónicas al estilo soul, blues y country."
@@ -542,7 +542,8 @@
       { "chord": "Am7", "bars": 2, "section": "A" },
       { "chord": "D9", "bars": 2, "section": "A" },
       { "chord": "Am7", "bars": 2, "section": "B" },
-      { "chord": "D9", "bars": 2, "section": "B" }
+      { "chord": "D9", "bars": 1.5, "section": "B" },
+      { "chord": "Am7", "bars": 0.5, "section": "B" }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Am clef=treble-8\n\"Am7\"[Gce]2 z [Gce] z2 [Gce]2 z2 [Gce] z [Gce]2 z2 | \"Am7\"z2 [Gce]2 z2 [Gce] z [Gce]2 z [Gce] z4 |\n\"D9\"[^Fce]2 z [^Fce] z2 [^Fce]2 z2 [^Fce] z [^Fce]2 z2 | \"D9\"z2 [^Fce]2 z2 [^Fce] z [^Fce]2 z [^Fce] z4 |\n\"Am7\"[Gce]2 z2 [Gce] z [Gce]2 z [Gce] z2 [Gce]2 z2 | \"Am7\"[Gce] z z2 [Gce]2 z [Gce] z2 [Gce]2 z4 |\n\"D9\"[^Fce]2 z2 [^Fce] z [^Fce]2 z [^Fce] z2 [^Fce]2 z2 | \"D9\"[^Fce]2 z [^Fce] z2 [^Fce]2 \"Am7\"[Gce]4 z4 |]",
     "goals": [
@@ -567,10 +568,10 @@
     "tempo": { "start": 64, "target": 100, "step": 4 },
     "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=treble-8\n\"^pos. VII\"E2 F G A2 B2 | c2 B A G2 E2 | B,2 ^C ^D E2 F G | A2 G F E4 |\ne2 d c B2 A G | F2 G A B2 ^d2 | e2 B G A2 F ^D | E2 B,2 E4 |]",
     "goals": [
-      "Leer con fluidez entre los trastes 7 y 10 sin bajar hacia posiciones abiertas.",
+      "Leer con fluidez en Posición VII (trastes 7–10, con extensión puntual de 1 traste a traste 6 u 11 para Re#) sin bajar a posiciones abiertas.",
       "Responder instantáneamente a las alteraciones de la escala menor melódica y armónica (Do# y Re#)."
     ],
-    "notes": "En Posición VII: Mi (5.ª cuerda traste 7), La (4.ª traste 7), Re (3.ª traste 7), Fa# (2.ª traste 7) y Si (1.ª traste 7). Ideal para consolidar la zona media-aguda del mástil.",
+    "notes": "En Posición VII: Mi (5.ª cuerda traste 7), La (4.ª traste 7), Re (3.ª traste 7), Fa# (2.ª traste 7) y Si (1.ª traste 7). Para Re# grave (^D en cc. 3 y 7) extendé el dedo 1 al traste 6 de la 5.ª cuerda o el dedo 4 al traste 11 de la 6.ª.",
     "origin": "builtin",
     "createdAt": "2026-11-25T00:00:00.000Z"
   },
@@ -636,7 +637,7 @@
     "key": "Em",
     "timeSignature": "3/4",
     "tempo": { "start": 60, "target": 92, "step": 4 },
-    "abc": "X:1\nM:3/4\nL:1/4\nK:Em clef=treble-8\nV:1\n\"^m\"e \"^a\"f \"^m\"g | \"^a\"a \"^m\"g \"^a\"f | \"^m\"g \"^a\"f \"^m\"e | \"^a\"^d \"^m\"e \"^a\"f |\n\"^m\"g \"^a\"a \"^m\"b | \"^a\"a \"^m\"g \"^a\"f | \"^m\"e \"^a\"f \"^m\"^d | \"^a\"e3 |]\nV:2\n\"_p\"E,3 | \"_p\"A,3 | \"_p\"E,3 | \"_p\"B,3 |\n\"_p\"E,3 | \"_p\"A,3 | \"_p\"B,3 | \"_p\"E,3 |]",
+    "abc": "X:1\nM:3/4\nL:1/4\nK:Em clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^m\"e \"^a\"f \"^m\"g | \"^a\"a \"^m\"g \"^a\"f | \"^m\"g \"^a\"f \"^m\"e | \"^a\"^d \"^m\"e \"^a\"f |\n\"^m\"g \"^a\"a \"^m\"b | \"^a\"a \"^m\"g \"^a\"f | \"^m\"e \"^a\"f \"^m\"^d | \"^a\"e3 |]\nV:2 stem=down\n\"_p\"E,3 | \"_p\"A,3 | \"_p\"E,3 | \"_p\"B,3 |\n\"_p\"E,3 | \"_p\"A,3 | \"_p\"B,3 | \"_p\"E,3 |]",
     "goals": [
       "Cantar la melodía superior con toque apoyando alternando dedos medio y anular (m–a).",
       "Sostener el bajo en blancas con puntillo con el pulgar tirando sin tapar la voz superior."
@@ -657,12 +658,12 @@
     "key": "A",
     "timeSignature": "3/4",
     "tempo": { "start": 56, "target": 88, "step": 4 },
-    "abc": "X:1\nM:3/4\nL:1/8\nK:A clef=treble-8\nV:1\n\"^½C.II\"z A c e c A | z A c f c A | z A d f d A | z A c e c A |\n\"^½C.V\"z c e a e c | z d f a f d | \"^pos. I\"z G B e B G | [Ace]6 |]\nV:2\nA,6 | A,6 | D6 | A,6 |\nA,6 | D6 | E,6 | A,6 |]",
+    "abc": "X:1\nM:3/4\nL:1/8\nK:A clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^½C.II\"z A c e c A | z A c f c A | z A d f d A | z A c e c A |\n\"^½C.V\"z c e a e c | z d f a f d | \"^pos. I\"z G B e B G | [Ace]6 |]\nV:2 stem=down\nA,6 | A,6 | D6 | A,6 |\nA,6 | D6 | E,6 | A,6 |]",
     "goals": [
-      "Colocar la media cejilla en traste II (cuerdas 4–1 o 3–1) y trasladarla con soltura a traste V.",
+      "En traste II, pisar con media cejilla las cuerdas 3.ª–2.ª en cc. 1 y 4 (dejando la 1.ª al aire e) y bajarla sobre la 1.ª en cc. 2–3 (f#); luego trasladarla completa (3.ª–1.ª) a traste V en cc. 5–6.",
       "Mantener el pulgar izquierdo detrás del mástil, opuesto al dedo 2, sin colapsar la muñeca."
     ],
-    "notes": "Puente directo hacia las medias cejillas y cejillas completas de Romance anónimo, Adelita y Lágrima.",
+    "notes": "Puente directo hacia las medias cejillas y cejillas completas de Romance anónimo, Adelita y Lágrima. En cc. 1 y 4 arqueá ligeramente la falange distal del índice (media cejilla en 3.ª–2.ª) para que la 1.ª cuerda al aire resuene limpia, y apoyá el dedo plano sobre la 1.ª al llegar al Fa# de c.2 y c.3.",
     "origin": "builtin",
     "createdAt": "2026-11-25T00:00:00.000Z"
   },
@@ -678,7 +679,7 @@
     "key": "Am",
     "timeSignature": "4/4",
     "tempo": { "start": 58, "target": 92, "step": 4 },
-    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\nV:1\n\"^0–1\"(ef) \"^1–0\"(fe) \"^0–3\"(eg) \"^3–0\"(ge) | \"^1–3\"(fg) \"^3–1\"(gf) \"^0–1\"(ef) e2 |\n\"^0–1\"(Bc) \"^1–0\"(cB) \"^1–3\"(cd) \"^3–1\"(dc) | \"^0–3\"(Bd) \"^3–0\"(dB) \"^1–0\"(cB) B2 |\n\"^0–2\"(GA) \"^2–0\"(AG) \"^0–2\"(DE) \"^2–0\"(ED) | \"^2–3\"(EF) \"^3–2\"(FE) \"^0–2\"(GA) A2 |\n\"^1–0\"(cB) \"^0–1\"(Bc) \"^1–2\"(^GA) \"^2–1\"(A^G) | A4 [Ace]4 |]\nV:2\nA,4 A,4 | A,4 A,4 |\nE,4 E,4 | E,4 E,4 |\nA,4 D4 | D4 A,4 |\nE,4 E,4 | A,8 |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^0–1\"(ef) \"^1–0\"(fe) \"^0–3\"(eg) \"^3–0\"(ge) | \"^1–3\"(fg) \"^3–1\"(gf) \"^0–1\"(ef) e2 |\n\"^0–1\"(Bc) \"^1–0\"(cB) \"^1–3\"(cd) \"^3–1\"(dc) | \"^0–3\"(Bd) \"^3–0\"(dB) \"^1–0\"(cB) B2 |\n\"^0–2\"(GA) \"^2–0\"(AG) \"^0–2\"(DE) \"^2–0\"(ED) | \"^2–3\"(EF) \"^3–2\"(FE) \"^0–2\"(GA) A2 |\n\"^1–0\"(cB) \"^0–1\"(Bc) \"^1–2\"(^GA) \"^2–1\"(A^G) | A4 [Ace]4 |]\nV:2 stem=down\nA,4 A,4 | A,4 A,4 |\nE,4 E,4 | E,4 E,4 |\nA,4 A,4 | A,4 A,4 |\nE,4 E,4 | A,8 |]",
     "goals": [
       "Ejecutar ligados ascendentes cayendo de punta con firmeza y descendentes apoyando el dedo en la cuerda inferior.",
       "Mantener el bajo resonando mientras la mano izquierda articula las parejas ligadas."
@@ -699,12 +700,12 @@
     "key": "D",
     "timeSignature": "3/4",
     "tempo": { "start": 60, "target": 96, "step": 4 },
-    "abc": "X:1\nM:3/4\nL:1/8\nK:D clef=treble-8\nV:1\n\"^pos. I\"A2 d2 f2 | \"^pos. V\"f2 a2 g2 | \"^pos. VII\"b2 a2 g2 | \"^pos. V\"f2 e2 d2 |\n\"^pos. V\"e2 g2 b2 | \"^pos. VII\"a2 g2 f2 | \"^pos. II\"e2 d2 c2 | \"^pos. I\"[Adf]6 |]\nV:2\nD6 | D6 | G,6 | D6 |\nA,6 | D6 | A,6 | D6 |]",
+    "abc": "X:1\nM:3/4\nL:1/8\nK:D clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^pos. I\"A2 d2 f2 | \"^pos. V\"f2 a2 g2 | \"^pos. VII\"b2 a2 g2 | \"^pos. V\"f2 e2 d2 |\n\"^pos. V\"e2 g2 b2 | \"^pos. VII\"a2 g2 f2 | \"^pos. II\"e2 d2 c2 | \"^pos. I\"[Adf]6 |]\nV:2 stem=down\nD6 | D6 | E,6 | D6 |\nA,6 | D6 | A,6 | D6 |]",
     "goals": [
       "Anticipar visualmente el traste de destino antes de mover la mano izquierda.",
       "Deslizar el dedo guía con presión aliviada para evitar chirridos en las cuerdas entorchadas."
     ],
-    "notes": "Aprovechá los bajos al aire (Re y La) para escuchar la continuidad armónica mientras trasladás la mano con brazo y pulgar en bloque.",
+    "notes": "Aprovechá los bajos al aire (Re, La y Mi en c.3) para escuchar la continuidad armónica mientras trasladás la mano izquierda en bloque entre las posiciones I, V y VII.",
     "origin": "builtin",
     "createdAt": "2026-11-25T00:00:00.000Z"
   },
@@ -720,7 +721,7 @@
     "key": "Am",
     "timeSignature": "3/4",
     "tempo": { "start": 56, "target": 108, "step": 4 },
-    "abc": "X:1\nM:3/4\nL:1/16\nK:Am clef=treble-8\nV:1\nz \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e | z \"^a\"f\"^m\"f\"^i\"f z \"^a\"f\"^m\"f\"^i\"f z \"^a\"e\"^m\"e\"^i\"e |\nz \"^a\"d\"^m\"d\"^i\"d z \"^a\"d\"^m\"d\"^i\"d z \"^a\"c\"^m\"c\"^i\"c | z \"^a\"B\"^m\"B\"^i\"B z \"^a\"B\"^m\"B\"^i\"B z \"^a\"B\"^m\"B\"^i\"B |\nz \"^a\"c\"^m\"c\"^i\"c z \"^a\"d\"^m\"d\"^i\"d z \"^a\"e\"^m\"e\"^i\"e | z \"^a\"f\"^m\"f\"^i\"f z \"^a\"e\"^m\"e\"^i\"e z \"^a\"d\"^m\"d\"^i\"d |\nz \"^a\"c\"^m\"c\"^i\"c z \"^a\"B\"^m\"B\"^i\"B z \"^a\"^G\"^m\"G\"^i\"G | z \"^a\"A\"^m\"A\"^i\"A [Ace]8 |]\nV:2\n\"_p\"A,4 E4 A4 | \"_p\"D4 A4 c4 |\n\"_p\"G,4 D4 G4 | \"_p\"E,4 B,4 E4 |\n\"_p\"A,4 E4 A4 | \"_p\"D4 A4 F4 |\n\"_p\"E,4 B,4 E4 | \"_p\"A,4 A,8 |]",
+    "abc": "X:1\nM:3/4\nL:1/16\nK:Am clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e | z \"^a\"f\"^m\"f\"^i\"f z \"^a\"f\"^m\"f\"^i\"f z \"^a\"e\"^m\"e\"^i\"e |\nz \"^a\"d\"^m\"d\"^i\"d z \"^a\"d\"^m\"d\"^i\"d z \"^a\"c\"^m\"c\"^i\"c | z \"^a\"B\"^m\"B\"^i\"B z \"^a\"B\"^m\"B\"^i\"B z \"^a\"B\"^m\"B\"^i\"B |\nz \"^a\"c\"^m\"c\"^i\"c z \"^a\"d\"^m\"d\"^i\"d z \"^a\"e\"^m\"e\"^i\"e | z \"^a\"f\"^m\"f\"^i\"f z \"^a\"e\"^m\"e\"^i\"e z \"^a\"d\"^m\"d\"^i\"d |\nz \"^a\"c\"^m\"c\"^i\"c z \"^a\"B\"^m\"B\"^i\"B z \"^a\"^G\"^m\"G\"^i\"G | z \"^a\"A\"^m\"A\"^i\"A [Ace]8 |]\nV:2 stem=down\n\"_p\"A,4 E4 A4 | \"_p\"D4 A4 c4 |\n\"_p\"G,4 D4 G4 | \"_p\"E,4 B,4 E4 |\n\"_p\"A,4 E4 A4 | \"_p\"D4 A4 F4 |\n\"_p\"E,4 B,4 E4 | \"_p\"A,4 A,8 |]",
     "goals": [
       "Lograr absoluta igualdad rítmica entre los 4 ataques (p–a–m–i), evitando el error clásico de galopar en a–m–i.",
       "Preparar la resistencia relajada de la mano derecha como paso previo a Recuerdos de la Alhambra (N5)."
@@ -741,12 +742,12 @@
     "key": "Em",
     "timeSignature": "3/4",
     "tempo": { "start": 56, "target": 84, "step": 4 },
-    "abc": "X:1\nM:3/4\nL:1/4\nK:Em clef=treble-8\nV:1\n\"^XII\"e' \"^XII\"b \"^XII\"g | \"^VII\"b' \"^XII\"e' \"^XII\"b | \"^XII\"g \"^XII\"b \"^XII\"e' | \"^VII\"f' \"^XII\"b \"^VII\"e |\n\"^XII\"A \"^XII\"d \"^XII\"g | \"^VII\"e \"^XII\"b \"^XII\"e' | \"^VII\"b' \"^VII\"f' \"^XII\"b | \"^VII/XII\"[ebe']3 |]\nV:2\nE,3 | E,3 | E,3 | B,3 |\nA,3 | E,3 | B,3 | E,3 |]",
+    "abc": "X:1\nM:3/4\nL:1/4\nK:Em clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^XII\"e' \"^XII\"b \"^XII\"g | \"^VII\"b' \"^XII\"e' \"^XII\"b | \"^XII\"g \"^XII\"b \"^XII\"e' | \"^VII\"f' \"^XII\"b \"^VII\"e |\n\"^XII\"A \"^XII\"d \"^XII\"g | \"^VII\"e \"^XII\"b \"^XII\"e' | \"^VII\"b' \"^VII\"f' \"^XII\"b | \"^XII\"[gbe']3 |]\nV:2 stem=down\nE,3 | E,3 | E,3 | B,3 |\nA,3 | E,3 | B,3 | E,3 |]",
     "goals": [
       "Apoyar la yema izquierda exactamente sobre la varilla del traste XII o VII y retirarla apenas pulsa la mano derecha.",
       "Pulsar ligeramente más cerca del puente (ponticello moderado) para proyectar un timbre cristalino."
     ],
-    "notes": "En Mi menor todos los armónicos naturales son 100 % diatónicos: traste XII = octava de cada cuerda al aire (5.ª→A, 4.ª→d, 3.ª→g, 2.ª→b, 1.ª→e'); traste VII = octava + 5.ª (5.ª→e, 2.ª→f#', 1.ª→b'). En c.8 el acorde [ebe'] usa 5.ª VII + 2.ª XII + 1.ª XII sobre 6.ª al aire.",
+    "notes": "En Mi menor todos los armónicos naturales son 100 % diatónicos: traste XII = octava de cada cuerda al aire (5.ª→A, 4.ª→d, 3.ª→g, 2.ª→b, 1.ª→e'); traste VII = octava + 5.ª (5.ª→e, 2.ª→f#', 1.ª→b'). En c.8 el acorde [gbe'] roza simultáneamente 3.ª, 2.ª y 1.ª en la varilla del traste XII (tríada de Mi menor) sobre la 6.ª al aire.",
     "origin": "builtin",
     "createdAt": "2026-11-25T00:00:00.000Z"
   },
@@ -783,7 +784,7 @@
     "key": "F",
     "timeSignature": "4/4",
     "tempo": { "start": 60, "target": 100, "step": 5 },
-    "abc": "X:1\nM:4/4\nL:1/8\nK:F\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"F \"^2\"G \"^3\"A \"^4\"B \"^1\"c \"^2\"d \"^3\"e \"^4\"f | \"^3\"e \"^2\"d \"^1\"c \"^4\"B \"^3\"A \"^2\"G \"^1\"F2 |\n\"^1\"F \"^2\"G \"^3\"A \"^4\"B \"^1\"c \"^2\"d \"^3\"e \"^4\"f | \"^3\"e \"^2\"d \"^1\"c \"^4\"B \"^3\"A \"^2\"G \"^1\"F2 |]\nV:2 clef=bass\n\"_5\"F, \"_4\"G, \"_3\"A, \"_2\"B, \"_1\"C \"_3\"D \"_2\"E \"_1\"F | \"_2\"E \"_3\"D \"_1\"C \"_2\"B, \"_3\"A, \"_4\"G, \"_5\"F,2 |\n\"_5\"F, \"_4\"G, \"_3\"A, \"_2\"B, \"_1\"C \"_3\"D \"_2\"E \"_1\"F | \"_2\"E \"_3\"D \"_1\"C \"_2\"B, \"_3\"A, \"_4\"G, \"_5\"F,2 |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:F\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"F \"^2\"G \"^3\"A \"^4\"B \"^1\"c \"^2\"d \"^3\"e \"^4\"f | \"^3\"e \"^2\"d \"^1\"c \"^4\"B \"^3\"A \"^2\"G \"^1\"F2 |\n\"^1\"F \"^2\"G \"^3\"A \"^4\"B \"^1\"c \"^2\"d \"^3\"e \"^4\"f | \"^3\"e \"^2\"d \"^1\"c \"^4\"B \"^3\"A \"^2\"G \"^1\"F2 |]\nV:2 clef=bass\n\"_5\"F,, \"_4\"G,, \"_3\"A,, \"_2\"B,, \"_1\"C, \"_3\"D, \"_2\"E, \"_1\"F, | \"_2\"E, \"_3\"D, \"_1\"C, \"_2\"B,, \"_3\"A,, \"_4\"G,, \"_5\"F,,2 |\n\"_5\"F,, \"_4\"G,, \"_3\"A,, \"_2\"B,, \"_1\"C, \"_3\"D, \"_2\"E, \"_1\"F, | \"_2\"E, \"_3\"D, \"_1\"C, \"_2\"B,, \"_3\"A,, \"_4\"G,, \"_5\"F,,2 |]",
     "goals": [
       "Aplicar en mano derecha la excepción canónica 1–2–3–4–1–2–3–4 (el pulgar nunca pisa la tecla negra Sib).",
       "Coordinar el cruce asimétrico de pulgares entre mano derecha (en Do) y mano izquierda (en Re)."
@@ -908,7 +909,7 @@
       { "chord": "F7", "bars": 0.5, "section": "C" },
       { "chord": "G7", "bars": 1, "section": "C" }
     ],
-    "abc": "X:1\nM:12/8\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C7\"z2 [EG_B] z2 [EG_B] z2 [EG_B] [EG_B]2 z | \"C7\"_E2 =E C2 G, _B,2 C z2 z | \"C7\"z2 [EG_B] z2 [EG_B] z2 [EG_B] [EG_B]2 z | \"C7\"G2 _E C2 _B, C2 z z2 z |\n\"F7\"z2 [FA_e] z2 [FA_e] z2 [FA_e] [FA_e]2 z | \"F7\"_A2 F _E2 C F2 z z2 z | \"C7\"z2 [EG_B] z2 [EG_B] z2 [EG_B] [EG_B]2 z | \"C7\"G2 _E C2 G, C2 z z2 z |\n\"G7\"z2 [FGB] z2 [FGB] z2 [FGB] [FGB]2 z | \"F7\"z2 [_EFA] z2 [_EFA] z2 [_EFA] [_EFA]2 z | \"C7\"[EG_B]2 z [EG_B]2 z \"F7\"[_EFA]2 z [_EFA]2 z | \"G7\"[FGB]2 z [FGB]2 z [FGB]6 |]\nV:2 clef=bass\n[C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] |\n[F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] |\n[G,,D,]2 [G,,D,] [G,,E,]2 [G,,E,] [G,,D,]2 [G,,D,] [G,,E,]2 [G,,E,] | [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [G,,D,]2 [G,,D,] [G,,E,]2 [G,,E,] [G,,D,]6 |]",
+    "abc": "X:1\nM:12/8\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C7\"z2 [EG_B] z2 [EG_B] z2 [EG_B] [EG_B]2 z | \"C7\"_E2 =E C2 G, _B,2 C z3 | \"C7\"z2 [EG_B] z2 [EG_B] z2 [EG_B] [EG_B]2 z | \"C7\"G2 _E C2 _B, C2 z z3 |\n\"F7\"z2 [FA_e] z2 [FA_e] z2 [FA_e] [FA_e]2 z | \"F7\"_A2 F _E2 C F2 z z3 | \"C7\"z2 [EG_B] z2 [EG_B] z2 [EG_B] [EG_B]2 z | \"C7\"G2 _E C2 G, C2 z z3 |\n\"G7\"z2 [FGB] z2 [FGB] z2 [FGB] [FGB]2 z | \"F7\"z2 [_EFA] z2 [_EFA] z2 [_EFA] [_EFA]2 z | \"C7\"[EG_B]2 z [EG_B]2 z \"F7\"[_EFA]2 z [_EFA]2 z | \"G7\"[FGB]2 z [FGB]2 z [FGB]6 |]\nV:2 clef=bass\n[C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] |\n[F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] |\n[G,,D,]2 [G,,D,] [G,,E,]2 [G,,E,] [G,,D,]2 [G,,D,] [G,,E,]2 [G,,E,] | [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [C,,G,,]2 [C,,G,,] [C,,A,,]2 [C,,A,,] [F,,C,]2 [F,,C,] [F,,D,]2 [F,,D,] | [G,,D,]2 [G,,D,] [G,,E,]2 [G,,E,] [G,,D,]6 |]",
     "goals": [
       "Mantener el ostinato de quintas y sextas de la mano izquierda firme y relajado durante los 12 compases.",
       "Coordinar las respuestas rítmicas y frases de escala blues (Mib, Sib) en la mano derecha sin desarmar el shuffle."
@@ -929,7 +930,7 @@
     "key": "F",
     "timeSignature": "2/4",
     "tempo": { "start": 56, "target": 92, "step": 4 },
-    "abc": "X:1\nM:2/4\nL:1/8\nK:F\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"(3F\"^2\"G\"^3\"A \"^4\"(3B\"^3\"A\"^2\"G | \"^1\"(3F\"^3\"A\"^5\"c \"^4\"(3B\"^2\"G\"^1\"F | \"^2\"(3G\"^3\"A\"^4\"B \"^5\"(3c\"^4\"B\"^3\"A | \"^2\"(3G\"^1\"F\"^2\"G \"^3\"A2 |\n\"^1\"F \"^3\"A \"^2\"G \"^4\"B | \"^3\"A \"^5\"c \"^4\"B \"^2\"G | \"^1\"F \"^2\"G \"^3\"A \"^4\"B | \"^5\"c2 \"^1\"F2 |]\nV:2 clef=bass\n\"_5\"F, \"_1\"C \"_3\"A, \"_1\"C | \"_5\"F, \"_1\"C \"_4\"G, \"_1\"C | \"_2\"B, \"_4\"G, \"_1\"C \"_3\"A, | \"_4\"G, \"_1\"C \"_5\"F,2 |\n\"_5\"(3F,\"_4\"G,\"_3\"A, \"_2\"(3B,\"_3\"A,\"_4\"G, | \"_5\"(3F,\"_3\"A,\"_1\"C \"_2\"(3B,\"_4\"G,\"_5\"F, | \"_4\"(3G,\"_3\"A,\"_2\"B, \"_1\"(3C\"_2\"B,\"_3\"A, | \"_1\"C2 \"_5\"F,2 |]",
+    "abc": "X:1\nM:2/4\nL:1/8\nK:F\n%%staves {1 2}\nV:1 clef=treble\n(3\"^1\"F\"^2\"G\"^3\"A (3\"^4\"B\"^3\"A\"^2\"G | (3\"^1\"F\"^3\"A\"^5\"c (3\"^4\"B\"^2\"G\"^1\"F | (3\"^2\"G\"^3\"A\"^4\"B (3\"^5\"c\"^4\"B\"^3\"A | (3\"^2\"G\"^1\"F\"^2\"G \"^3\"A2 |\n\"^1\"F \"^3\"A \"^2\"G \"^4\"B | \"^3\"A \"^5\"c \"^4\"B \"^2\"G | \"^1\"F \"^2\"G \"^3\"A \"^4\"B | \"^5\"c2 \"^1\"F2 |]\nV:2 clef=bass\n\"_5\"F, \"_1\"C \"_3\"A, \"_1\"C | \"_5\"F, \"_1\"C \"_4\"G, \"_1\"C | \"_2\"B, \"_4\"G, \"_1\"C \"_3\"A, | \"_4\"G, \"_1\"C \"_5\"F,2 |\n(3\"_5\"F,\"_4\"G,\"_3\"A, (3\"_2\"B,\"_3\"A,\"_4\"G, | (3\"_5\"F,\"_3\"A,\"_1\"C (3\"_2\"B,\"_4\"G,\"_5\"F, | (3\"_4\"G,\"_3\"A,\"_2\"B, (3\"_1\"C\"_2\"B,\"_3\"A, | \"_1\"C2 \"_5\"F,2 |]",
     "goals": [
       "Escuchar la subdivisión combinada de 6 golpes (juntas – derecha – izquierda – derecha) sin forzar cuentas mecánicas.",
       "Invertir los roles a partir del compás 5 (tresillos en mano izquierda contra corcheas en mano derecha)."
