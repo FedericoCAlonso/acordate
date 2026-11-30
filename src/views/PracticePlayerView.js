@@ -566,7 +566,18 @@ export class PracticePlayerView {
         ])
       : null;
 
+    const auditCueCard = pr.auditCue
+      ? el('div', { className: 'audit-cue-callout', role: 'note' }, [
+          el('div', { className: 'audit-cue-callout__header' }, [
+            icon('target', 16),
+            el('span', { className: 'm3-label' }, ['PRUEBA AUDITIVA'])
+          ]),
+          el('p', { className: 'm3-body-md audit-cue-callout__text' }, [pr.auditCue])
+        ])
+      : null;
+
     this._guideHost.innerHTML = '';
+    if (auditCueCard) this._guideHost.appendChild(auditCueCard);
     this._guideHost.appendChild(details);
     if (nextCard) this._guideHost.appendChild(nextCard);
   }
@@ -2653,6 +2664,7 @@ export class PracticePlayerView {
       pr.rights ? el('div', { className: 'm3-body-md' }, [el('strong', {}, ['Derechos: ']), RIGHTS_LABELS[pr.rights] || pr.rights]) : null,
       pr.isRepertoire ? el('div', { className: 'm3-body-md' }, [el('strong', {}, ['Estado de transcripción: ']), isVerified ? 'Verificada' : 'A verificar']) : null,
       pr.sourceRef ? el('div', { className: 'm3-body-md' }, [el('strong', {}, ['Referencia: ']), pr.sourceRef]) : null,
+      pr.auditCue ? el('div', { className: 'm3-body-md' }, [el('strong', {}, ['Prueba auditiva: ']), pr.auditCue]) : null,
       pr.notes ? el('p', { className: 'm3-body-md' }, [pr.notes]) : null
     ]);
     openModalDialog({

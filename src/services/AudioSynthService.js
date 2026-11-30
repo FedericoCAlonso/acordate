@@ -856,6 +856,55 @@ export class AudioSynthService {
   }
 
   /**
+   * Sintetiza un armónico natural o artificial (marcado con `"^arm."` / `"^+12"`):
+   * tono cristalino tipo campana (fundamental sinusoidal pura + leve 2.º parcial y chispa inicial).
+   */
+  _playHarmonicNote(ctx, freq, startTime, duration, instrument, volume) {
+    const isBass = String(instrument || '').includes('bass');
+    const ringDur = Math.max(0.65, Math.min(2.6, (Number(duration) || 0.6) * 1.45));
+    const peak = Math.max(0.04, volume * (isBass ? 0.36 : 0.3));
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, startTime);
+    masterGain.gain.linearRampToValueAtTime(peak, startTime + 0.009);
+    masterGain.gain.exponentialRampToValueAtTime(peak * 0.42, startTime + ringDur * 0.35);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, startTime + ringDur);
+    masterGain.connect(ctx.destination);
+
+    // Fundamental sinusoidal pura (sin cuerpo opaco de cuerda pisada)
+    const osc1 = ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, startTime);
+    osc1.connect(masterGain);
+    osc1.start(startTime);
+    osc1.stop(startTime + ringDur + 0.02);
+
+    // 2.º parcial suave para brillo cristalino
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(freq * 2, startTime);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.14, startTime);
+    g2.gain.exponentialRampToValueAtTime(0.0001, startTime + ringDur * 0.55);
+    osc2.connect(g2);
+    g2.connect(masterGain);
+    osc2.start(startTime);
+    osc2.stop(startTime + ringDur * 0.6);
+
+    // Breve transiente vítreo al rozar el nodo
+    const chime = ctx.createOscillator();
+    chime.type = 'triangle';
+    chime.frequency.setValueAtTime(freq * 3, startTime);
+    const gChime = ctx.createGain();
+    gChime.gain.setValueAtTime(0.045, startTime);
+    gChime.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.045);
+    chime.connect(gChime);
+    gChime.connect(masterGain);
+    chime.start(startTime);
+    chime.stop(startTime + 0.055);
+  }
+
+  /**
    * Sintetiza una nota pulsada en Web Audio API modelada según el instrumento elegido
    * y la articulación/expresión musical (normal, legato/ligado, staccato, tenuto, fermata, acento, gracia).
    * No realiza desplazamientos de octava propios: reproduce exactamente la altura MIDI recibida.
@@ -877,6 +926,12 @@ export class AudioSynthService {
     // Nota fantasma ("^x"): golpe percusivo seco y apagado (dead note), sin altura resonante sostenida
     if (articulation === 'ghost') {
       this._playGhostNote(ctx, freq, safeStart, instrument, Math.min(1.1, volume * (isAccent ? 1.15 : 0.9)));
+      return;
+    }
+
+    // Armónico natural/artificial ("^arm." / "^+12"): timbre sinusoidal puro y cristalino
+    if (articulation === 'harmonic') {
+      this._playHarmonicNote(ctx, freq, safeStart, duration, instrument, Math.min(1.15, volume * (isAccent ? 1.12 : 0.96)));
       return;
     }
 

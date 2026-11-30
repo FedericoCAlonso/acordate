@@ -1,0 +1,687 @@
+[
+  {
+    "id": "g-micro-n2-muteo-drop3-oct",
+    "version": 3,
+    "type": "mixed",
+    "title": "Muteo selectivo de cuerdas (x): Drop 3 y octavas Wes",
+    "instruments": [
+      "guitarra"
+    ],
+    "category": "tecnica",
+    "style": "jazz",
+    "level": 2,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "muteo",
+      "drop-3",
+      "octavas",
+      "mano-izquierda",
+      "mano-derecha",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-izquierda",
+      "mano-derecha",
+      "armonia-voicings"
+    ],
+    "pathIds": [
+      "camino-jazz",
+      "camino-funk",
+      "camino-soul-neosoul"
+    ],
+    "key": "C",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 56,
+      "target": 88,
+      "step": 4
+    },
+    "feeling": "straight",
+    "comping": "bloque",
+    "customVoicings": [
+      {
+        "id": "micro-am7-drop3",
+        "chord": "Am7",
+        "instrument": "guitar",
+        "frets": [
+          5,
+          null,
+          5,
+          5,
+          5,
+          null
+        ],
+        "fingers": [
+          1,
+          null,
+          2,
+          3,
+          4,
+          null
+        ],
+        "label": "Am7 Drop 3 (5-x-5-5-5-x)"
+      },
+      {
+        "id": "micro-gmaj7-drop3",
+        "chord": "Gmaj7",
+        "instrument": "guitar",
+        "frets": [
+          3,
+          null,
+          4,
+          4,
+          3,
+          null
+        ],
+        "fingers": [
+          1,
+          null,
+          3,
+          4,
+          2,
+          null
+        ],
+        "label": "Gmaj7 Drop 3 (3-x-4-4-3-x)"
+      }
+    ],
+    "progression": [
+      {
+        "chord": "Am7",
+        "bars": 2,
+        "section": "A",
+        "voicingId": "micro-am7-drop3"
+      },
+      {
+        "chord": "Gmaj7",
+        "bars": 1,
+        "section": "A",
+        "voicingId": "micro-gmaj7-drop3"
+      },
+      {
+        "chord": "D5",
+        "bars": 1,
+        "section": "A"
+      }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=treble-8\n\"Am7\"\"^5-x-5-5-5-x\"A, \"^x\".D G c e2 [A,Gce]2 |\n\"Am7\"[A,Gce]2 [A,Gce] z [A,Gce]2 [A,Gce] z |\n\"Gmaj7\"\"^3-x-4-4-3-x\"G, \"^x\".C ^F B d2 [G,^FBd]2 |\n\"D5\"\"^x-5-x-7-x-x\"D \"^x\".G d2 [Dd]2 [Ee]2 |]",
+    "auditCue": "Arpegiá lento de 6.ª a 1.ª: cada cuerda x debe sonar a golpe seco (sin altura) antes de pasar al rasgueo continuo.",
+    "goals": [
+      "Apagar la 5.ª cuerda con la yema del dedo índice en los acordes Drop 3 (Am7 5-x-5-5-5-x y Gmaj7 3-x-4-4-3-x).",
+      "Silenciar la 4.ª cuerda intermedia y las cuerdas externas en las octavas estilo Wes Montgomery (x-5-x-7-x-x)."
+    ],
+    "notes": "En lugar de esquivar las cuerdas apagadas con la púa, dejá que la parte carnosa del dedo índice izquierdo roce suavemente la cuerda vecina. Así podés rasguear de corrido con sonido limpio.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "g-micro-n3-hibrido-bloque",
+    "version": 3,
+    "type": "mixed",
+    "title": "Ataque híbrido (púa + m/a) en bloque con salto de cuerda",
+    "instruments": [
+      "guitarra"
+    ],
+    "category": "tecnica",
+    "style": "neosoul",
+    "level": 3,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "hibrido",
+      "mano-derecha",
+      "string-skipping",
+      "voicings",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "armonia-voicings"
+    ],
+    "pathIds": [
+      "camino-soul-neosoul",
+      "camino-jazz",
+      "camino-funk"
+    ],
+    "key": "G",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 60,
+      "target": 96,
+      "step": 4
+    },
+    "feeling": "straight",
+    "comping": "bloque",
+    "progression": [
+      {
+        "chord": "Gmaj7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Em7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Am7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D7",
+        "bars": 1,
+        "section": "A"
+      }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:G clef=treble-8\n\"Gmaj7\"\"^púa+m/a\"[G,Bd]2 z2 \"^púa\"G,2 \"^m/a\"[Bd]2 |\n\"Em7\"\"^púa+m/a\"[E,Gd]2 z2 \"^púa\"E,2 \"^m/a\"[Gd]2 |\n\"Am7\"\"^púa+m/a\"[A,ce]2 z2 \"^púa\"A,2 \"^m/a\"[ce]2 |\n\"D7\"\"^púa+m/a\"[Dcf]2 z2 \"^púa\"D2 \"^m/a\"[cf]2 |]",
+    "auditCue": "Atacá grave (púa) y agudas (m/a) al unísono exacto sin arpegiar y sin rozar la cuerda intermedia.",
+    "goals": [
+      "Unificar el instante de ataque y el balance de volumen entre la púa (bajo) y los dedos medio y anular (agudas).",
+      "Saltar la cuerda intermedia sin ruidos parásitos al alternar el acorde en bloque con la respuesta bajo → agudas."
+    ],
+    "notes": "Mantené la púa apoyada sobre la cuerda grave y los dedos m/a preparados en sus cuerdas antes de pulsar. Evitá tirar hacia afuera: el movimiento nace desde el nudillo hacia la palma.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "g-micro-n2-staccato-mi",
+    "version": 3,
+    "type": "mixed",
+    "title": "Corte seco de mano izquierda (abiertos y cejillas)",
+    "instruments": [
+      "guitarra"
+    ],
+    "category": "tecnica",
+    "style": "funk",
+    "level": 2,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "staccato",
+      "muting",
+      "mano-izquierda",
+      "ritmo",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-izquierda",
+      "ritmo-groove"
+    ],
+    "pathIds": [
+      "camino-funk",
+      "camino-rock-metal",
+      "camino-soul-neosoul"
+    ],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 64,
+      "target": 104,
+      "step": 4
+    },
+    "feeling": "straight",
+    "comping": "bloque",
+    "progression": [
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E7",
+        "bars": 1,
+        "section": "A"
+      }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"Am\".[A,EAc] z .[A,EAc] z .[A,EAc] z z2 |\n\"G\".[G,DGB] z .[G,DGB] z .[G,DGB] z z2 |\n\"F\".[F,CFA] z .[F,CFA] z .[F,CFA] z z2 |\n\"E7\".[E,B,D^G] z .[E,B,D^G] z .[E,B,D^G] z z2 |]",
+    "auditCue": "Silencio absoluto e instantáneo en cada z, sin armónicos residuales ni ruido de cuerdas al aire.",
+    "goals": [
+      "Aliviar la presión en cejillas (F) manteniendo los dedos en contacto con las cuerdas para cortar la vibración sin despegar la mano.",
+      "Apagar las cuerdas al aire en acordes abiertos (Am, G, E7) extendiendo los dedos libres de mano izquierda sobre el diapasón."
+    ],
+    "notes": "Si escuchás un armónico agudo al soltar (por ejemplo sobre el traste 5 o 7), apoyá al menos dos dedos simultáneamente sobre cada cuerda al aflojar la presión.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "gc-micro-n2-apagado-bajos",
+    "version": 3,
+    "type": "melody",
+    "title": "Apagado selectivo de bajos con pulgar (p) en cuerdas al aire",
+    "instruments": [
+      "guitarra-clasica"
+    ],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 2,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "apagado",
+      "pulgar",
+      "mano-derecha",
+      "polifonia",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "armonia-voicings"
+    ],
+    "pathIds": [
+      "camino-clasico-romantico",
+      "camino-barroco"
+    ],
+    "key": "Am",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 56,
+      "target": 88,
+      "step": 4
+    },
+    "feeling": "straight",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz \"^i\"E \"^m\"A \"^a\"c z \"^i\"E \"^m\"^G \"^a\"B | z \"^i\"A \"^m\"d \"^a\"f z \"^i\"E \"^m\"^G \"^a\"B |\nz \"^i\"E \"^m\"A \"^a\"c z \"^i\"F \"^m\"A \"^a\"d | z \"^i\"E \"^m\"^G \"^a\"B \"^a\"[EAc]4 |]\nV:2 stem=down\n\"_p\"A,4 \"_p (apag. 5ª)\"E,4 | \"_p (apag. 6ª)\"D4 \"_p (apag. 4ª)\"E,4 |\n\"_p (apag. 6ª)\"A,4 \"_p (apag. 5ª)\"D4 | \"_p (apag. 4ª)\"E,4 \"_p (apag. 6ª)\"A,4 |]",
+    "auditCue": "Al pulsar cada nuevo bajo al aire (La–Mi–Re), el pulgar o su lateral silencia el anterior para que nunca se mezclen dos raíces.",
+    "goals": [
+      "Apagar la 6.ª cuerda al pasar a 5.ª o 4.ª apoyando el dorso/lateral del pulgar (p) sobre la 6.ª al atacar.",
+      "Apagar la 5.ª o 4.ª cuerda al descender hacia la 6.ª usando un toque apoyado controlado o un retorno silencioso del pulgar."
+    ],
+    "notes": "Escuchá únicamente los bajos primero (podés bajar Melodía en el mezclador): cada cambio armónico Am – E – Dm – E – Am debe sonar completamente limpio, sin superposición de cuerdas al aire.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "gc-micro-n2-planting",
+    "version": 3,
+    "type": "melody",
+    "title": "Preparación (planting) en bloque y secuencial (p–i–m–a)",
+    "instruments": [
+      "guitarra-clasica"
+    ],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 2,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "planting",
+      "arpegio",
+      "p-i-m-a",
+      "mano-derecha",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha"
+    ],
+    "pathIds": [
+      "camino-clasico-romantico",
+      "camino-barroco"
+    ],
+    "key": "C",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 52,
+      "target": 84,
+      "step": 4
+    },
+    "feeling": "straight",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^bloque\"z \"^i\"G \"^m\"c .\"^a\"e z \"^i\"G \"^m\"c .\"^a\"e | z \"^i\"G \"^m\"B .\"^a\"d z \"^i\"G \"^m\"B .\"^a\"f |\n\"^secuencial\"z \"^i\"G \"^m\"c \"^a\"e \"^m\"c \"^i\"G \"^m\"c \"^a\"e | z \"^i\"G \"^m\"B \"^a\"d \"^a\"[Gce]4 |]\nV:2 stem=down\n\"_p\"C4 \"_p\"E4 | \"_p\"G,4 \"_p\"B,4 |\n\"_p\"C8 | \"_p\"G,4 \"_p\"C4 |]",
+    "auditCue": "Cortá la nota previa exactamente con el apoyo del dedo antes de atacar la siguiente, eliminando vacilaciones.",
+    "goals": [
+      "En cc. 1–2 (full planting): posar simultáneamente p–i–m–a en sus cuerdas antes de iniciar cada bloque de cuatro corcheas.",
+      "En cc. 3–4 (sequential planting): preparar cada dedo individual un instante antes de su turno sin cortar la resonancia de las demás cuerdas."
+    ],
+    "notes": "Comenzá muy lento (52 BPM) exagerando la fase de contacto silencioso (apoyar → esperar → pulsar). Al acelerar, el gesto se vuelve imperceptible pero te da seguridad absoluta.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "gc-micro-n3-voicing-bloque",
+    "version": 3,
+    "type": "melody",
+    "title": "Voicing en acordes en bloque: destacar el anular (a)",
+    "instruments": [
+      "guitarra-clasica"
+    ],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 3,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "voicing",
+      "acordes-bloque",
+      "anular",
+      "mano-derecha",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "armonia-voicings"
+    ],
+    "pathIds": [
+      "camino-clasico-romantico"
+    ],
+    "key": "Em",
+    "timeSignature": "3/4",
+    "tempo": {
+      "start": 54,
+      "target": 80,
+      "step": 4
+    },
+    "feeling": "waltz",
+    "abc": "X:1\nM:3/4\nL:1/4\nK:Em clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n!>!\"^a\"e2 !>!\"^a\"f | !>!\"^a\"g2 !>!\"^a\"f | !>!\"^a\"e2 !>!\"^a\"g | !>!\"^a\"f3 |\n!>!\"^a\"g2 !>!\"^a\"f | !>!\"^a\"e2 !>!\"^a\"g | !>!\"^a\"g2 !>!\"^a\"f | !>!\"^a\"e3 |]\nV:2 stem=down\n\"_p-i-m\"[E,GB]2 [E,GB] | [E,GB]2 [E,GB] | [A,Ec]2 [A,Ec] | [B,^DA]3 |\n[E,GB]2 [E,GB] | [CGc]2 [CGc] | [A,Ec]2 [B,^DA] | [E,GB]3 |]",
+    "auditCue": "La voz superior (anular a) debe escucharse como una melodía cantada y clara sobre un colchón piano de p–i–m.",
+    "goals": [
+      "Dar mayor profundidad de ataque al anular (a) mientras p–i–m tocan suaves al unísono sin arpegiar.",
+      "Sostener una línea melódica cantabile en la 1.ª cuerda enlazando Em – Am – B7 – C – Em en primera posición."
+    ],
+    "notes": "Tip de estudio: usá el mezclador para escuchar primero solo la Melodía (V:1) y memorizar su canto; luego devolvé el Bajo (V:2) y reproducí ese mismo equilibrio dinámico en tus dedos.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "b-micro-n4-slap-hammer",
+    "version": 3,
+    "type": "mixed",
+    "title": "Puente de slap intermedio: Thumb + Hammer-on + Pop",
+    "instruments": [
+      "bajo"
+    ],
+    "category": "tecnica",
+    "style": "funk",
+    "level": 4,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "slap",
+      "hammer-on",
+      "pop",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "mano-izquierda",
+      "ritmo-groove"
+    ],
+    "pathIds": [
+      "camino-funk",
+      "camino-soul-neosoul"
+    ],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 64,
+      "target": 100,
+      "step": 4
+    },
+    "feeling": "straight",
+    "comping": "funk-16",
+    "progression": [
+      {
+        "chord": "Em7",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "A7",
+        "bars": 2,
+        "section": "A"
+      }
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=bass\n\"Em7\"\"^T\"E,, (\"^T\"E,, \"^H\"G,,) \"^P\"E, z (\"^T\"D, \"^H\"E,) \"^P\"G, (\"^T\"A,, \"^H\"B,,) \"^P\"E, z \"^T\"E,, \"^x\".E,, \"^P\"G, z |\n\"Em7\"\"^T\"E,, (\"^T\"A,, \"^H\"B,,) \"^P\"E, z (\"^T\"E,, \"^H\"G,,) \"^P\"D, (\"^T\"D, \"^H\"E,) \"^P\"G, z \"^T\"B,, \"^P\"A, \"^P\"G, z |\n\"A7\"\"^T\"A,, (\"^T\"C, \"^H\"^C,) \"^P\"G, z (\"^T\"D, \"^H\"E,) \"^P\"A, (\"^T\"A,, \"^H\"B,,) \"^P\"G, z \"^T\"A,, \"^x\".A,, \"^P\"A, z |\n\"A7\"\"^T\"A,, (\"^T\"C, \"^H\"^C,) \"^P\"G, z (\"^T\"D, \"^H\"E,) \"^P\"A, (\"^T\"C, \"^H\"^C,) \"^P\"G, z \"^T\"E,, \"^P\"E, \"^T\"A,, z |]",
+    "auditCue": "Igualá el volumen del hammer-on izquierdo (H) con el golpe de pulgar (T) y el tirón (P), sin que el ligado se hunda.",
+    "goals": [
+      "Ejecutar la célula de 3 ataques (T + H en la misma cuerda + P) con semicorcheas parejas y groove firme.",
+      "Controlar la fuerza del pop (P) para que no sature por encima del pulgar ni del ligado izquierdo."
+    ],
+    "notes": "Puente exacto entre el slap en octavas (N3) y el slap avanzado con ghost notes (N5). Cada ligado (H) ocurre en la misma cuerda (E→G en 4.ª, A→B y C→C# en 3.ª, D→E en 2.ª) para maximizar la resonancia.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "b-micro-n4-tres-dedos",
+    "version": 3,
+    "type": "melody",
+    "title": "Mano derecha a 3 dedos (a–m–i y i–m–a–m sin acento ternario)",
+    "instruments": [
+      "bajo"
+    ],
+    "category": "tecnica",
+    "style": "metal",
+    "level": 4,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "tres-dedos",
+      "galopa",
+      "semicorcheas",
+      "mano-derecha",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "ritmo-groove"
+    ],
+    "pathIds": [
+      "camino-rock-metal",
+      "camino-funk"
+    ],
+    "key": "Em",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 72,
+      "target": 120,
+      "step": 6
+    },
+    "feeling": "straight",
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=bass\n\"^galopa a-m-i\"\"^a\"E,,2 \"^m\"E,, \"^i\"E,, \"^a\"E,,2 \"^m\"E,, \"^i\"E,, \"^a\"G,,2 \"^m\"G,, \"^i\"G,, \"^a\"A,,2 \"^m\"A,, \"^i\"A,, |\n\"^a\"B,,2 \"^m\"B,, \"^i\"B,, \"^a\"A,,2 \"^m\"A,, \"^i\"A,, \"^a\"G,,2 \"^m\"G,, \"^i\"G,, \"^a\"E,,2 \"^m\"E,, \"^i\"E,, |\n\"^parejas i-m-a-m\"\"^i\"E,, \"^m\"E,, \"^a\"E,, \"^m\"E,, \"^i\"E,, \"^m\"E,, \"^a\"E,, \"^m\"E,, \"^i\"A,, \"^m\"A,, \"^a\"A,, \"^m\"A,, \"^i\"A,, \"^m\"A,, \"^a\"A,, \"^m\"A,, |\n\"^i\"D, \"^m\"D, \"^a\"D, \"^m\"D, \"^i\"B,, \"^m\"B,, \"^a\"B,, \"^m\"B,, \"^i\"A,, \"^m\"A,, \"^a\"A,, \"^m\"A,, \"^i\"E,,4 |]",
+    "auditCue": "Grabate o escuchate a pulso constante: en el ciclo i–m–a–m (cc. 3–4) no debe sentirse ningún acento cada 3 notas.",
+    "goals": [
+      "Dominar la galopa natural de 3 ataques (a–m–i) en cc. 1–2 manteniendo precisión binaria (corchea + 2 semicorcheas).",
+      "Igualar el timbre y volumen del anular (a) en el ciclo pendular i–m–a–m (cc. 3–4) para semicorcheas continuas totalmente parejas."
+    ],
+    "notes": "Relajá el codo y tocá con menos fuerza para ganar velocidad: el patrón pendular i–m–a–m agrupa naturalmente de a 4 y evita el acento involuntario en grupos de 3 que suele aparecer con a–m–i corrido.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "b-micro-n4-armonicos-nat-art",
+    "version": 3,
+    "type": "melody",
+    "title": "Armónicos naturales (XII/VII/V) y artificiales (+12) en bajo",
+    "instruments": [
+      "bajo"
+    ],
+    "category": "tecnica",
+    "style": "jazz",
+    "level": 4,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "armonicos",
+      "mano-derecha",
+      "conocimiento-instrumento",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "conocimiento-instrumento",
+      "mano-derecha"
+    ],
+    "pathIds": [
+      "camino-jazz",
+      "camino-soul-neosoul",
+      "camino-funk"
+    ],
+    "key": "G",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 56,
+      "target": 84,
+      "step": 4
+    },
+    "feeling": "straight",
+    "abc": "X:1\nM:4/4\nL:1/4\nK:G clef=bass\n\"^arm. XII\"E, \"^arm. XII\"A, \"^arm. XII\"D \"^arm. XII\"G |\n\"^arm. VII\"B, \"^arm. VII\"E \"^arm. VII\"A \"^arm. V\"E |\nG,, \"^arm. +12\"G, B,, \"^arm. +12\"B, |\nC, \"^arm. +12\"C G,, \"^arm. +12\"G, |]",
+    "auditCue": "Timbre cristalino y afinado sin sonido fundamental residual; alterná cada nota pisada con su armónico octavado (+12).",
+    "goals": [
+      "Proyectar con claridad armónicos naturales en trastes XII (octava), VII (octava + 5.ª) y V (doble octava) levantando el dedo izquierdo al instante de pulsar.",
+      "Ejecutar armónicos artificiales en cc. 3–4 pisando con MI, rozando exactamente +12 trastes con el índice derecho y pulsando con pulgar o anular."
+    ],
+    "notes": "Las notas armónicas están escritas en su altura real resultante (con timbre cristalino de referencia en el reproductor). Tocá cerca del puente para obtener mayor definición y armónicos más ricos.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "p-micro-n2-voicing-dedo5",
+    "version": 3,
+    "type": "melody",
+    "title": "Voicing en una misma mano: proyectar el dedo 5 (MD)",
+    "instruments": [
+      "piano"
+    ],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 2,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "piano",
+      "voicing",
+      "dedo-5",
+      "mano-derecha",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "armonia-voicings"
+    ],
+    "pathIds": [
+      "camino-clasico-romantico",
+      "camino-jazz"
+    ],
+    "key": "C",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 52,
+      "target": 76,
+      "step": 4
+    },
+    "feeling": "ballad",
+    "abc": "X:1\nM:4/4\nL:1/4\nK:C\n%%staves {1 2}\nV:1 clef=treble\n!>!\"^5 (f)\"[CEG]2 !>!\"^5 (f)\"[CFA]2 | !>!\"^5 (f)\"[CEG]2 !>!\"^5 (f)\"[B,DF]2 |\n!>!\"^5 (f)\"[G,CE]2 !>!\"^5 (f)\"[CEG]2 | !>!\"^5 (f)\"[A,DF]2 !>!\"^5 (f)\"[G,CE]2 |]\nV:2 clef=bass\n\"_5\"C,2 \"_2\"F,2 | \"_5\"C,2 \"_5\"G,,2 |\n\"_5\"C,2 \"_3\"E,2 | \"_4\"D,2 \"_5\"C,2 |]",
+    "auditCue": "La nota superior del acorde (dedo 5) debe proyectarse claramente sin despegar ni desfasar el ataque de los dedos 1–2–3.",
+    "goals": [
+      "Transferir el peso natural del antebrazo hacia el borde exterior de la mano (dedo 5) dejando firmes pero livianos los dedos 1–2–3.",
+      "Hacer cantar la línea superior Sol–La–Sol–Fa–Mi–Sol–Fa–Mi de forma pareja sobre los acordes en bloque."
+    ],
+    "notes": "Practicá primero tocando solo el dedo 5 mientras 1–2–3 presionan sus teclas sin llegar a sonar (ataque fantasma); luego sumales apenas el peso necesario para formar un colchón piano.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "p-micro-n3-rotacion-antebrazo",
+    "version": 3,
+    "type": "melody",
+    "title": "Rotación de antebrazo en sextas y octavas quebradas (Taubman)",
+    "instruments": [
+      "piano"
+    ],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 3,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "piano",
+      "rotacion",
+      "taubman",
+      "tremolo",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "mano-izquierda"
+    ],
+    "pathIds": [
+      "camino-clasico-romantico"
+    ],
+    "key": "C",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 56,
+      "target": 96,
+      "step": 4
+    },
+    "feeling": "straight",
+    "abc": "X:1\nM:4/4\nL:1/16\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^rotación 1↔5\"\"^1\"C\"^5\"A\"^1\"C\"^5\"A \"^1\"C\"^5\"A\"^1\"C\"^5\"A \"^1\"D\"^5\"B\"^1\"D\"^5\"B \"^1\"D\"^5\"B\"^1\"D\"^5\"B |\n\"^1\"E\"^5\"c\"^1\"E\"^5\"c \"^1\"E\"^5\"c\"^1\"E\"^5\"c \"^1\"G\"^5\"g\"^1\"G\"^5\"g \"^1\"G\"^5\"g\"^1\"G\"^5\"g |\n\"^1\"[CEG]8 \"^1\"[CFA]8 |\n\"^1\"[B,DG]8 \"^1\"[CEG]8 |]\nV:2 clef=bass\n\"_5\"C,8 \"_4\"D,8 |\n\"_3\"E,8 \"_5\"G,,8 |\n\"_rotación 5↔1\"\"_5\"C,\"_1\"A,\"_5\"C,\"_1\"A, \"_5\"C,\"_1\"A,\"_5\"C,\"_1\"A, \"_5\"F,,\"_1\"F,\"_5\"F,,\"_1\"F, \"_5\"F,,\"_1\"F,\"_5\"F,,\"_1\"F, |\n\"_5\"G,,\"_1\"G,\"_5\"G,,\"_1\"G, \"_5\"G,,\"_1\"G,\"_5\"G,,\"_1\"G, \"_5\"C,8 |]",
+    "auditCue": "Mantené velocidad pareja con la muñeca blanda y dedos pegados a la tecla, sin rigidez ni tensión en el antebrazo.",
+    "goals": [
+      "Generar cada ataque mediante rotación axial del antebrazo (como al girar un picaporte) en lugar de golpear con los dedos aislados.",
+      "Mantener el mismo gesto libre y parejo al trasladar el patrón a la mano izquierda en los compases 3 y 4."
+    ],
+    "notes": "Si sentís tensión en el dorso de la mano o el antebrazo, bajá el tempo y reducí la amplitud del giro: cuanto más rápido el trémolo, más pequeño y relajado debe ser el movimiento rotatorio.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "id": "p-micro-n4-sustitucion-dedos",
+    "version": 3,
+    "type": "melody",
+    "title": "Sustitución silenciosa de dedos (5→4, 4→3) senza pedale",
+    "instruments": [
+      "piano"
+    ],
+    "category": "tecnica",
+    "style": "clasico-romantico",
+    "level": 4,
+    "tags": [
+      "micro-tecnica",
+      "tecnica",
+      "piano",
+      "sustitucion",
+      "legato",
+      "polifonia",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-micro"
+    ],
+    "technicalGoals": [
+      "mano-derecha",
+      "mano-izquierda"
+    ],
+    "pathIds": [
+      "camino-clasico-romantico",
+      "camino-barroco"
+    ],
+    "key": "C",
+    "timeSignature": "4/4",
+    "tempo": {
+      "start": 48,
+      "target": 72,
+      "step": 4
+    },
+    "feeling": "ballad",
+    "abc": "X:1\nM:4/4\nL:1/4\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^senza pedale\"(\"^5→4\"[EG]2 \"^5→4\"[FA]2 | \"^5→4\"[GB]2 \"^5\"[Ac]2) |\n(\"^4→5\"[GB]2 \"^3→4\"[FA]2 | \"^3→4\"[EG]2 \"^3\"[CE]2) |]\nV:2 clef=bass\n(\"_1→2\"[C,G,]2 \"_1→2\"[D,A,]2 | \"_1→2\"[E,B,]2 \"_1\"[F,C]2) |\n(\"_2→1\"[E,B,]2 \"_2→1\"[D,A,]2 | \"_2→1\"[D,G,]2 \"_5-1\"[C,G,]2) |]",
+    "auditCue": "Tocalo completamente sin pedal de sustain comprobando que la voz superior nunca se corta ni se repite al cambiar de dedo.",
+    "goals": [
+      "Reemplazar el dedo sobre la tecla hundida (5→4 al subir, 4→5 y 3→4 al bajar) manteniendo la tecla abajo sin que vuelva a subir.",
+      "Coordinar sustituciones simultáneas en la mano izquierda (1→2 y 2→1) para sostener un legato coral real en ambas manos."
+    ],
+    "notes": "Recurso esencial para Bach, corales y baladas sin embarrar el sonido con pedal. Deslizá el nuevo dedo suavemente desde el borde de la tecla mientras el dedo saliente se libera hacia la siguiente nota.",
+    "origin": "builtin",
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  }
+]

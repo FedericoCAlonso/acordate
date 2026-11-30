@@ -811,6 +811,30 @@
   gap: 10px;
 }
 
+/* Mini-callout de prueba auditiva en micro-técnicas */
+.audit-cue-callout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--md-sys-shape-lg);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 30%, var(--md-sys-color-outline-variant));
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 45%, var(--md-sys-color-surface-container-low));
+}
+
+.audit-cue-callout__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--md-sys-color-primary);
+}
+
+.audit-cue-callout__text {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+}
+
 /* Estado vacío con ilustración */
 .empty-state {
   display: flex;

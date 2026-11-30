@@ -1177,10 +1177,20 @@ export class AbcService {
                   (c.position === 'above' || c.position === 'below') &&
                   String(c.name || '').trim().toLowerCase() === 'x'
               );
+            const isHarmonicNote =
+              Array.isArray(elem.chord) &&
+              elem.chord.some(
+                (c) =>
+                  c &&
+                  (c.position === 'above' || c.position === 'below') &&
+                  /^(?:arm\.?(?:\s|$)|harm\.?(?:\s|$)|\+12\b)/i.test(String(c.name || '').trim())
+              );
 
             let articulation = 'normal';
             if (isGhostNote) {
               articulation = 'ghost';
+            } else if (isHarmonicNote) {
+              articulation = 'harmonic';
             } else if (decs.includes('staccato') || decs.includes('wedge')) {
               articulation = 'staccato';
             } else if (wasInSlur) {
@@ -1382,6 +1392,8 @@ export class AbcService {
     let activeTie = null;
     /** Marca pendiente de nota fantasma ("^x" / "_x") para el siguiente ataque. */
     let pendingGhost = false;
+    /** Marca pendiente de armónico ("^arm. ...", "^harm. ...", "^+12") para el siguiente ataque. */
+    let pendingHarmonic = false;
 
     const tokenRegex = /"([^"]+)"|(\|)|(z|x)(\d*\/?\d*)|(\^{1,2}|_{1,2}|=)?([A-Ga-g])([,']*)(\d*\/?\d*)(-)?/g;
     let match;
@@ -1390,22 +1402,28 @@ export class AbcService {
         const txt = match[1].trim();
         if (/^[\^_]x$/i.test(txt)) {
           pendingGhost = true;
+        } else if (/^[\^_](?:arm\.?(?:\s|$)|harm\.?(?:\s|$)|\+12\b)/i.test(txt)) {
+          pendingHarmonic = true;
         } else if (isAbcChordSymbol(txt)) {
           chords.push({ beat: currentBeat, durationBeats: beatsPerMeasure, symbol: txt, measureIndex });
         }
       } else if (match[2]) {
         barAcc = {};
         pendingGhost = false;
+        pendingHarmonic = false;
         if (currentBeat > 0) measureIndex += 1;
       } else if (match[3]) {
         activeTie = null;
         pendingGhost = false;
+        pendingHarmonic = false;
         const dur = unitBeats * this._parseAbcDurationFactor(match[4]);
         notes.push({ beat: currentBeat, durationBeats: dur, midis: [], soundNotes: [], isRest: true, measureIndex, svgElements: [] });
         currentBeat += dur;
       } else if (match[6]) {
         const isGhost = pendingGhost;
+        const isHarmonic = pendingHarmonic;
         pendingGhost = false;
+        pendingHarmonic = false;
         const pitchStr = `${match[5] || ''}${match[6]}${match[7] || ''}`;
         const writtenMidi = abcPitchToMidi(pitchStr, keyMap, barAcc);
         const soundingMidi = writtenMidi !== null ? writtenMidiToSoundingMidi(writtenMidi, policyTarget, 'real') : null;
@@ -1438,7 +1456,7 @@ export class AbcService {
             soundNotes: soundNote ? [soundNote] : [],
             isTiedContinuation: false,
             isRest: false,
-            articulation: isGhost ? 'ghost' : 'normal',
+            articulation: isGhost ? 'ghost' : isHarmonic ? 'harmonic' : 'normal',
             measureIndex,
             isBassVoice: isBassPiece,
             svgElements: []

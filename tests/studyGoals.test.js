@@ -283,3 +283,54 @@ test('Auditoría técnica v1.12.1 (Ola 1): %%staves (1 2), tresillos ABC 2.1, ej
   const ghostNotes = tl.notes.filter((n) => n.articulation === 'ghost');
   assert.ok(ghostNotes.length >= 6, `b-ola1-n2-muting-ghost debe detectar las notas fantasma "^x" (detectadas: ${ghostNotes.length})`);
 });
+
+test('Micro-técnicas v1.13.0: catálogo modular de 12 estudios, auditCue, escalera slap N3–N4–N5 y timbre cristalino de armónicos', async () => {
+  const { AbcService, validateAbcInstrumentRange, validateAbcMeasures } = await import('../src/services/AbcService.js');
+  const { AudioSynthService } = await import('../src/services/AudioSynthService.js');
+  const catalog = await loadBuiltinCatalog();
+
+  const microItems = catalog.filter((p) => p.tags.includes('micro-tecnica'));
+  assert.equal(microItems.length, 12, `Debe haber exactamente 12 micro-técnicas (hay ${microItems.length})`);
+
+  // Cobertura equilibrada: 3 por cada uno de los 4 instrumentos
+  for (const inst of ['guitarra', 'guitarra-clasica', 'bajo', 'piano']) {
+    const byInst = microItems.filter((p) => p.instruments.includes(inst));
+    assert.equal(byInst.length, 3, `${inst} debe tener 3 micro-técnicas (hay ${byInst.length})`);
+  }
+
+  for (const p of microItems) {
+    assert.equal(p.category, 'tecnica');
+    assert.ok(typeof p.auditCue === 'string' && p.auditCue.length > 20, `${p.id} debe incluir auditCue`);
+    assert.ok(p.technicalGoals.length >= 1, `${p.id} debe declarar technicalGoals explícitos`);
+    assert.ok(p.pathIds.length >= 1, `${p.id} debe declarar pathIds explícitos`);
+    assert.equal(validateAbcMeasures(p.abc).valid, true, `${p.id} debe sumar compases exactos`);
+    assert.equal(validateAbcInstrumentRange(p.abc, p.instruments[0], { tuning: p.tuning }).valid, true, `${p.id} debe respetar rango físico`);
+    // Round-trip de serialización preserva los campos nuevos
+    const serialized = p.toJSON();
+    assert.equal(serialized.auditCue, p.auditCue);
+    assert.deepEqual(serialized.technicalGoals, p.technicalGoals);
+    assert.deepEqual(serialized.pathIds, p.pathIds);
+  }
+
+  // Escalera completa de slap en bajo: N3 (octavas) → N4 (hammer-on) → N5 (ghosts) dentro de camino-funk
+  const bassList = catalog.filter((p) => p.instruments.includes('bajo'));
+  const funkBass = getStylePathsForInstrument('bajo', bassList).find((p) => p.id === 'camino-funk');
+  const funkIds = new Set(funkBass.practices.map((p) => p.id));
+  assert.ok(funkIds.has('b-ola-a-funk-slap-octavas'), 'Debe incluir slap N3');
+  assert.ok(funkIds.has('b-micro-n4-slap-hammer'), 'Debe incluir puente de slap N4');
+  assert.ok(funkIds.has('b-ola-a-funk-slap-ghosts'), 'Debe incluir slap N5');
+  assert.equal(catalog.find((p) => p.id === 'b-micro-n4-slap-hammer').level, 4);
+
+  // Detección de armónicos ("^arm. ...") en AbcService y despacho a _playHarmonicNote en AudioSynthService
+  const abcSvc = new AbcService();
+  const harmPr = catalog.find((p) => p.id === 'b-micro-n4-armonicos-nat-art');
+  const harmTl = abcSvc.extractTimeline(null, harmPr.abc, { instrument: 'bajo', isBass: true, timeSignature: '4/4' });
+  const harmNotes = harmTl.notes.filter((n) => n.articulation === 'harmonic');
+  assert.equal(harmNotes.length, 12, `b-micro-n4-armonicos-nat-art debe detectar 12 armónicos (detectados: ${harmNotes.length})`);
+
+  const synth = new AudioSynthService();
+  let harmonicCalls = 0;
+  synth._playHarmonicNote = () => { harmonicCalls += 1; };
+  synth._playPluckedNote({ currentTime: 0 }, 55, 0.1, 0.5, 'electric-bass', 0.8, { articulation: 'harmonic' });
+  assert.equal(harmonicCalls, 1, '_playPluckedNote debe despachar articulation="harmonic" a _playHarmonicNote');
+});

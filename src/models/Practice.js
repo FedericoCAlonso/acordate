@@ -128,6 +128,21 @@ export function validatePracticeSchema(data) {
     errors.push('Las etiquetas ("tags") deben ser una lista de textos.');
   }
 
+  if (data.auditCue !== undefined && data.auditCue !== null && typeof data.auditCue !== 'string') {
+    errors.push('La prueba auditiva ("auditCue") debe ser un texto.');
+  }
+
+  if (
+    data.technicalGoals !== undefined &&
+    (!Array.isArray(data.technicalGoals) || data.technicalGoals.some((g) => typeof g !== 'string'))
+  ) {
+    errors.push('Los objetivos técnicos ("technicalGoals") deben ser una lista de textos.');
+  }
+
+  if (data.pathIds !== undefined && (!Array.isArray(data.pathIds) || data.pathIds.some((p) => typeof p !== 'string'))) {
+    errors.push('Los caminos ("pathIds") deben ser una lista de textos.');
+  }
+
   if (typeof data.key !== 'string' || !data.key.trim()) {
     errors.push('La tonalidad ("key") es obligatoria (ej. "C", "F", "Am").');
   }
@@ -280,7 +295,12 @@ export class Practice {
       style: VALID_STYLES.includes(data.style) ? data.style : null,
       feeling: typeof data.feeling === 'string' && data.feeling.trim() ? data.feeling.trim() : null,
       tuning: typeof data.tuning === 'string' && data.tuning.trim() ? data.tuning.trim() : null,
-      harmonicAnalysis: Array.isArray(data.harmonicAnalysis) ? [...data.harmonicAnalysis] : []
+      harmonicAnalysis: Array.isArray(data.harmonicAnalysis) ? [...data.harmonicAnalysis] : [],
+      auditCue: typeof data.auditCue === 'string' && data.auditCue.trim() ? data.auditCue.trim() : null,
+      technicalGoals: Array.isArray(data.technicalGoals)
+        ? data.technicalGoals.map((g) => String(g).trim()).filter(Boolean)
+        : [],
+      pathIds: Array.isArray(data.pathIds) ? data.pathIds.map((p) => String(p).trim()).filter(Boolean) : []
     };
 
     const validation = validatePracticeSchema(normalized);
@@ -346,6 +366,12 @@ export class Practice {
     this.tuning = normalized.tuning;
     /** Capa opcional de análisis armónico por compás (grados romanos y cadencias para guitarra clásica). */
     this.harmonicAnalysis = normalized.harmonicAnalysis;
+    /** Prueba auditiva breve y concreta para que el estudiante verifique su ejecución al oído. */
+    this.auditCue = normalized.auditCue;
+    /** Lista explícita opcional de IDs de `TECHNICAL_GOALS` asignados a esta práctica. */
+    this.technicalGoals = normalized.technicalGoals;
+    /** Lista explícita opcional de IDs de `STYLE_PATHS` donde integra esta práctica. */
+    this.pathIds = normalized.pathIds;
   }
 
   /**
@@ -448,6 +474,9 @@ export class Practice {
     if (this.feeling) base.feeling = this.feeling;
     if (this.tuning) base.tuning = this.tuning;
     if (this.harmonicAnalysis.length > 0) base.harmonicAnalysis = [...this.harmonicAnalysis];
+    if (this.auditCue) base.auditCue = this.auditCue;
+    if (this.technicalGoals.length > 0) base.technicalGoals = [...this.technicalGoals];
+    if (this.pathIds.length > 0) base.pathIds = [...this.pathIds];
     return base;
   }
 }

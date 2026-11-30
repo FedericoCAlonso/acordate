@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v43 · App v1.12.2: auditoría integral de los 7 catálogos restantes — %%staves (1 2), digitaciones ABC 2.1, tresillos, voicings neo-soul, compás funk, galopa metal, alineación hard rock, G#7, Hanon n.º 2, anacrusa de Saints y comping unificado).
+ * Versión del caché estático de la PWA Acordate (v44 · App v1.13.0: catálogo modular de 12 micro-técnicas por instrumento, campo auditCue con callout de Prueba auditiva, technicalGoals/pathIds explícitos y timbre cristalino de armónicos en Web Audio).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v43';
+const CACHE_NAME = 'acordate-static-v44';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline
@@ -78,6 +78,7 @@ const PRECACHE_ASSETS = [
   './src/data/harmonyCatalog.json',
   './src/data/pianoCatalog.json',
   './src/data/techniqueCatalog.json',
+  './src/data/microTechniqueCatalog.json',
   './src/data/grooveCatalog.json',
   './src/data/rockCatalog.json',
   './src/data/repertoireJazz.json',
