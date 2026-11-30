@@ -4,18 +4,36 @@
     "version": 3,
     "type": "mixed",
     "title": "Mano derecha funk: péndulo en semicorcheas y chicks (E9)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "funk",
     "level": 2,
-    "tags": ["tecnica", "funk", "mano-derecha", "rasgueo", "muteo", "semicorcheas", "ola-a"],
+    "tags": [
+      "tecnica",
+      "funk",
+      "mano-derecha",
+      "rasgueo",
+      "muteo",
+      "semicorcheas",
+      "ola-a"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 108, "step": 4 },
+    "tempo": {
+      "start": 72,
+      "target": 108,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "E9", "bars": 4, "section": "A" }
+      {
+        "chord": "E9",
+        "bars": 4,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"E9\"!>![^Gdfb] \"^x\".B \"^x\".B \"^x\".B \"^x\".B \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B \"^x\".B |\n\"E9\"!>![^Gdfb] \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B \"^x\".B \"^x\".B \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B |\n\"E9\"!>![^Gdfb] \"^x\".B \"^x\".B \"^x\".B \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B \"^x\".B |\n\"E9\"!>![^Gdfb] \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B \"^x\".B \"^x\".B !>![^Gdfb] \"^x\".B \"^x\".B !>![^Gdfb]2 !>![^Gdfb]4 |]",
     "goals": [
@@ -31,23 +49,54 @@
     "version": 3,
     "type": "mixed",
     "title": "Tríadas agudas funk y síncopa (Am7 – D9 – Fmaj7 – E7♯9)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "ritmo",
     "style": "funk",
     "level": 3,
-    "tags": ["ritmo", "funk", "comping", "triadas", "semicorcheas", "sincopa", "mano-derecha", "ola-a"],
+    "tags": [
+      "ritmo",
+      "funk",
+      "comping",
+      "triadas",
+      "semicorcheas",
+      "sincopa",
+      "mano-derecha",
+      "ola-a"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 116, "step": 4 },
+    "tempo": {
+      "start": 84,
+      "target": 116,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "Am7", "bars": 1, "section": "A" },
-      { "chord": "D9", "bars": 1, "section": "A" },
-      { "chord": "Fmaj7", "bars": 1, "section": "A" },
-      { "chord": "E7#9", "bars": 1, "section": "A" }
+      {
+        "chord": "Am7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Fmaj7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E7#9",
+        "bars": 1,
+        "section": "A"
+      }
     ],
-    "abc": "X:1\nM:4/4\nL:1/16\nK:Am clef=treble-8\n\"Am7\".[cea]2 z2 \"^x\".e .[egc'] z .[cea]2 z2 \"^x\".e .[cea] z .[egc']2 |\n\"D9\".[c^fa]2 z2 \"^x\".e .[c^fa] z .[c^fa]2 z2 \"^x\".e .[dfa] z .[c^fa]2 |\n\"Fmaj7\".[cea]2 z2 \"^x\".e .[egc'] z .[cea]2 z2 \"^x\".e .[cea] z .[egc']2 |\n\"E7#9\".[^Gdg]2 z2 \"^x\".e .[^Gdg] z .[^Gdg]2 z2 \"^x\".e .[^Gdg]2 z |]",
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Am clef=treble-8\n\"Am7\".[cea]2 z2 \"^x\".e .[egc'] z .[cea]2 z2 \"^x\".e .[cea] z .[egc']2 |\n\"D9\".[c^fa]2 z2 \"^x\".e .[c^fa] z .[c^fa]2 z2 \"^x\".e .[dfa] z .[c^fa]2 |\n\"Fmaj7\".[cea]2 z2 \"^x\".e .[egc'] z .[cea]2 z2 \"^x\".e .[cea] z .[egc']2 |\n\"E7#9\".[^Gdg]2 z2 \"^x\".e .[^Gdg] z .[^Gdg]2 z2 \"^x\".e .[^Gdg]2 z2 |]",
     "goals": [
       "Tocar inversiones limpias en las cuerdas agudas (3–2–1 y 4–3–2) dejando espacio libre al bajo y al bombo.",
       "Articular las síncopas staccato manteniendo la muñeca derecha en pulso constante de semicorcheas."
@@ -61,19 +110,42 @@
     "version": 3,
     "type": "mixed",
     "title": "Riff funk en una nota: semicorcheas con muteo (Re dórico)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "funk",
     "level": 4,
-    "tags": ["tecnica", "funk", "dorico", "pua-alterna", "muteo", "semicorcheas", "groove", "ola-a"],
+    "tags": [
+      "tecnica",
+      "funk",
+      "dorico",
+      "pua-alterna",
+      "muteo",
+      "semicorcheas",
+      "groove",
+      "ola-a"
+    ],
     "key": "Dm",
     "timeSignature": "4/4",
-    "tempo": { "start": 80, "target": 112, "step": 4 },
+    "tempo": {
+      "start": 80,
+      "target": 112,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "Dm7", "bars": 2, "section": "A" },
-      { "chord": "G9", "bars": 2, "section": "A" }
+      {
+        "chord": "Dm7",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G9",
+        "bars": 2,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Dm clef=treble-8\n\"Dm7\".d2 \"^x\".d (c d) .f2 \"^x\".d .a2 .g .f .d2 z2 |\n\"Dm7\".d2 \"^x\".d (c d) .[Fc]2 \"^x\".d .f2 .g .a .d2 z2 |\n\"G9\".=B2 \"^x\".B (A =B) .d2 \"^x\".B .f2 .g .f .d2 z2 |\n\"G9\".=B2 \"^x\".B (A =B) .[=Bf]2 \"^x\".B .d2 .c .A .d2 z2 |]",
     "goals": [
@@ -89,21 +161,51 @@
     "version": 3,
     "type": "mixed",
     "title": "Adornos Soul / R&B: dobles paradas y ligados sobre tríadas",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "soul",
     "level": 2,
-    "tags": ["tecnica", "soul", "dobles-paradas", "ligados", "hammer-on", "mano-izquierda", "ola-a"],
+    "tags": [
+      "tecnica",
+      "soul",
+      "dobles-paradas",
+      "ligados",
+      "hammer-on",
+      "mano-izquierda",
+      "ola-a"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 64, "target": 92, "step": 4 },
+    "tempo": {
+      "start": 64,
+      "target": 92,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "Am", "bars": 1, "section": "A" },
-      { "chord": "F", "bars": 1, "section": "A" },
-      { "chord": "G", "bars": 1, "section": "A" }
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=treble-8\n\"C\"[EGc]2 ([EG] [FA]) [EG]2 (c/d/ c) | \"Am\"[EAc]2 ([Ac] [Bd]) [Ac]2 (A G) |\n\"F\"[FAc]2 ([Ac] [Bd]) [Ac]2 (f/g/ f) | \"G\"[GBd]2 ([Bd] [ce]) [Bd]2 (d B) |]",
     "goals": [
@@ -119,26 +221,76 @@
     "version": 3,
     "type": "mixed",
     "title": "Balada Soul en 6/8: arpegios y respuestas en terceras (G)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "ritmo",
     "style": "soul",
     "level": 3,
-    "tags": ["ritmo", "soul", "6/8", "arpegio", "terceras", "acompanamiento", "ola-a"],
+    "tags": [
+      "ritmo",
+      "soul",
+      "6/8",
+      "arpegio",
+      "terceras",
+      "acompanamiento",
+      "ola-a"
+    ],
     "key": "G",
     "timeSignature": "6/8",
-    "tempo": { "start": 54, "target": 76, "step": 4 },
+    "tempo": {
+      "start": 54,
+      "target": 76,
+      "step": 4
+    },
     "feeling": "waltz",
     "comping": "arpegio-asc",
     "progression": [
-      { "chord": "G", "bars": 1, "section": "A" },
-      { "chord": "Bm7", "bars": 1, "section": "A" },
-      { "chord": "Cmaj7", "bars": 1, "section": "A" },
-      { "chord": "D7sus4", "bars": 0.5, "section": "A" },
-      { "chord": "D7", "bars": 0.5, "section": "A" },
-      { "chord": "Em7", "bars": 1, "section": "B" },
-      { "chord": "Cmaj7", "bars": 1, "section": "B" },
-      { "chord": "Am7", "bars": 1, "section": "B" },
-      { "chord": "D7sus4", "bars": 1, "section": "B" }
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Bm7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Cmaj7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D7sus4",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "D7",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Em7",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "Cmaj7",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "Am7",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "D7sus4",
+        "bars": 1,
+        "section": "B"
+      }
     ],
     "abc": "X:1\nM:6/8\nL:1/8\nK:G clef=treble-8\n\"G\"G, B, D G B d | \"Bm7\"B, F A [Bd]2 [Ac] | \"Cmaj7\"C G B e d B | \"D7sus4\"D G c \"D7\"[FA]2 [DF] |\n\"Em7\"E, B, D G B d | \"Cmaj7\"C G B [ce]2 [Bd] | \"Am7\"A, E G c B A | \"D7sus4\"D G c d3 |]",
     "goals": [
@@ -154,25 +306,72 @@
     "version": 3,
     "type": "harmony",
     "title": "Voicings Neo-Soul: enlaces m9, m11, maj9 y 13 (Mib mayor)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "conduccion-de-voces",
     "style": "neosoul",
     "level": 4,
-    "tags": ["armonia", "neosoul", "voicings", "m9", "maj9", "13", "conduccion-de-voces", "ola-a"],
+    "tags": [
+      "armonia",
+      "neosoul",
+      "voicings",
+      "m9",
+      "maj9",
+      "13",
+      "conduccion-de-voces",
+      "ola-a"
+    ],
     "key": "Eb",
     "timeSignature": "4/4",
-    "tempo": { "start": 62, "target": 88, "step": 4 },
+    "tempo": {
+      "start": 62,
+      "target": 88,
+      "step": 4
+    },
     "feeling": "ballad",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "Fm9", "bars": 1, "section": "A" },
-      { "chord": "Bb13", "bars": 1, "section": "A" },
-      { "chord": "Ebmaj9", "bars": 1, "section": "A" },
-      { "chord": "Cm9", "bars": 1, "section": "A" },
-      { "chord": "Fm11", "bars": 1, "section": "B" },
-      { "chord": "Bb7#9", "bars": 1, "section": "B" },
-      { "chord": "Ebmaj9", "bars": 1, "section": "B" },
-      { "chord": "C7#9", "bars": 1, "section": "B" }
+      {
+        "chord": "Fm9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Bb13",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Ebmaj9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Cm9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Fm11",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "Bb7#9",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "Ebmaj9",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "C7#9",
+        "bars": 1,
+        "section": "B"
+      }
     ],
     "abc": null,
     "goals": [
@@ -188,23 +387,54 @@
     "version": 3,
     "type": "mixed",
     "title": "Fills Neo-Soul: voicings m9/maj9, slides y ligados (Fa mayor)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "neosoul",
     "level": 5,
-    "tags": ["tecnica", "neosoul", "m9", "maj9", "ligados", "dobles-paradas", "mano-izquierda", "ola-a"],
+    "tags": [
+      "tecnica",
+      "neosoul",
+      "m9",
+      "maj9",
+      "ligados",
+      "dobles-paradas",
+      "mano-izquierda",
+      "ola-a"
+    ],
     "key": "F",
     "timeSignature": "4/4",
-    "tempo": { "start": 64, "target": 90, "step": 4 },
+    "tempo": {
+      "start": 64,
+      "target": 90,
+      "step": 4
+    },
     "feeling": "ballad",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "Gm9", "bars": 1, "section": "A" },
-      { "chord": "C13", "bars": 1, "section": "A" },
-      { "chord": "Fmaj9", "bars": 1, "section": "A" },
-      { "chord": "Dm9", "bars": 1, "section": "A" }
+      {
+        "chord": "Gm9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C13",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Fmaj9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Dm9",
+        "bars": 1,
+        "section": "A"
+      }
     ],
-    "abc": "X:1\nM:4/4\nL:1/16\nK:F clef=treble-8\n\"Gm9\"[G,FAdf]4 z2 (f g) (a g) f d (c d) f2 |\n\"C13\"[CEBda]4 z2 (d e) (g e) d c (A c) d2 |\n\"Fmaj9\"[FAceg]4 z2 (g a) (c' a) g f (d f) g2 |\n\"Dm9\"[DFceg]4 z2 (e f) (a g) f d (c A) G2 |]",
+    "abc": "X:1\nM:4/4\nL:1/16\nK:F clef=treble-8\n\"Gm9\"[G,FBa]4 z2 (f g) (a g) f d (c d) f2 |\n\"C13\"[CEBa]4 z2 (d e) (g e) d c (A c) d2 |\n\"Fmaj9\"[FAeg]4 z2 (g a) (c' a) g f (d f) g2 |\n\"Dm9\"[DFce]4 z2 (e f) (a g) f d (c A) G2 |]",
     "goals": [
       "Hacer sonar con claridad cada nota del voicing extendido antes de lanzar el adorno melódico ligado.",
       "Mantener el toque relajado y ligeramente atrasado (laid-back) en las semicorcheas."
@@ -218,18 +448,37 @@
     "version": 3,
     "type": "mixed",
     "title": "Funk en «el Uno»: raíces, octavas y síncopa (Em7)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "ritmo",
     "style": "funk",
     "level": 2,
-    "tags": ["ritmo", "bajo", "funk", "groove", "semicorcheas", "sincopa", "muting", "ola-a"],
+    "tags": [
+      "ritmo",
+      "bajo",
+      "funk",
+      "groove",
+      "semicorcheas",
+      "sincopa",
+      "muting",
+      "ola-a"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 112, "step": 4 },
+    "tempo": {
+      "start": 76,
+      "target": 112,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "Em7", "bars": 4, "section": "A" }
+      {
+        "chord": "Em7",
+        "bars": 4,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=bass\n\"Em7\"!>!E,,2 z2 .E,2 z2 E,,2 z D, E,2 z2 |\n\"Em7\"!>!E,,2 z2 .E,2 z D, E,2 G,2 .E,2 z2 |\n\"Em7\"!>!E,,2 z2 .E,2 z2 E,,2 z G,, B,,2 D,2 |\n\"Em7\"!>!E,,2 z D, .E,2 z2 G,2 E, D, B,,2 z2 |]",
     "goals": [
@@ -245,19 +494,43 @@
     "version": 3,
     "type": "mixed",
     "title": "Semicorcheas funk con ghost notes (estilo Tower of Power)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "tecnica",
     "style": "funk",
     "level": 3,
-    "tags": ["tecnica", "bajo", "funk", "muting", "ghost-notes", "semicorcheas", "mano-derecha", "mano-izquierda", "ola-a"],
+    "tags": [
+      "tecnica",
+      "bajo",
+      "funk",
+      "muting",
+      "ghost-notes",
+      "semicorcheas",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-a"
+    ],
     "key": "Dm",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 108, "step": 4 },
+    "tempo": {
+      "start": 72,
+      "target": 108,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "Dm7", "bars": 2, "section": "A" },
-      { "chord": "G9", "bars": 2, "section": "A" }
+      {
+        "chord": "Dm7",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G9",
+        "bars": 2,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Dm clef=bass\n\"Dm7\".D, \"^x\".D, .D, \"^x\".D, .F, \"^x\".D, .G, .A, \"^x\".D, .C, .D, \"^x\".D, .F, .D, \"^x\".D, .C, |\n\"Dm7\".D, \"^x\".D, .D, \"^x\".D, .A, \"^x\".D, .G, .F, \"^x\".D, .D, .C, \"^x\".D, .A,, .C, \"^x\".D, .D, |\n\"G9\".G,, \"^x\".G,, .G,, \"^x\".G,, .=B,, \"^x\".G,, .D, .F, \"^x\".G,, .G, .F, \"^x\".G,, .D, .=B,, \"^x\".G,, .A,, |\n\"G9\".G,, \"^x\".G,, .G,, \"^x\".G,, .D, \"^x\".G,, .F, .G, \"^x\".G,, .F, .D, \"^x\".G,, .C, .A,, \"^x\".G,, .C, |]",
     "goals": [
@@ -273,19 +546,41 @@
     "version": 3,
     "type": "mixed",
     "title": "Slap & Pop inicial: pulgar (T) y tirón (P) en octavas",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "tecnica",
     "style": "funk",
     "level": 3,
-    "tags": ["tecnica", "bajo", "funk", "slap", "mano-derecha", "groove", "ola-a"],
+    "tags": [
+      "tecnica",
+      "bajo",
+      "funk",
+      "slap",
+      "mano-derecha",
+      "groove",
+      "ola-a"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 68, "target": 104, "step": 4 },
+    "tempo": {
+      "start": 68,
+      "target": 104,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "E7", "bars": 2, "section": "A" },
-      { "chord": "A7", "bars": 2, "section": "A" }
+      {
+        "chord": "E7",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "A7",
+        "bars": 2,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=bass\n\"E7\"\"^T\"E,, \"^P\"E, \"^T\"E,, \"^P\"E, \"^T\"E,, (\"^T\"D, \"^P\"E,) \"^T\"E,, |\n\"E7\"\"^T\"E,, \"^P\"E, \"^T\"G,, \"^P\"G, \"^T\"A,, \"^P\"A, \"^T\"B,, \"^P\"B, |\n\"A7\"\"^T\"A,, \"^P\"A, \"^T\"A,, \"^P\"A, \"^T\"A,, (\"^T\"G, \"^P\"A,) \"^T\"A,, |\n\"A7\"\"^T\"A,, \"^P\"A, \"^T\"G,, \"^P\"G, \"^T\"E,, \"^P\"E, \"^T\"E,,2 |]",
     "goals": [
@@ -301,21 +596,53 @@
     "version": 3,
     "type": "mixed",
     "title": "Slap avanzado: dead notes percusivas y síncopa en Em",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "tecnica",
     "style": "funk",
     "level": 5,
-    "tags": ["tecnica", "bajo", "funk", "slap", "ghost-notes", "semicorcheas", "mano-derecha", "mano-izquierda", "ola-a"],
+    "tags": [
+      "tecnica",
+      "bajo",
+      "funk",
+      "slap",
+      "ghost-notes",
+      "semicorcheas",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-a"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 74, "target": 110, "step": 4 },
+    "tempo": {
+      "start": 74,
+      "target": 110,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "Em7", "bars": 2, "section": "A" },
-      { "chord": "A9", "bars": 1, "section": "A" },
-      { "chord": "C9", "bars": 0.5, "section": "A" },
-      { "chord": "B7#9", "bars": 0.5, "section": "A" }
+      {
+        "chord": "Em7",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "A9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C9",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "B7#9",
+        "bars": 0.5,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=bass\n\"Em7\"\"^T\"E,,2 \"^T\"\"^x\"E,, \"^P\"E, \"^T\"\"^x\"E,, \"^P\"\"^x\"E, \"^T\"E,, \"^P\"E, \"^T\"\"^x\"E,, \"^T\"G,, (\"^T\"A,, B,,) \"^P\"E, \"^T\"\"^x\"E,, \"^P\"D,2 |\n\"Em7\"\"^T\"E,,2 \"^T\"\"^x\"E,, \"^P\"E, \"^T\"\"^x\"E,, \"^P\"\"^x\"E, \"^T\"D, \"^P\"G, \"^T\"\"^x\"E,, \"^T\"B,, \"^P\"A, \"^T\"\"^x\"E,, \"^P\"G, \"^T\"E,,2 z |\n\"A9\"\"^T\"A,,2 \"^T\"\"^x\"A,, \"^P\"A, \"^T\"\"^x\"A,, \"^P\"\"^x\"A, \"^T\"A,, \"^P\"G, \"^T\"\"^x\"A,, \"^T\"^C, \"^P\"E, \"^T\"\"^x\"A,, \"^P\"G, \"^T\"A,,2 z |\n\"C9\"\"^T\"C,2 \"^T\"\"^x\"C, \"^P\"G, \"^T\"C, \"^P\"B, z2 \"B7#9\"\"^T\"B,,2 \"^T\"\"^x\"B,, \"^P\"A, \"^T\"B,, \"^P\"A, \"^T\"B,,2 |]",
     "goals": [
@@ -331,21 +658,51 @@
     "version": 3,
     "type": "mixed",
     "title": "Línea Soul clásica (estilo James Jamerson en C – Am – F – G)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "ritmo",
     "style": "soul",
     "level": 2,
-    "tags": ["ritmo", "bajo", "soul", "motown", "sincopa", "groove", "ola-a"],
+    "tags": [
+      "ritmo",
+      "bajo",
+      "soul",
+      "motown",
+      "sincopa",
+      "groove",
+      "ola-a"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 108, "step": 4 },
+    "tempo": {
+      "start": 76,
+      "target": 108,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "rasgueo-balada",
     "progression": [
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "Am7", "bars": 1, "section": "A" },
-      { "chord": "Fmaj7", "bars": 1, "section": "A" },
-      { "chord": "G7", "bars": 1, "section": "A" }
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Am7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Fmaj7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G7",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=bass\n\"C\"C,3 G,, A,, C, D, E, | \"Am7\"A,,3 E,, G,, A,, C, E, |\n\"Fmaj7\"F,,3 C, D, F, A, G, | \"G7\"G,,3 B,, D, F, E, D, |]",
     "goals": [
@@ -361,21 +718,52 @@
     "version": 3,
     "type": "mixed",
     "title": "Pocket Neo-Soul atrasado: espacio y ligados (Gm9 – C13 – Fmaj9)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "ritmo",
     "style": "neosoul",
     "level": 3,
-    "tags": ["ritmo", "bajo", "neosoul", "soul", "pocket", "groove", "ligados", "ola-a"],
+    "tags": [
+      "ritmo",
+      "bajo",
+      "neosoul",
+      "soul",
+      "pocket",
+      "groove",
+      "ligados",
+      "ola-a"
+    ],
     "key": "F",
     "timeSignature": "4/4",
-    "tempo": { "start": 62, "target": 86, "step": 4 },
+    "tempo": {
+      "start": 62,
+      "target": 86,
+      "step": 4
+    },
     "feeling": "ballad",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "Gm9", "bars": 1, "section": "A" },
-      { "chord": "C13", "bars": 1, "section": "A" },
-      { "chord": "Fmaj9", "bars": 1, "section": "A" },
-      { "chord": "Dm9", "bars": 1, "section": "A" }
+      {
+        "chord": "Gm9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C13",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Fmaj9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Dm9",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:F clef=bass\n\"Gm9\"G,,4 z4 z2 (F,, G,,) B,,2 (C, D,) | \"C13\"C,4 z4 z2 (B,, A,,) G,,2 (E,, G,,) |\n\"Fmaj9\"F,,4 z4 z2 (C, D,) F,2 (E, C,) | \"Dm9\"D,4 z4 z2 (C, A,,) G,,2 F,,2 |]",
     "goals": [
@@ -391,21 +779,52 @@
     "version": 3,
     "type": "mixed",
     "title": "Acordes y fills Neo-Soul en bajo: shells y décimas (Mib mayor)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "conduccion-de-voces",
     "style": "neosoul",
     "level": 4,
-    "tags": ["armonia", "bajo", "neosoul", "soul", "voicings", "decimas", "conduccion-de-voces", "ola-a"],
+    "tags": [
+      "armonia",
+      "bajo",
+      "neosoul",
+      "soul",
+      "voicings",
+      "decimas",
+      "conduccion-de-voces",
+      "ola-a"
+    ],
     "key": "Eb",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 84, "step": 4 },
+    "tempo": {
+      "start": 60,
+      "target": 84,
+      "step": 4
+    },
     "feeling": "ballad",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "Fm9", "bars": 1, "section": "A" },
-      { "chord": "Bb13", "bars": 1, "section": "A" },
-      { "chord": "Ebmaj9", "bars": 1, "section": "A" },
-      { "chord": "Cm9", "bars": 1, "section": "A" }
+      {
+        "chord": "Fm9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Bb13",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Ebmaj9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Cm9",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Eb clef=bass\n\"Fm9\"[F,,E,A,]4 (C B,) A, G, | \"Bb13\"[B,,A,D]4 (C B,) A, F, |\n\"Ebmaj9\"[E,DG]4 (F E) D B, | \"Cm9\"[C,B,E]4 (D C) B, G, |]",
     "goals": [
@@ -421,19 +840,41 @@
     "version": 3,
     "type": "mixed",
     "title": "Comping Funk tipo Clavinet: staccato en semicorcheas (Em7 – A9)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "ritmo",
     "style": "funk",
     "level": 2,
-    "tags": ["ritmo", "piano", "funk", "semicorcheas", "sincopa", "articulacion", "ola-a"],
+    "tags": [
+      "ritmo",
+      "piano",
+      "funk",
+      "semicorcheas",
+      "sincopa",
+      "articulacion",
+      "ola-a"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 74, "target": 108, "step": 4 },
+    "tempo": {
+      "start": 74,
+      "target": 108,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "Em7", "bars": 2, "section": "A" },
-      { "chord": "A9", "bars": 2, "section": "A" }
+      {
+        "chord": "Em7",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "A9",
+        "bars": 2,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Em\n%%staves {1 2}\nV:1 clef=treble\n\"Em7\"\"^1\".[GBde]2 z2 z .[GBde] z2 z2 .[GBde]2 z .[GBde] z2 |\n\"Em7\".[GBde]2 z .[GBde] z4 z2 .[GBde]2 .[GBde]2 z2 |\n\"A9\"\"^1\".[G^ce]2 z2 z .[G^ce] z2 z2 .[G^ce]2 z .[G^ce] z2 |\n\"A9\".[G^ce]2 z .[G^ce] z4 z2 .[G^ce]2 .[G^ce]2 z2 |]\nV:2 clef=bass\n\"_5\"E,,2 z2 \"_1\"E,2 z D, E,2 z2 \"_3\"G,,2 \"_2\"B,,2 |\n\"_5\"E,,2 z2 \"_1\"E,2 z2 \"_3\"G,,2 \"_2\"B,,2 \"_1\"D,2 z2 |\n\"_5\"A,,2 z2 \"_1\"A,2 z G, A,2 z2 \"_3\"^C,2 \"_2\"E,2 |\n\"_5\"A,,2 z2 \"_1\"A,2 z2 \"_2\"G,2 \"_3\"E,2 \"_4\"D,2 z2 |]",
     "goals": [
@@ -449,19 +890,42 @@
     "version": 3,
     "type": "mixed",
     "title": "Groove Funk en Re dórico: independencia y voicings Dm9 – G13",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "tecnica",
     "style": "funk",
     "level": 3,
-    "tags": ["tecnica", "piano", "funk", "dorico", "independencia", "rootless", "mano-izquierda", "ola-a"],
+    "tags": [
+      "tecnica",
+      "piano",
+      "funk",
+      "dorico",
+      "independencia",
+      "rootless",
+      "mano-izquierda",
+      "ola-a"
+    ],
     "key": "Dm",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 110, "step": 4 },
+    "tempo": {
+      "start": 76,
+      "target": 110,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "Dm9", "bars": 2, "section": "A" },
-      { "chord": "G13", "bars": 2, "section": "A" }
+      {
+        "chord": "Dm9",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G13",
+        "bars": 2,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Dm\n%%staves {1 2}\nV:1 clef=treble\n\"Dm9\"z \"^1\"[FAce] z2 z [FAce] .[FAce] z | \"Dm9\"z2 [FAce]2 z [FAce] z2 |\n\"G13\"z \"^1\"[FA=Be] z2 z [FA=Be] .[FA=Be] z | \"G13\"z2 [FA=Be]2 z [FA=Be] z2 |]\nV:2 clef=bass\n\"_5\"D,2 z \"_3\"F, \"_2\"G, \"_1\"A, z \"_3\"F, | \"_5\"D,2 z \"_4\"C, \"_5\"D, \"_3\"F, \"_1\"A,2 |\n\"_5\"G,,2 z \"_3\"=B,, \"_2\"D, \"_1\"F, z \"_2\"D, | \"_5\"G,,2 z \"_4\"A,, \"_3\"=B,, \"_2\"D, \"_1\"F,2 |]",
     "goals": [
@@ -477,20 +941,47 @@
     "version": 3,
     "type": "mixed",
     "title": "Funk-Fusion en Rhodes: voicings rootless 9 y 13 (C9 – F13 – G13)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "acompanamiento",
     "style": "funk",
     "level": 4,
-    "tags": ["armonia", "piano", "funk", "rootless", "13", "9", "acompanamiento", "ola-a"],
+    "tags": [
+      "armonia",
+      "piano",
+      "funk",
+      "rootless",
+      "13",
+      "9",
+      "acompanamiento",
+      "ola-a"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 80, "target": 114, "step": 4 },
+    "tempo": {
+      "start": 80,
+      "target": 114,
+      "step": 4
+    },
     "feeling": "straight",
     "comping": "funk-16",
     "progression": [
-      { "chord": "C9", "bars": 2, "section": "A" },
-      { "chord": "F13", "bars": 1, "section": "A" },
-      { "chord": "G13", "bars": 1, "section": "A" }
+      {
+        "chord": "C9",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "F13",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G13",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C9\"\"^1\"[EG_Bd]2 z [EG_Bd] z2 .[EG_Bd] z | \"C9\"z [EG_Bd] z2 .[EG_Bd]2 z2 |\n\"F13\"\"^1\"[_EGAd]2 z [_EGAd] z2 .[_EGAd] z | \"G13\"\"^1\"[FABe]2 z [FABe] z2 .[FABe] z |]\nV:2 clef=bass\n\"_5\"C,2 z \"_3\"E, \"_2\"G,2 \"_1\"_B,2 | \"_5\"C,2 z \"_2\"G, \"_3\"E,2 \"_4\"D,2 |\n\"_5\"F,,2 z \"_3\"A,, \"_2\"C,2 \"_1\"_E,2 | \"_5\"G,,2 z \"_3\"B,, \"_2\"D,2 \"_1\"F,2 |]",
     "goals": [
@@ -506,22 +997,56 @@
     "version": 3,
     "type": "mixed",
     "title": "Soul & Gospel: apoyaturas de 3.ª menor→mayor (C – F/C – G7sus4)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "tecnica",
     "style": "soul",
     "level": 2,
-    "tags": ["tecnica", "piano", "soul", "gospel", "articulacion", "mano-derecha", "ola-a"],
+    "tags": [
+      "tecnica",
+      "piano",
+      "soul",
+      "gospel",
+      "articulacion",
+      "mano-derecha",
+      "ola-a"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 64, "target": 92, "step": 4 },
+    "tempo": {
+      "start": 64,
+      "target": 92,
+      "step": 4
+    },
     "feeling": "ballad",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "F/C", "bars": 1, "section": "A" },
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "G7sus4", "bars": 0.5, "section": "A" },
-      { "chord": "G7", "bars": 0.5, "section": "A" }
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F/C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G7sus4",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "G7",
+        "bars": 0.5,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C\"\"^1\"[CG]4 (_E \"^3\"E3) [CG]4 \"^5\"c4 | \"F/C\"\"^1\"[CA]4 (_A \"^3\"A3) [CF]4 \"^5\"c4 |\n\"C\"\"^1\"[CG]4 (_E \"^3\"E3) [EG]4 \"^5\"c4 | \"G7sus4\"[DFG]4 [CFA]4 \"G7\"[DFB]8 |]\nV:2 clef=bass\n\"_5\"C,8 \"_1\"G,8 | \"_5\"C,8 \"_2\"F,8 |\n\"_5\"C,8 \"_3\"E,8 | \"_5\"G,,8 \"_1\"G,8 |]",
     "goals": [
@@ -537,21 +1062,51 @@
     "version": 3,
     "type": "mixed",
     "title": "Balada Soul en 6/8: arpegio cálido y conducción en Mib mayor",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "acompanamiento",
     "style": "soul",
     "level": 3,
-    "tags": ["acompanamiento", "piano", "soul", "6/8", "pedal", "voicings-abiertos", "ola-a"],
+    "tags": [
+      "acompanamiento",
+      "piano",
+      "soul",
+      "6/8",
+      "pedal",
+      "voicings-abiertos",
+      "ola-a"
+    ],
     "key": "Eb",
     "timeSignature": "6/8",
-    "tempo": { "start": 54, "target": 76, "step": 4 },
+    "tempo": {
+      "start": 54,
+      "target": 76,
+      "step": 4
+    },
     "feeling": "waltz",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "Eb", "bars": 1, "section": "A" },
-      { "chord": "Gm7", "bars": 1, "section": "A" },
-      { "chord": "Abmaj7", "bars": 1, "section": "A" },
-      { "chord": "Bb7sus4", "bars": 1, "section": "A" }
+      {
+        "chord": "Eb",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Gm7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Abmaj7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Bb7sus4",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:6/8\nL:1/8\nK:Eb\n%%staves {1 2}\nV:1 clef=treble\n\"Eb\"\"^1\"E \"^2\"G \"^4\"B \"^5\"e \"^4\"B \"^2\"G | \"Gm7\"\"^1\"F \"^2\"G \"^3\"B \"^5\"d \"^3\"B \"^2\"G |\n\"Abmaj7\"\"^1\"G \"^2\"A \"^3\"c \"^5\"e \"^3\"c \"^2\"A | \"Bb7sus4\"\"^1\"A \"^2\"B \"^4\"e \"^5\"f \"^4\"e \"^2\"B |]\nV:2 clef=bass\n\"_5\"E,,2 \"_1\"B,, \"_1\"E,3 | \"_5\"G,,2 \"_2\"D, \"_1\"G,3 |\n\"_5\"A,,2 \"_2\"E, \"_1\"A,3 | \"_5\"B,,2 \"_2\"F, \"_1\"B,3 |]",
     "goals": [
@@ -567,21 +1122,54 @@
     "version": 3,
     "type": "mixed",
     "title": "Voicings Neo-Soul en Rhodes: clusters 9–3 y enlace Fm9 – Bb13 – Ebmaj9 – Cm11",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "conduccion-de-voces",
     "style": "neosoul",
     "level": 4,
-    "tags": ["armonia", "piano", "neosoul", "soul", "rootless", "m9", "maj9", "m11", "conduccion-de-voces", "ola-a"],
+    "tags": [
+      "armonia",
+      "piano",
+      "neosoul",
+      "soul",
+      "rootless",
+      "m9",
+      "maj9",
+      "m11",
+      "conduccion-de-voces",
+      "ola-a"
+    ],
     "key": "Eb",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 84, "step": 4 },
+    "tempo": {
+      "start": 60,
+      "target": 84,
+      "step": 4
+    },
     "feeling": "ballad",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "Fm9", "bars": 1, "section": "A" },
-      { "chord": "Bb13", "bars": 1, "section": "A" },
-      { "chord": "Ebmaj9", "bars": 1, "section": "A" },
-      { "chord": "Cm11", "bars": 1, "section": "A" }
+      {
+        "chord": "Fm9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Bb13",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Ebmaj9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Cm11",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/4\nK:Eb\n%%staves {1 2}\nV:1 clef=treble\n\"Fm9\"\"^1\"[GAce]3 \"^5\"f | \"Bb13\"\"^1\"[GAc=d]3 \"^5\"e |\n\"Ebmaj9\"\"^1\"[FGBd]3 \"^5\"e | \"Cm11\"\"^1\"[FGBd]4 |]\nV:2 clef=bass\n\"_5\"F,,2 \"_1\"C,2 | \"_5\"B,,2 \"_1\"F,2 |\n\"_5\"E,,2 \"_1\"B,,2 | \"_5\"C,,2 \"_1\"G,,2 |]",
     "goals": [
@@ -597,25 +1185,73 @@
     "version": 3,
     "type": "mixed",
     "title": "Neo-Soul avanzado: planing cromático m9 y cadencia en Reb mayor",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "conduccion-de-voces",
     "style": "neosoul",
     "level": 5,
-    "tags": ["armonia", "piano", "neosoul", "m9", "maj9", "rootless", "conduccion-de-voces", "teclas-negras", "ola-a"],
+    "tags": [
+      "armonia",
+      "piano",
+      "neosoul",
+      "m9",
+      "maj9",
+      "rootless",
+      "conduccion-de-voces",
+      "teclas-negras",
+      "ola-a"
+    ],
     "key": "Db",
     "timeSignature": "4/4",
-    "tempo": { "start": 64, "target": 88, "step": 4 },
+    "tempo": {
+      "start": 64,
+      "target": 88,
+      "step": 4
+    },
     "feeling": "ballad",
     "comping": "balada-lenta",
     "progression": [
-      { "chord": "Ebm9", "bars": 0.5, "section": "A" },
-      { "chord": "Dm9", "bars": 0.5, "section": "A" },
-      { "chord": "Dbmaj9", "bars": 1, "section": "A" },
-      { "chord": "Bbm9", "bars": 0.5, "section": "A" },
-      { "chord": "Am9", "bars": 0.5, "section": "A" },
-      { "chord": "Abm9", "bars": 0.5, "section": "A" },
-      { "chord": "Db13", "bars": 0.5, "section": "A" },
-      { "chord": "Gbmaj9", "bars": 1, "section": "A" }
+      {
+        "chord": "Ebm9",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Dm9",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Dbmaj9",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Bbm9",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Am9",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Abm9",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Db13",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Gbmaj9",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/4\nK:Db\n%%staves {1 2}\nV:1 clef=treble\n\"Ebm9\"\"^1\"[FGBd]2 \"Dm9\"[=E=F=A=c]2 | \"Dbmaj9\"[EFAc]4 |\n\"Bbm9\"\"^1\"[CDFA]2 \"Am9\"[=B,=C=E=G]2 | \"Abm9\"[B,=B,EG]2 \"Db13\"[B,=B,EF]2 | \"Gbmaj9\"[A,B,DF]4 |]\nV:2 clef=bass\n\"_5\"E,,2 \"_5\"=D,,2 | \"_5\"D,,2 \"_1\"A,,2 |\n\"_5\"B,,,2 \"_5\"=A,,,2 | \"_5\"A,,,2 \"_1\"D,,2 | \"_5\"G,,,2 \"_1\"D,,2 |]",
     "goals": [

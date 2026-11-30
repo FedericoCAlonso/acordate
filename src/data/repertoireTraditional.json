@@ -34,11 +34,7 @@
       "guitarra": "Cantá la melodía pentatónica mayor en 3/4 con ligados expresivos mientras escuchás la base de vals I–IV–V.",
       "guitarra-clasica": "Cuidá el fraseo ligado en 3/4 y la acentuación natural en el primer tiempo de cada compás."
     },
-    "comping": {
-      "pattern": "vals",
-      "beatsPerBar": 3,
-      "feeling": "waltz"
-    },
+    "comping": "vals",
     "progression": [
       {
         "chord": "G",
@@ -133,11 +129,7 @@
     "focus": {
       "guitarra": "Mantené las notas largas ligadas entre compases sin perder el pulso firme en 4/4."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "C",
@@ -185,8 +177,8 @@
         "section": "B"
       }
     ],
-    "abc": "X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\nz C E F | \"C\"G4- | \"C\"G C E F | \"C\"G4- | \"C\"G C E F | \"C\"G2 E2 | \"C\"C2 E2 | \"G7\"D4- | \"G7\"D z E D |\n\"C\"C3 E | \"C7\"G2 G F | \"F\"F4- | \"F\"F z E F | \"C\"G2 E2 | \"G7\"D2 D2 | \"C\"C4- | \"C\"C4 |]",
-    "notes": "Las entradas en anacrusa (silencio en el tiempo 1, entrada en 2–3–4) son la clave rítmica del tema.",
+    "abc": "X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\nC E F | \"C\"G4- | \"C\"G C E F | \"C\"G4- | \"C\"G C E F | \"C\"G2 E2 | \"C\"C2 E2 | \"G7\"D4- | \"G7\"D z E D |\n\"C\"C3 E | \"C7\"G2 G F | \"F\"F4- | \"F\"F z E F | \"C\"G2 E2 | \"G7\"D2 D2 | \"C\"C4- | \"C\"C |]",
+    "notes": "La entrada en anacrusa de 3 negras (C–E–F antes del compás 1) y el compás final complementario cierran exactamente los 16 compases en bucle.",
     "goals": [
       "Entrar con precisión tras el silencio del primer tiempo en cada frase.",
       "Tocar la melodía y luego alternar al acompañamiento con swing liviano."
@@ -229,11 +221,7 @@
       "guitarra-clasica": "Acentuá el balanceo ternario de 6/8 (pulso en 1 y 4) y distinguí el color dórico (Fa#) de la sensible armónica (Sol#).",
       "guitarra": "Alterná melodía con púa alternada suave y acompañamiento arpegiado en 6/8."
     },
-    "comping": {
-      "pattern": "arpegio-pima",
-      "beatsPerBar": 6,
-      "feeling": "waltz"
-    },
+    "comping": "arpegio-pima",
     "progression": [
       {
         "chord": "Am",
@@ -369,11 +357,7 @@
     "focus": {
       "guitarra": "Practicá tanto la melodía vocal en 6/8 como el célebre ciclo de acordes arpegiados Am–C–D–F–Am–C–E7."
     },
-    "comping": {
-      "pattern": "arpegio-asc",
-      "beatsPerBar": 6,
-      "feeling": "waltz"
-    },
+    "comping": "arpegio-asc",
     "progression": [
       {
         "chord": "Am",
@@ -490,11 +474,7 @@
       "guitarra-clasica": "Destacá el color medieval del modo dórico (nota Do# sobre el acorde A mayor en el compás 7) con sonido cálido cerca de la boca.",
       "guitarra": "Practicá arpegios en 3/4 manteniendo la relación modal Em–D–G–A."
     },
-    "comping": {
-      "pattern": "vals",
-      "beatsPerBar": 3,
-      "feeling": "waltz"
-    },
+    "comping": "vals",
     "progression": [
       {
         "chord": "Em",
@@ -604,11 +584,7 @@
     "focus": {
       "guitarra": "Trabajá el vibrato suave, el legato y el rango melódico amplio de la frase A hacia el clímax agudo de la sección B."
     },
-    "comping": {
-      "pattern": "balada-lenta",
-      "beatsPerBar": 4,
-      "feeling": "ballad"
-    },
+    "comping": "balada-lenta",
     "progression": [
       {
         "chord": "C",
@@ -748,11 +724,7 @@
     "focus": {
       "guitarra": "Mantené las semicorcheas parejísimas (sin swing: ragtime se toca derecho, «Not fast») y articulá con nitidez cada síncopa."
     },
-    "comping": {
-      "pattern": "negras-abajo",
-      "beatsPerBar": 2,
-      "feeling": "straight"
-    },
+    "comping": "negras-abajo",
     "progression": [
       {
         "chord": "C",
@@ -872,11 +844,7 @@
     "focus": {
       "guitarra": "Entrená lectura avanzada con cuatro bemoles (Bb, Eb, Ab, Db) y arpegios sincopados en posición IV–VI."
     },
-    "comping": {
-      "pattern": "negras-abajo",
-      "beatsPerBar": 2,
-      "feeling": "straight"
-    },
+    "comping": "negras-abajo",
     "progression": [
       {
         "chord": "Ab",
@@ -1013,11 +981,7 @@
       "guitarra": "Acentuá las síncopas porteñas con articulación picada (staccato) y alterná melodía con acompañamiento marcato en 4.",
       "guitarra-clasica": "Cuidá el contraste entre notas ligadas expresivas y cierres secos en las cadencias Dm–A7."
     },
-    "comping": {
-      "pattern": "tango-marcato",
-      "beatsPerBar": 4,
-      "feeling": "tango"
-    },
+    "comping": "tango-marcato",
     "progression": [
       {
         "chord": "Dm",
@@ -1113,11 +1077,7 @@
       "guitarra": "Trabajá el marcato en cuatro tiempos (negras acentuadas en 1 y 3 con corte seco en mano derecha) y el bordoneo sobre Dm–A7.",
       "bajo": "Usá arrastres cromáticos (bajo de tango) hacia el tiempo 1 en las resoluciones A7 → Dm y D7 → Gm."
     },
-    "comping": {
-      "pattern": "tango-marcato",
-      "beatsPerBar": 4,
-      "feeling": "tango"
-    },
+    "comping": "tango-marcato",
     "progression": [
       {
         "chord": "Dm",
@@ -1208,11 +1168,7 @@
       "guitarra": "Contrastá el carácter luminoso de la sección A en Sol mayor con el dramatismo de la sección B en Sol menor.",
       "bajo": "Acentuá los bajos caminantes entre G–D7–Em–Am–D7 y la modulación al homónimo menor Gm–Cm–D7."
     },
-    "comping": {
-      "pattern": "tango-marcato",
-      "beatsPerBar": 4,
-      "feeling": "tango"
-    },
+    "comping": "tango-marcato",
     "progression": [
       {
         "chord": "G",
@@ -1372,7 +1328,7 @@
       "V7",
       "I"
     ],
-    "abc": "X:1\nM:6/8\nL:1/8\nK:D clef=treble-8\nV:1 stem=up\n\"a\"f3 \"a\"a2 \"a\"f | \"a\"e3 \"m\"d2 \"m\"B | \"a\"g3 \"a\"f2 \"a\"e | \"a\"e3 \"m\"c3 |\n\"a\"a3 \"a\"b2 \"a\"a | \"a\"g3 \"a\"f2 \"a\"e | \"a\"f2 \"a\"e \"m\"d2 \"m\"c | \"m\"d6 |]\nV:2 stem=down\n\"p\"D2 \"i\"A \"p\"D2 \"i\"A | \"p\"D2 \"i\"A \"p\"B,2 \"i\"F | \"p\"E,2 \"i\"B, \"p\"E2 \"i\"G | \"p\"A,2 \"i\"E \"p\"G2 \"i\"E |\n\"p\"D2 \"i\"A \"p\"D2 \"i\"A | \"p\"G,2 \"i\"D \"p\"G,2 \"i\"B, | \"p\"E,2 \"i\"G \"p\"A,2 \"i\"G | \"p\"D2 \"i\"A \"p\"D3 |]",
+    "abc": "X:1\nM:6/8\nL:1/8\nK:D clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^a\"f3 \"^a\"a2 \"^a\"f | \"^a\"e3 \"^m\"d2 \"^m\"B | \"^a\"g3 \"^a\"f2 \"^a\"e | \"^a\"e3 \"^m\"c3 |\n\"^a\"a3 \"^a\"b2 \"^a\"a | \"^a\"g3 \"^a\"f2 \"^a\"e | \"^a\"f2 \"^a\"e \"^m\"d2 \"^m\"c | \"^m\"d6 |]\nV:2 stem=down\n\"_p\"D2 \"^i\"A \"_p\"D2 \"^i\"A | \"_p\"D2 \"^i\"A \"_p\"B,2 \"^i\"F | \"_p\"E,2 \"^i\"B, \"_p\"E2 \"^i\"G | \"_p\"A,2 \"^i\"E \"_p\"G2 \"^i\"E |\n\"_p\"D2 \"^i\"A \"_p\"D2 \"^i\"A | \"_p\"G,2 \"^i\"D \"_p\"G,2 \"^i\"B, | \"_p\"E,2 \"^i\"G \"_p\"A,2 \"^i\"G | \"_p\"D2 \"^i\"A \"_p\"D3 |]",
     "notes": "Estudio introductorio basado en el carácter y el lenguaje armónico de la barcarola en Re mayor (contrastar contra edición urtext/IMSLP para la obra completa).",
     "goals": [
       "Escuchar ambas voces por separado usando el selector «Voces: Melodía / Bajo».",
@@ -1522,21 +1478,53 @@
     "focus": {
       "bajo": "Alterná blancas firmes (two-feel) con pasos caminantes en negras hacia cada cambio de acorde (I–V7–IV–I)."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
-      { "chord": "C", "bars": 4, "section": "A" },
-      { "chord": "C", "bars": 2, "section": "A" },
-      { "chord": "G7", "bars": 2, "section": "A" },
-      { "chord": "C", "bars": 1, "section": "B" },
-      { "chord": "C7", "bars": 1, "section": "B" },
-      { "chord": "F", "bars": 2, "section": "B" },
-      { "chord": "C", "bars": 1, "section": "B" },
-      { "chord": "G7", "bars": 1, "section": "B" },
-      { "chord": "C", "bars": 2, "section": "B" }
+      {
+        "chord": "C",
+        "bars": 4,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G7",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "C7",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "F",
+        "bars": 2,
+        "section": "B"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "G7",
+        "bars": 1,
+        "section": "B"
+      },
+      {
+        "chord": "C",
+        "bars": 2,
+        "section": "B"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/4\nK:C clef=bass\n\"C\"C,2 G,,2 | \"C\"C,2 E,2 | \"C\"C,2 G,,2 | \"C\"C, D, E, G, |\n\"C\"C,2 E,2 | \"C\"G,2 E,2 | \"G7\"G,,2 B,,2 | \"G7\"D,2 G,,2 |\n\"C\"C,2 E,2 | \"C7\"C, G,, _B,, G,, | \"F\"F,,2 A,,2 | \"F\"C,2 A,,2 |\n\"C\"C,2 E,2 | \"G7\"G,,2 B,, D, | \"C\"C,2 G,,2 | \"C\"C,4 |]",
     "notes": "Versión dedicada para bajo eléctrico en clave de Fa (rango F,, = MIDI 29 hasta G, = MIDI 43). Ideal como primera obra de repertorio en swing para N2.",
@@ -1582,20 +1570,48 @@
     "focus": {
       "guitarra": "Combiná lectura melódica cantada en 1.ª posición (cuerdas 3, 2 y 1) con el acompañamiento de acordes abiertos (C, D7, G7)."
     },
-    "comping": {
-      "pattern": "balada-arpegio",
-      "beatsPerBar": 4,
-      "feeling": "straight"
-    },
+    "comping": "balada-arpegio",
     "progression": [
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "D7", "bars": 1, "section": "A" },
-      { "chord": "G7", "bars": 1, "section": "A" },
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "D7", "bars": 1, "section": "A" },
-      { "chord": "G7", "bars": 1, "section": "A" },
-      { "chord": "C", "bars": 1, "section": "A" }
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/4\nK:C clef=treble-8\n\"C\"G c B c | \"D7\"d A d2 | \"G7\"c B A B | \"C\"c4 |\n\"C\"G c B c | \"D7\"d A d2 | \"G7\"c B A B | \"C\"c4 |]",
     "notes": "Repertorio inicial de Nivel 1: melodía famosa (base de Love Me Tender) en negras y blancas dentro de la 1.ª posición. Practicá primero la melodía y luego el acompañamiento en Cifrado.",
@@ -1641,19 +1657,43 @@
     "focus": {
       "guitarra": "Practicá púa alterna relajada en las corcheas iniciales y cambios ágiles entre los acordes abiertos G y D."
     },
-    "comping": {
-      "pattern": "negras-abajo",
-      "beatsPerBar": 4,
-      "feeling": "straight"
-    },
+    "comping": "negras-abajo",
     "progression": [
-      { "chord": "G", "bars": 2, "section": "A" },
-      { "chord": "G", "bars": 1, "section": "A" },
-      { "chord": "D", "bars": 1, "section": "A" },
-      { "chord": "G", "bars": 2, "section": "A" },
-      { "chord": "G", "bars": 0.5, "section": "A" },
-      { "chord": "D", "bars": 0.5, "section": "A" },
-      { "chord": "G", "bars": 1, "section": "A" }
+      {
+        "chord": "G",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "D",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:G clef=treble-8\nG A | \"G\"B2 d2 d3 e | \"G\"d2 B2 G3 A | \"G\"B2 B2 A2 G2 | \"D\"A6 G A |\n\"G\"B2 d2 d3 e | \"G\"d2 B2 G3 A | \"G\"B2 B2 \"D\"A2 A2 | \"G\"G6 |]",
     "notes": "Canción folk clásica ideal para el primer mes de guitarra: usa solo notas de la escala pentatónica de Sol en cuerdas 3, 2 y 1 y los dos acordes abiertos esenciales (G y D).",

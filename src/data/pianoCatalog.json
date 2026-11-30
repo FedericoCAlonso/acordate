@@ -4,13 +4,25 @@
     "version": 3,
     "type": "melody",
     "title": "Posición de 5 dedos en Do mayor (ambas manos)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "escala",
     "level": 1,
-    "tags": ["piano", "5-dedos", "do-mayor", "postura", "gran-pentagrama"],
+    "tags": [
+      "piano",
+      "5-dedos",
+      "do-mayor",
+      "postura",
+      "gran-pentagrama"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 95, "step": 5 },
+    "tempo": {
+      "start": 60,
+      "target": 95,
+      "step": 5
+    },
     "abc": "X:1\nT:Posición de 5 dedos en Do mayor\nM:4/4\nL:1/4\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C \"^2\"D \"^3\"E \"^4\"F | \"^5\"G \"^4\"F \"^3\"E \"^2\"D | \"^1\"C \"^3\"E \"^5\"G \"^3\"E | \"^1\"C4 |]\nV:2 clef=bass\n\"_5\"C, \"_4\"D, \"_3\"E, \"_2\"F, | \"_1\"G, \"_2\"F, \"_3\"E, \"_4\"D, | \"_5\"C, \"_3\"E, \"_1\"G, \"_3\"E, | \"_5\"C,4 |]",
     "goals": [
       "Mantener los dedos curvos y las muñecas relajadas sobre las teclas",
@@ -26,13 +38,24 @@
     "version": 3,
     "type": "melody",
     "title": "Lectura en gran pentagrama: Do central a Sol y Fa",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "lectura",
     "level": 1,
-    "tags": ["piano", "lectura", "gran-pentagrama", "do-central"],
+    "tags": [
+      "piano",
+      "lectura",
+      "gran-pentagrama",
+      "do-central"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 55, "target": 85, "step": 5 },
+    "tempo": {
+      "start": 55,
+      "target": 85,
+      "step": 5
+    },
     "abc": "X:1\nT:Lectura en gran pentagrama\nM:4/4\nL:1/4\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C \"^2\"D \"^3\"E2 | \"^4\"F \"^3\"E \"^2\"D2 | z4 | z4 | \"^1\"C \"^3\"E \"^5\"G \"^4\"F | \"^3\"E \"^2\"D \"^1\"C2 | z4 | \"^3\"E2 \"^1\"C2 |]\nV:2 clef=bass\nz4 | z4 | \"_1\"C \"_2\"B, \"_3\"A,2 | \"_4\"G, \"_3\"A, \"_2\"B,2 | z4 | z4 | \"_5\"F, \"_3\"A, \"_1\"C \"_2\"B, | \"_5\"C,4 |]",
     "goals": [
       "Leer los dos pentagramas como una sola frase continua alrededor del Do central",
@@ -47,13 +70,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Tríadas en bloque enlazadas: C – Am – F – G",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "acordes",
     "level": 1,
-    "tags": ["piano", "triadas", "acordes", "bloque"],
+    "tags": [
+      "piano",
+      "triadas",
+      "acordes",
+      "bloque"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 55, "target": 88, "step": 5 },
+    "tempo": {
+      "start": 55,
+      "target": 88,
+      "step": 5
+    },
     "abc": "X:1\nT:Tríadas en bloque en Do\nM:4/4\nL:1/2\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C\"\"^1-3-5\"[CEG] [CEG] | \"Am\"\"^1-2-5\"[CEA] [CEA] | \"F\"\"^1-3-5\"[CFA] [CFA] | \"G\"\"^1-2-5\"[B,DG] [B,DG] | \"C\"\"^1-3-5\"[CEG]2 |]\nV:2 clef=bass\n\"_1\"C,2 | \"_3\"A,,2 | \"_5\"F,,2 | \"_4\"G,,2 | \"_1\"C,2 |]",
     "goals": [
       "Hacer sonar las tres notas del acorde exactamente al mismo tiempo",
@@ -68,13 +102,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Pulso y coordinación básica en Do mayor",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "ritmo",
     "level": 1,
-    "tags": ["piano", "ritmo", "coordinacion", "nivel-1"],
+    "tags": [
+      "piano",
+      "ritmo",
+      "coordinacion",
+      "nivel-1"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 92, "step": 5 },
+    "tempo": {
+      "start": 60,
+      "target": 92,
+      "step": 5
+    },
     "abc": "X:1\nT:Pulso y coordinación básica\nM:4/4\nL:1/4\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C\"\"^1\"E E \"^3\"G G | \"F\"\"^4\"A A \"C\"\"^3\"G2 | \"G\"\"^2\"F F \"C\"\"^1\"E E | \"G\"\"^2\"D D \"C\"\"^1\"C2 | \"C\"\"^1\"E \"^2\"G \"^5\"c \"^2\"G | \"F\"\"^5\"A \"^3\"F \"C\"\"^4\"G2 | \"G\"\"^3\"F \"^2\"D \"^1\"B, \"^3\"D | \"C\"\"^2\"C4 |]\nV:2 clef=bass\n\"_5\"C,2 \"_1\"G,2 | \"_2\"F,2 \"_3\"C,2 | \"_5\"G,,2 \"_2\"C,2 | \"_5\"G,,2 \"_2\"C,2 | \"_5\"C,2 \"_3\"E,2 | \"_2\"F,2 \"_3\"C,2 | \"_5\"G,,2 G,,2 | \"_2\"C,4 |]",
     "goals": [
       "Sostener las blancas de mano izquierda durante sus dos tiempos completos",
@@ -89,13 +134,24 @@
     "version": 3,
     "type": "melody",
     "title": "Escala mayor de Do (1 octava) con paso de pulgar",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "escala",
     "level": 2,
-    "tags": ["piano", "escala-mayor", "paso-de-pulgar", "digitacion"],
+    "tags": [
+      "piano",
+      "escala-mayor",
+      "paso-de-pulgar",
+      "digitacion"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 65, "target": 108, "step": 5 },
+    "tempo": {
+      "start": 65,
+      "target": 108,
+      "step": 5
+    },
     "abc": "X:1\nT:Escala mayor de Do con paso de pulgar\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C \"^2\"D \"^3\"E \"^1\"F \"^2\"G \"^3\"A \"^4\"B \"^5\"c | \"^5\"c \"^4\"B \"^3\"A \"^2\"G \"^1\"F \"^3\"E \"^2\"D \"^1\"C |]\nV:2 clef=bass\n\"_5\"C, \"_4\"D, \"_3\"E, \"_2\"F, \"_1\"G, \"_3\"A, \"_2\"B, \"_1\"C | \"_1\"C \"_2\"B, \"_3\"A, \"_1\"G, \"_2\"F, \"_3\"E, \"_4\"D, \"_5\"C, |]",
     "goals": [
       "Pasar el pulgar por debajo del dedo 3 (MD en Fa, MI bajando en Sol) sin levantar el codo",
@@ -110,13 +166,25 @@
     "version": 3,
     "type": "melody",
     "title": "Estudio tipo Hanon n.º 1: independencia dedos 3–4–5",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "escala",
     "level": 2,
-    "tags": ["piano", "hanon", "independencia", "tecnica", "dedos-3-4-5"],
+    "tags": [
+      "piano",
+      "hanon",
+      "independencia",
+      "tecnica",
+      "dedos-3-4-5"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 108, "step": 5 },
+    "tempo": {
+      "start": 60,
+      "target": 108,
+      "step": 5
+    },
     "abc": "X:1\nT:Estudio Hanon n.º 1 (independencia 3-4-5)\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C \"^2\"E \"^3\"F \"^4\"G \"^5\"A \"^4\"G \"^3\"F \"^2\"E | \"^1\"D \"^2\"F \"^3\"G \"^4\"A \"^5\"B \"^4\"A \"^3\"G \"^2\"F | \"^1\"E \"^2\"G \"^3\"A \"^4\"B \"^5\"c \"^4\"B \"^3\"A \"^2\"G | \"^1\"F \"^2\"A \"^3\"B \"^4\"c \"^5\"d \"^4\"c \"^3\"B \"^2\"A |\n\"^5\"c \"^4\"A \"^3\"G \"^2\"F \"^1\"E \"^2\"F \"^3\"G \"^4\"A | \"^5\"B \"^4\"G \"^3\"F \"^2\"E \"^1\"D \"^2\"E \"^3\"F \"^4\"G | \"^5\"A \"^4\"F \"^3\"E \"^2\"D \"^1\"C \"^2\"D \"^3\"E \"^4\"F | \"^5\"G \"^4\"F \"^3\"E \"^2\"D \"^1\"C4 |]\nV:2 clef=bass\n\"_5\"C, \"_4\"E, \"_3\"F, \"_2\"G, \"_1\"A, \"_2\"G, \"_3\"F, \"_4\"E, | \"_5\"D, \"_4\"F, \"_3\"G, \"_2\"A, \"_1\"B, \"_2\"A, \"_3\"G, \"_4\"F, | \"_5\"E, \"_4\"G, \"_3\"A, \"_2\"B, \"_1\"C \"_2\"B, \"_3\"A, \"_4\"G, | \"_5\"F, \"_4\"A, \"_3\"B, \"_2\"C \"_1\"D \"_2\"C \"_3\"B, \"_4\"A, |\n\"_1\"C \"_2\"A, \"_3\"G, \"_4\"F, \"_5\"E, \"_4\"F, \"_3\"G, \"_2\"A, | \"_1\"B, \"_2\"G, \"_3\"F, \"_4\"E, \"_5\"D, \"_4\"E, \"_3\"F, \"_2\"G, | \"_1\"A, \"_2\"F, \"_3\"E, \"_4\"D, \"_5\"C, \"_4\"D, \"_3\"E, \"_2\"F, | \"_1\"G, \"_2\"F, \"_3\"E, \"_4\"D, \"_5\"C,4 |]",
     "goals": [
       "Fortalecer la independencia del 4.º y 5.º dedo sin rigidez de muñeca ni hombros",
@@ -131,13 +199,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Arpegios de tríadas en Do mayor (C – F – G – C)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "arpegio",
     "level": 2,
-    "tags": ["piano", "arpegios", "triadas", "mano-derecha"],
+    "tags": [
+      "piano",
+      "arpegios",
+      "triadas",
+      "mano-derecha"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 65, "target": 105, "step": 5 },
+    "tempo": {
+      "start": 65,
+      "target": 105,
+      "step": 5
+    },
     "abc": "X:1\nT:Arpegios de tríadas en Do\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C\"\"^1\"C \"^2\"E \"^3\"G \"^5\"c \"^3\"G \"^2\"E \"^1\"C \"^2\"E | \"F\"\"^1\"C \"^2\"F \"^4\"A \"^5\"c \"^4\"A \"^2\"F \"^1\"C \"^2\"F | \"G\"\"^1\"D \"^2\"G \"^4\"B \"^5\"d \"^4\"B \"^2\"G \"^1\"D \"^2\"G | \"C\"\"^1\"C \"^2\"E \"^3\"G \"^5\"c \"^1\"C4 |]\nV:2 clef=bass\n\"_5\"C,4 \"_1\"G,4 | \"_5\"F,,4 \"_1\"C,4 | \"_5\"G,,4 \"_1\"D,4 | \"_5\"C,8 |]",
     "goals": [
       "Acompañar la extensión de la octava con una rotación suave de muñeca",
@@ -152,13 +231,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Cadencia I – IV – V – I con inversiones enlazadas",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "inversiones",
     "level": 2,
-    "tags": ["piano", "inversiones", "cadencia", "conduccion-de-voces"],
+    "tags": [
+      "piano",
+      "inversiones",
+      "cadencia",
+      "conduccion-de-voces"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 95, "step": 5 },
+    "tempo": {
+      "start": 60,
+      "target": 95,
+      "step": 5
+    },
     "abc": "X:1\nT:Cadencia I-IV-V-I con inversiones\nM:4/4\nL:1/2\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C\"\"^1-3-5\"[CEG] [CEG] | \"F\"\"^1-3-5\"[CFA] [CFA] | \"G\"\"^1-2-5\"[B,DG] [B,DG] | \"C\"\"^1-3-5\"[CEG]2 | \"F\"\"^1-3-5\"[CFA] [CFA] | \"C/G\"\"^1-3-5\"[CEG] [CEG] | \"G7\"\"^1-4-5\"[B,FG] [B,FG] | \"C\"\"^1-3-5\"[CEG]2 |]\nV:2 clef=bass\n\"_1\"C,2 | \"_5\"F,,2 | \"_4\"G,,2 | \"_1\"C,2 | \"_5\"F,,2 | \"_4\"G,,2 | \"_4\"G,,2 | \"_1\"C,2 |]",
     "goals": [
       "Enlazar las tríadas manteniendo siempre la nota común fija en la mano derecha",
@@ -173,13 +263,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Bajo Alberti clásico en Do mayor",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "acompanamiento",
     "level": 2,
-    "tags": ["piano", "alberti", "clasico", "independencia"],
+    "tags": [
+      "piano",
+      "alberti",
+      "clasico",
+      "independencia"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 68, "target": 108, "step": 5 },
+    "tempo": {
+      "start": 68,
+      "target": 108,
+      "step": 5
+    },
     "abc": "X:1\nT:Bajo Alberti clásico\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C\"\"^3\"E4 \"^5\"G4 | \"G7\"\"^4\"F4 \"^2\"D4 | \"C\"\"^1\"E2 \"^2\"G2 \"^5\"c2 \"^2\"G2 | \"G\"\"^4\"B4 z4 | \"C\"\"^5\"c4 \"^2\"G4 | \"F\"\"^3\"A4 \"^1\"F4 | \"C/G\"\"^4\"G2 \"^2\"E2 \"G7\"\"^3\"F2 \"^2\"D2 | \"C\"\"^1\"C8 |]\nV:2 clef=bass\n\"_5\"C,\"_1\"G, \"_3\"E,\"_1\"G, C,G, E,G, | \"_5\"B,,\"_1\"G, \"_2\"F,\"_1\"G, B,,G, F,G, | C,G, E,G, C,G, E,G, | \"_5\"G,,\"_1\"D, \"_3\"B,,\"_1\"D, G,,D, B,,D, | \"_5\"C,\"_1\"G, \"_3\"E,\"_1\"G, C,G, E,G, | \"_5\"C,\"_1\"A, \"_2\"F,\"_1\"A, C,A, F,A, | C,G, E,G, B,,G, F,G, | C,G, E,G, \"_5\"C,4 |]",
     "goals": [
       "Tocar el bajo Alberti (grave–agudo–medio–agudo) mucho más suave que la melodía",
@@ -194,13 +295,24 @@
     "version": 3,
     "type": "melody",
     "title": "Escala mayor de Sol (2 octavas, manos juntas)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "escala",
     "level": 3,
-    "tags": ["piano", "escala-mayor", "sol-mayor", "dos-octavas"],
+    "tags": [
+      "piano",
+      "escala-mayor",
+      "sol-mayor",
+      "dos-octavas"
+    ],
     "key": "G",
     "timeSignature": "4/4",
-    "tempo": { "start": 70, "target": 116, "step": 5 },
+    "tempo": {
+      "start": 70,
+      "target": 116,
+      "step": 5
+    },
     "abc": "X:1\nT:Escala mayor de Sol en 2 octavas\nM:4/4\nL:1/8\nK:G\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"G \"^2\"A \"^3\"B \"^1\"c \"^2\"d \"^3\"e \"^4\"f \"^1\"g | \"^2\"a \"^3\"b \"^1\"c' \"^2\"d' \"^3\"e' \"^4\"f' \"^5\"g'2 | \"^5\"g' \"^4\"f' \"^3\"e' \"^2\"d' \"^1\"c' \"^3\"b \"^2\"a \"^1\"g | \"^4\"f \"^3\"e \"^2\"d \"^1\"c \"^3\"B \"^2\"A \"^1\"G2 |]\nV:2 clef=bass\n\"_5\"G,, \"_4\"A,, \"_3\"B,, \"_2\"C, \"_1\"D, \"_3\"E, \"_2\"F, \"_1\"G, | \"_4\"A, \"_3\"B, \"_2\"C \"_1\"D \"_3\"E \"_2\"F \"_1\"G2 | \"_1\"G \"_2\"F \"_3\"E \"_1\"D \"_2\"C \"_3\"B, \"_4\"A, \"_1\"G, | \"_2\"F, \"_3\"E, \"_1\"D, \"_2\"C, \"_3\"B,, \"_4\"A,, \"_5\"G,,2 |]",
     "goals": [
       "Ejecutar el paso del dedo 4 en la segunda octava sin perder el pulso",
@@ -215,13 +327,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Cadencia I – vi – IV – V7 – I en Re mayor (teclas negras)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "inversiones",
     "level": 3,
-    "tags": ["piano", "re-mayor", "inversiones", "teclas-negras"],
+    "tags": [
+      "piano",
+      "re-mayor",
+      "inversiones",
+      "teclas-negras"
+    ],
     "key": "D",
     "timeSignature": "4/4",
-    "tempo": { "start": 62, "target": 98, "step": 5 },
+    "tempo": {
+      "start": 62,
+      "target": 98,
+      "step": 5
+    },
     "abc": "X:1\nT:Cadencia enlazada en Re mayor\nM:4/4\nL:1/2\nK:D\n%%staves {1 2}\nV:1 clef=treble\n\"D\"[DFA] [DFA] | \"Bm\"[DFB] [DFB] | \"G\"[DGB] [DGB] | \"A7\"[CGA] [CGA] | \"D\"[DFA] [DFA] | \"G\"[DGB] [DGB] | \"D/A\"[DFA] \"A7\"[CGA] | \"D\"[DFA]2 |]\nV:2 clef=bass\nD,2 | B,,2 | G,,2 | A,,2 | D,2 | G,,2 | A,, A,, | D,2 |]",
     "goals": [
       "Adentrar la mano derecha ligeramente hacia las teclas negras (Fa# y Do#) para evitar torsiones",
@@ -236,13 +359,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Acompañamiento de vals en La menor (3/4)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "acompanamiento",
     "level": 3,
-    "tags": ["piano", "vals", "3-4", "la-menor"],
+    "tags": [
+      "piano",
+      "vals",
+      "3-4",
+      "la-menor"
+    ],
     "key": "Am",
     "timeSignature": "3/4",
-    "tempo": { "start": 84, "target": 132, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 132,
+      "step": 6
+    },
     "abc": "X:1\nT:Estudio de vals en La menor\nM:3/4\nL:1/4\nK:Am\n%%staves {1 2}\nV:1 clef=treble\n\"Am\"e2 c | A2 c | \"Dm\"d2 f | e d c | \"E7\"B2 ^G | E2 B | \"Am\"c2 B | A3 |]\nV:2 clef=bass\nA,, [E,A,C] [E,A,C] | A,, [E,A,C] [E,A,C] | D, [F,A,D] [F,A,D] | D, [F,A,D] [F,A,D] | E,, [D,^G,B,] [D,^G,B,] | E,, [D,^G,B,] [D,^G,B,] | A,, [E,A,C] [E,A,C] | A,,3 |]",
     "goals": [
       "Apoyar el tiempo 1 del bajo y tocar ligeros los acordes en tiempos 2 y 3",
@@ -257,13 +391,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Arpegio de balada pop en Sol (I – V – vi – IV)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "arpegio",
     "level": 3,
-    "tags": ["piano", "balada", "pop", "arpegio-mano-izquierda"],
+    "tags": [
+      "piano",
+      "balada",
+      "pop",
+      "arpegio-mano-izquierda"
+    ],
     "key": "G",
     "timeSignature": "4/4",
-    "tempo": { "start": 66, "target": 98, "step": 4 },
+    "tempo": {
+      "start": 66,
+      "target": 98,
+      "step": 4
+    },
     "abc": "X:1\nT:Arpegio de balada pop en Sol\nM:4/4\nL:1/8\nK:G\n%%staves {1 2}\nV:1 clef=treble\n\"G\"[B,DG]4 [DG]2 B2 | \"D\"[A,DF]4 [DF]2 A2 | \"Em\"[B,EG]4 [EG]2 B2 | \"C\"[CEG]4 [EG]2 c2 | \"G\"[DGB]8 |]\nV:2 clef=bass\nG,,D, G,A, B,2 G,2 | D,,A,, D,E, F,2 D,2 | E,,B,, E,F, G,2 E,2 | C,,G,, C,D, E,2 C,2 | G,,D, G,B, G,,4 |]",
     "goals": [
       "Desplegar el patrón 1–5–8–9–10 de mano izquierda con rotación fluida",
@@ -278,13 +423,24 @@
     "version": 3,
     "type": "melody",
     "title": "Independencia de manos y contrapunto en Fa mayor",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "lectura",
     "level": 3,
-    "tags": ["piano", "contrapunto", "independencia", "fa-mayor"],
+    "tags": [
+      "piano",
+      "contrapunto",
+      "independencia",
+      "fa-mayor"
+    ],
     "key": "F",
     "timeSignature": "4/4",
-    "tempo": { "start": 64, "target": 100, "step": 5 },
+    "tempo": {
+      "start": 64,
+      "target": 100,
+      "step": 5
+    },
     "abc": "X:1\nT:Contrapunto sencillo en Fa\nM:4/4\nL:1/8\nK:F\n%%staves {1 2}\nV:1 clef=treble\nF2 GA B2 AG | A2 c2 G4 | A2 GF G2 FE | F4 z4 | c2 BA B2 AG | A2 GF G2 C2 | F2 GA G2 E2 | F8 |]\nV:2 clef=bass\nF,4 G,4 | F,2 A,2 C2 B,2 | A,4 C,4 | F,2 G,A, B,2 A,G, | A,4 G,4 | F,4 E,2 C,2 | D,2 B,,2 C,2 C,,2 | F,,8 |]",
     "goals": [
       "Sostener líneas independientes con movimiento contrario entre ambas manos",
@@ -299,13 +455,24 @@
     "version": 3,
     "type": "melody",
     "title": "Escala menor armónica de La (manos juntas)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "escala",
     "level": 4,
-    "tags": ["piano", "menor-armonica", "sensible", "digitacion"],
+    "tags": [
+      "piano",
+      "menor-armonica",
+      "sensible",
+      "digitacion"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 120, "step": 5 },
+    "tempo": {
+      "start": 72,
+      "target": 120,
+      "step": 5
+    },
     "abc": "X:1\nT:Escala menor armónica de La\nM:4/4\nL:1/8\nK:Am\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"A \"^2\"B \"^3\"c \"^1\"d \"^2\"e \"^3\"f \"^4\"^g \"^5\"a | \"^5\"a \"^4\"^g \"^3\"f \"^2\"e \"^1\"d \"^3\"c \"^2\"B \"^1\"A |]\nV:2 clef=bass\n\"_5\"A,, \"_4\"B,, \"_3\"C, \"_2\"D, \"_1\"E, \"_3\"F, \"_2\"^G, \"_1\"A, | \"_1\"A, \"_2\"^G, \"_3\"F, \"_1\"E, \"_2\"D, \"_3\"C, \"_4\"B,, \"_5\"A,, |]",
     "goals": [
       "Controlar la segunda aumentada (Fa–Sol#) sin tensar la mano entre dedos 3 y 4",
@@ -320,13 +487,25 @@
     "version": 3,
     "type": "mixed",
     "title": "ii – V – I – VI en Do con Shell R–7 + tensiones",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "conduccion-de-voces",
     "level": 4,
-    "tags": ["piano", "jazz", "shell-voicings", "ii-v-i", "tensiones"],
+    "tags": [
+      "piano",
+      "jazz",
+      "shell-voicings",
+      "ii-v-i",
+      "tensiones"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 120, "step": 6 },
+    "tempo": {
+      "start": 72,
+      "target": 120,
+      "step": 6
+    },
     "abc": "X:1\nT:ii-V-I-VI con Shell R-7 y tensiones\nM:4/4\nL:1/2\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"Dm9\"[FAe]2 | \"G13\"[B,EA]2 | \"Cmaj9\"[EGd]2 | \"A9\"[^CEB]2 | \"Dm9\"[FAe] [FAe] | \"G13\"[B,EA] [B,EA] | \"Cmaj9\"[EGd]2 | \"Cmaj9\"[EGd]2 |]\nV:2 clef=bass\n[D,C]2 | [G,,F,]2 | [C,B,]2 | [A,,G,]2 | [D,C]2 | [G,,F,]2 | [C,B,]2 | [C,B,]2 |]",
     "goals": [
       "Escuchar cómo la 7.ª de Dm9 (Do) desciende por semitono a la 3.ª de G13 (Si)",
@@ -341,13 +520,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Patrón de bossa nova al piano en Do mayor",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "ritmo",
     "level": 4,
-    "tags": ["piano", "bossa-nova", "sincopa", "comping"],
+    "tags": [
+      "piano",
+      "bossa-nova",
+      "sincopa",
+      "comping"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 88, "target": 128, "step": 6 },
+    "tempo": {
+      "start": 88,
+      "target": 128,
+      "step": 6
+    },
     "abc": "X:1\nT:Comping de bossa nova al piano\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"Cmaj9\"[EGBd]2 z [EGBd]- [EGBd]2 [EGBd]2 | \"A7\"z [G^ce]2 [G^ce]- [G^ce]2 z2 | \"Dm9\"[FAce]2 z [FAce]- [FAce]2 [FAce]2 | \"G13\"z [FABe]2 [FABe]- [FABe]2 z2 |]\nV:2 clef=bass\nC,3 G,, C,3 G,, | A,,3 E,, A,,3 E,, | D,3 A,, D,3 A,, | G,,3 D, G,,3 D, |]",
     "goals": [
       "Mantener el bajo de bossa (negra con puntillo + corchea) totalmente estable",
@@ -362,13 +552,25 @@
     "version": 3,
     "type": "mixed",
     "title": "Tango rioplatense: marcato en 4 y síncopa",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "ritmo",
     "level": 4,
-    "tags": ["piano", "tango", "marcato", "sincopa", "rioplatense"],
+    "tags": [
+      "piano",
+      "tango",
+      "marcato",
+      "sincopa",
+      "rioplatense"
+    ],
     "key": "Dm",
     "timeSignature": "4/4",
-    "tempo": { "start": 88, "target": 124, "step": 6 },
+    "tempo": {
+      "start": 88,
+      "target": 124,
+      "step": 6
+    },
     "abc": "X:1\nT:Tango rioplatense: marcato y síncopa\nM:4/4\nL:1/8\nK:Dm\n%%staves {1 2}\nV:1 clef=treble\n\"Dm\"[FA]2 [FA]2 [FA]2 [FA]2 | \"A7/C#\"[G^c]2 [G^c]2 [G^c]2 [G^c]2 | \"Gm/Bb\"[GBd]3 [GBd] z2 [GBd]2 | \"A7\"[G^ce]3 [G^ce] z4 |\n\"Dm\"[FAd]2 [FAd]2 [FAd]2 [FAd]2 | \"Gm\"[GBd]2 [GBd]2 [GBd]2 [GBd]2 | \"A7\"[G^ce]3 [G^ce] z2 [EG^c]2 | \"Dm\"[FAd]4 z4 |]\nV:2 clef=bass\nD,2 A,,2 D,2 A,,2 | ^C,2 A,,2 E,2 A,,2 | B,,3 G,, z2 G,,2 | A,,3 E,, z2 A,,2 |\nD,2 A,,2 D,2 F,2 | G,,2 D,2 G,2 B,,2 | A,,3 E,, z2 A,,2 | D,4 z4 |]",
     "goals": [
       "Acentuar tiempos 1 y 3 en el marcato en 4 con articulación firme y seca",
@@ -383,13 +585,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Arpegios de cuatríadas (Cmaj7 – Dm7 – G7 – Cmaj7)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "arpegios-de-acorde",
     "level": 4,
-    "tags": ["piano", "arpegios", "septimas", "cuatriadas"],
+    "tags": [
+      "piano",
+      "arpegios",
+      "septimas",
+      "cuatriadas"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 70, "target": 116, "step": 5 },
+    "tempo": {
+      "start": 70,
+      "target": 116,
+      "step": 5
+    },
     "abc": "X:1\nT:Arpegios de cuatríadas\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"Cmaj7\"\"^1\"C \"^2\"E \"^3\"G \"^4\"B \"^5\"c \"^4\"B \"^3\"G \"^2\"E | \"Dm7\"\"^1\"D \"^2\"F \"^3\"A \"^4\"c \"^5\"d \"^4\"c \"^3\"A \"^2\"F | \"G7\"\"^1\"G \"^2\"B \"^3\"d \"^4\"f \"^5\"g \"^4\"f \"^3\"d \"^2\"B | \"Cmaj7\"\"^1\"C \"^2\"E \"^3\"G \"^4\"B \"^5\"c4 |]\nV:2 clef=bass\n\"_5\"C,4 \"_1\"G,4 | \"_5\"D,4 \"_1\"A,4 | \"_5\"G,,4 \"_1\"D,4 | \"_5\"C,8 |]",
     "goals": [
       "Tocar las 4 notas de cada acorde con séptima (1–2–3–4–5) sin quiebres de muñeca",
@@ -404,13 +617,25 @@
     "version": 3,
     "type": "mixed",
     "title": "Arpegio cinematográfico en 6/8 con relevo a dos manos",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "arpegio",
     "level": 4,
-    "tags": ["piano", "6-8", "arpegio", "relevo-manos", "cinematografico"],
+    "tags": [
+      "piano",
+      "6-8",
+      "arpegio",
+      "relevo-manos",
+      "cinematografico"
+    ],
     "key": "Am",
     "timeSignature": "6/8",
-    "tempo": { "start": 72, "target": 116, "step": 5 },
+    "tempo": {
+      "start": 72,
+      "target": 116,
+      "step": 5
+    },
     "abc": "X:1\nT:Arpegio en 6/8 con relevo a dos manos\nM:6/8\nL:1/8\nK:Am\n%%staves {1 2}\nV:1 clef=treble\n\"Am\"z3 CEA | \"F\"z3 A,CF | \"C\"z3 EGc | \"G\"z3 B,DG |\n\"Am\"z3 EAc | \"F\"z3 FAc | \"E7\"z3 ^GBd | \"Am\"[EAc]6 |]\nV:2 clef=bass\nA,,E,A, z3 | F,,C,F, z3 | C,G,C z3 | G,,D,G, z3 |\nA,,E,A, z3 | F,,C,F, z3 | E,,B,,E, z3 | A,,E,A, A,,3 |]",
     "goals": [
       "Unir las 3 corcheas de mano izquierda con las 3 de mano derecha sin pausa ni acento brusco",
@@ -425,13 +650,25 @@
     "version": 3,
     "type": "mixed",
     "title": "Voicings Rootless (Bill Evans A↔B) sobre ii – V – I en Fa",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "conduccion-de-voces",
     "level": 5,
-    "tags": ["piano", "rootless", "jazz", "bill-evans", "extensiones"],
+    "tags": [
+      "piano",
+      "rootless",
+      "jazz",
+      "bill-evans",
+      "extensiones"
+    ],
     "key": "F",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 132, "step": 6 },
+    "tempo": {
+      "start": 76,
+      "target": 132,
+      "step": 6
+    },
     "abc": "X:1\nT:Voicings Rootless en Fa (A y B)\nM:4/4\nL:1/2\nK:F\n%%staves {1 2}\nV:1 clef=treble\n\"Gm9\"[B,DFA]2 | \"C13\"[B,DEA]2 | \"Fmaj9\"[ACEG]2 | \"D7b9\"[C_E^FA]2 | \"Gm9\"[FABd]2 | \"C13\"[EABd]2 | \"Fmaj9\"[EGAc]2 | \"Fmaj9\"[EGAc]2 |]\nV:2 clef=bass\nG,,2 | C,2 | F,,2 | D,2 | G,,2 | C,2 | F,,2 | F,,2 |]",
     "goals": [
       "Enlazar Bill Evans Tipo A (3–5–7–9) hacia Tipo B (7–9–3–13) moviendo solo 1 o 2 notas por semitono",
@@ -446,13 +683,25 @@
     "version": 3,
     "type": "mixed",
     "title": "Cadencia menor de jazz y V7alt (iiø7 – V7alt – im9) en Do menor",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "acompanamiento",
     "level": 5,
-    "tags": ["piano", "jazz-menor", "alterado", "semidisminuido", "do-menor"],
+    "tags": [
+      "piano",
+      "jazz-menor",
+      "alterado",
+      "semidisminuido",
+      "do-menor"
+    ],
     "key": "Cm",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 124, "step": 6 },
+    "tempo": {
+      "start": 72,
+      "target": 124,
+      "step": 6
+    },
     "abc": "X:1\nT:Cadencia menor de jazz y V7alt en Do menor\nM:4/4\nL:1/2\nK:Cm\n%%staves {1 2}\nV:1 clef=treble\n\"Dm7b5\"[CFGA]2 | \"G7alt\"[=B,EFA]2 | \"Cm9\"[B,DEG]2 | \"Fm9\"[CEGA]2 | \"Dm7b5\"[CFGA]2 | \"G7alt\"[=B,EFA]2 | \"Cm9\"[B,DEG]2 | \"Cm6/9\"[=A,DEG]2 |]\nV:2 clef=bass\nD,2 | G,,2 | C,2 | F,,2 | D,2 | G,,2 | C,2 | C,2 |]",
     "goals": [
       "Resolver las alteraciones del dominante G7alt (b9 Lab y b13 Mib) con mínima conducción hacia Cm9",
@@ -467,13 +716,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Fraseo Dórico en Re sobre shells de mano izquierda",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "escala",
     "level": 5,
-    "tags": ["piano", "dorico", "improvisacion", "jazz-modal"],
+    "tags": [
+      "piano",
+      "dorico",
+      "improvisacion",
+      "jazz-modal"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 88, "target": 138, "step": 6 },
+    "tempo": {
+      "start": 88,
+      "target": 138,
+      "step": 6
+    },
     "abc": "X:1\nT:Fraseo Dórico en Re\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"Dm7\"z2 DE FG AB | c2 BA GF E2 | \"G7\"z2 FG AB cd | B2 AG FE D2 | \"Dm7\"d2 cB AG FE | F2 A2 c2 B2 | \"G7\"A2 GF ED C2 | \"Dm6\"D8 |]\nV:2 clef=bass\n[D,F,C]4 z4 | [D,F,C]4 z4 | [G,,F,B,]4 z4 | [G,,F,B,]4 z4 | [D,F,C]4 z4 | [D,F,C]4 z4 | [G,,F,B,]4 z4 | [D,F,B,]8 |]",
     "goals": [
       "Destacar el Si natural (6.ª mayor) característico del modo Dórico de Re",
@@ -488,13 +748,25 @@
     "version": 3,
     "type": "mixed",
     "title": "Walking bass en MI + comping sincopado en MD (Sib)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "ritmo",
     "level": 5,
-    "tags": ["piano", "walking-bass", "comping", "jazz", "sib"],
+    "tags": [
+      "piano",
+      "walking-bass",
+      "comping",
+      "jazz",
+      "sib"
+    ],
     "key": "Bb",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 136, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 136,
+      "step": 6
+    },
     "abc": "X:1\nT:Walking bass y comping en Sib\nM:4/4\nL:1/8\nK:Bb\n%%staves {1 2}\nV:1 clef=treble\n\"Cm7\"z2 [EGBd]2 z2 z [EGBd] | \"F13\"z2 [EGAd]2 z4 | \"Bbmaj7\"z2 [DFAc]2 z2 z [DFAc] | \"G7b13\"z2 [FA=Be]2 z4 |]\nV:2 clef=bass\nC,2 E,2 G,2 ^F,2 | F,2 D,2 C,2 =B,,2 | B,,2 D,2 F,2 ^F,2 | G,2 F,2 D,2 =B,,2 |]",
     "goals": [
       "Sostener el walking en negras legato con la mano izquierda y aproximación cromática limpia",
@@ -509,13 +781,24 @@
     "version": 3,
     "type": "mixed",
     "title": "Coral pianístico a 4 voces (conducción Drop 2)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "lectura",
     "level": 5,
-    "tags": ["piano", "coral", "drop-2", "cuatro-voces"],
+    "tags": [
+      "piano",
+      "coral",
+      "drop-2",
+      "cuatro-voces"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 56, "target": 88, "step": 4 },
+    "tempo": {
+      "start": 56,
+      "target": 88,
+      "step": 4
+    },
     "abc": "X:1\nT:Coral pianístico a 4 voces\nM:4/4\nL:1/2\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"C\"[Ec] \"G7/B\"[Fd] | \"Am\"[Ec] \"Em/G\"[EB] | \"F\"[FA] \"C/E\"[Gc] | \"G\"[GB]2 | \"F/A\"[Fc] \"Dm\"[Fd] | \"Dm7/C\"[Fd] \"F\"[Fc] | \"C/G\"[Gc] \"G7\"[GB] | \"C\"[Gc]2 |]\nV:2 clef=bass\n[C,G,] [B,,G,] | [A,,E,] [G,,E,] | [F,,C,] [E,,C,] | [G,,D,]2 | [A,,F,] [D,A,] | [C,A,] [F,A,] | [G,,E,] [G,,F,] | [C,E,]2 |]",
     "goals": [
       "Cantar la voz superior (soprano) con más presencia que las tres voces internas",
@@ -530,13 +813,25 @@
     "version": 3,
     "type": "mixed",
     "title": "Beethoven — Oda a la Alegría (Sinfonía n.º 9, arreglo piano)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 1,
-    "tags": ["repertorio", "piano", "clasico", "beethoven", "gran-pentagrama"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "clasico",
+      "beethoven",
+      "gran-pentagrama"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 112, "step": 5 },
+    "tempo": {
+      "start": 76,
+      "target": 112,
+      "step": 5
+    },
     "form": "A–A'–B–A', 16 compases",
     "rights": "public_domain",
     "sourceRef": "L. van Beethoven, Sinfonía n.º 9 Op. 125 (1824) — Dominio público, reducción didáctica en Do mayor",
@@ -560,13 +855,26 @@
     "version": 3,
     "type": "melody",
     "title": "J. S. Bach (Petzold) — Minueto en Sol mayor BWV Anh. 114 (completo)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "piano", "barroco", "bach", "minueto", "gran-pentagrama"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "barroco",
+      "bach",
+      "minueto",
+      "gran-pentagrama"
+    ],
     "key": "G",
     "timeSignature": "3/4",
-    "tempo": { "start": 84, "target": 120, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 120,
+      "step": 6
+    },
     "form": "Forma binaria completa A–B, 32 compases",
     "rights": "public_domain",
     "sourceRef": "Notebook for Anna Magdalena Bach (1725), Christian Petzold — BWV Anh. 114 (IMSLP Urtext, Dominio público)",
@@ -590,13 +898,25 @@
     "version": 3,
     "type": "melody",
     "title": "J. S. Bach — Musette en Re mayor BWV Anh. 126",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "piano", "barroco", "bach", "musette"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "barroco",
+      "bach",
+      "musette"
+    ],
     "key": "D",
     "timeSignature": "2/4",
-    "tempo": { "start": 72, "target": 108, "step": 6 },
+    "tempo": {
+      "start": 72,
+      "target": 108,
+      "step": 6
+    },
     "form": "Sección A Urtext, 8 compases",
     "rights": "public_domain",
     "sourceRef": "Notebook for Anna Magdalena Bach (1725) — BWV Anh. 126 (IMSLP Urtext, Dominio público)",
@@ -620,13 +940,26 @@
     "version": 3,
     "type": "melody",
     "title": "L. van Beethoven — Sonatina en Sol mayor Anh. 5 n.º 1 (Moderato)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "piano", "clasico", "beethoven", "sonatina", "alberti"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "clasico",
+      "beethoven",
+      "sonatina",
+      "alberti"
+    ],
     "key": "G",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 112, "step": 5 },
+    "tempo": {
+      "start": 76,
+      "target": 112,
+      "step": 5
+    },
     "form": "Exposición A, 8 compases + anacrusa",
     "rights": "public_domain",
     "sourceRef": "L. van Beethoven (atrib.), Sonatina en Sol mayor Anh. 5 n.º 1 (publ. post. 1827, IMSLP Urtext, Dominio público)",
@@ -650,13 +983,25 @@
     "version": 3,
     "type": "mixed",
     "title": "Erik Satie — Gymnopédie n.º 1 (sección A)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "piano", "impresionismo", "satie", "valse-lente"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "impresionismo",
+      "satie",
+      "valse-lente"
+    ],
     "key": "D",
     "timeSignature": "3/4",
-    "tempo": { "start": 66, "target": 84, "step": 4 },
+    "tempo": {
+      "start": 66,
+      "target": 84,
+      "step": 4
+    },
     "form": "Introducción + frase principal, 12 compases",
     "rights": "public_domain",
     "sourceRef": "Erik Satie, Trois Gymnopédies n.º 1 (1888) — Edición original francesa (IMSLP, Dominio público)",
@@ -680,13 +1025,25 @@
     "version": 3,
     "type": "melody",
     "title": "L. van Beethoven — Para Elisa WoO 59 (tema principal)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "piano", "clasico", "beethoven", "para-elisa"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "clasico",
+      "beethoven",
+      "para-elisa"
+    ],
     "key": "Am",
     "timeSignature": "3/8",
-    "tempo": { "start": 64, "target": 92, "step": 4 },
+    "tempo": {
+      "start": 64,
+      "target": 92,
+      "step": 4
+    },
     "form": "Tema principal A, 9 compases",
     "rights": "public_domain",
     "sourceRef": "L. van Beethoven, Bagatela en La menor WoO 59 (1810, publ. 1867) — IMSLP Urtext, Dominio público",
@@ -710,13 +1067,26 @@
     "version": 3,
     "type": "melody",
     "title": "J. S. Bach — Coral «Jesús, alegría de los hombres» BWV 147",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "piano", "barroco", "bach", "9-8", "coral"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "barroco",
+      "bach",
+      "9-8",
+      "coral"
+    ],
     "key": "G",
     "timeSignature": "9/8",
-    "tempo": { "start": 76, "target": 108, "step": 5 },
+    "tempo": {
+      "start": 76,
+      "target": 108,
+      "step": 5
+    },
     "form": "Exposición del motivo en tresillos, 8 compases",
     "rights": "public_domain",
     "sourceRef": "J. S. Bach, Cantata Herz und Mund und Tat und Leben BWV 147 (1723) — Reducción pianística de dominio público",
@@ -740,13 +1110,26 @@
     "version": 3,
     "type": "mixed",
     "title": "J. S. Bach — Preludio en Do mayor BWV 846 (cc. 1–19)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 4,
-    "tags": ["repertorio", "piano", "barroco", "bach", "arpegios", "clave-bien-temperado"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "barroco",
+      "bach",
+      "arpegios",
+      "clave-bien-temperado"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 64, "target": 92, "step": 4 },
+    "tempo": {
+      "start": 64,
+      "target": 92,
+      "step": 4
+    },
     "form": "Exposición y ciclo completo hasta el retorno a Do mayor, 19 compases",
     "rights": "public_domain",
     "sourceRef": "J. S. Bach, El clave bien temperado, Libro I (1722), BWV 846 — Bach-Gesellschaft / IMSLP Urtext, Dominio público",
@@ -770,13 +1153,27 @@
     "version": 3,
     "type": "melody",
     "title": "J. S. Bach — Invención a 2 voces n.º 1 en Do mayor BWV 772 (Exposición)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "level": 5,
-    "tags": ["repertorio", "piano", "barroco", "bach", "invencion", "contrapunto", "ola-1"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "barroco",
+      "bach",
+      "invencion",
+      "contrapunto",
+      "ola-1"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 56, "target": 84, "step": 4 },
+    "tempo": {
+      "start": 56,
+      "target": 84,
+      "step": 4
+    },
     "form": "Exposición completa (Do mayor → Sol mayor, cc. 1–7)",
     "rights": "public_domain",
     "sourceRef": "J. S. Bach, Inventio 1 en Do mayor BWV 772 (Köthen, 1723) — Bach-Gesellschaft / IMSLP Urtext, Dominio público",
@@ -800,14 +1197,30 @@
     "version": 3,
     "type": "melody",
     "title": "Czerny — Estudio de agilidad y bajo de Alberti (estilo Op. 599 en Do)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "tecnica",
     "style": "clasico-romantico",
     "level": 2,
-    "tags": ["tecnica", "piano", "clasico", "czerny", "alberti", "articulacion", "mano-derecha", "mano-izquierda", "ola-c"],
+    "tags": [
+      "tecnica",
+      "piano",
+      "clasico",
+      "czerny",
+      "alberti",
+      "articulacion",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-c"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 112, "step": 5 },
+    "tempo": {
+      "start": 72,
+      "target": 112,
+      "step": 5
+    },
     "feeling": "straight",
     "abc": "X:1\nT:Estudio de agilidad y bajo de Alberti (Czerny)\nM:4/4\nL:1/8\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C\"^2\"D\"^3\"E\"^4\"F \"^5\"G\"^4\"F\"^3\"E\"^2\"D | \"^1\"C\"^3\"E\"^5\"G\"^3\"E \"^2\"D4 |\n\"^2\"D\"^3\"E\"^4\"F\"^5\"G \"^4\"F\"^3\"E\"^2\"D\"^1\"C | \"^2\"B,\"^3\"D\"^5\"F\"^3\"D \"^1\"C4 |\n\"^1\"C\"^2\"D\"^3\"E\"^1\"F \"^2\"G\"^3\"A\"^4\"B\"^5\"c | \"^4\"B\"^3\"A\"^2\"G\"^1\"F \"^3\"E\"^2\"D\"^1\"C2 |\n\"^4\"F\"^3\"E\"^2\"D\"^1\"C \"^3\"E\"^2\"D\"^1\"C\"^2\"B, | \"^1\"C4 z4 |]\nV:2 clef=bass\n\"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, C,G,E,G, | C,G,E,G, \"_5\"G,,\"_1\"G,\"_2\"F,\"_1\"G, |\n\"_5\"G,,\"_1\"G,\"_2\"F,\"_1\"G, G,,G,F,G, | G,,G,F,G, \"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, |\n\"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, \"_5\"F,,\"_1\"C,\"_3\"A,,\"_1\"C, | \"_5\"G,,\"_1\"D,\"_2\"B,,\"_1\"D, \"_5\"C,\"_1\"G,\"_3\"E,\"_1\"G, |\n\"_5\"F,,\"_1\"C,\"_3\"A,,\"_1\"C, \"_5\"G,,\"_1\"D,\"_2\"B,,\"_1\"D, | \"_5\"C,4 z4 |]",
     "goals": [
@@ -819,25 +1232,41 @@
     "createdAt": "2026-11-28T00:00:00.000Z"
   },
   {
-    "id": "p-ola-c-hanon-n1",
+    "id": "p-ola-c-hanon-n2",
     "version": 3,
     "type": "melody",
-    "title": "Hanon — Ejercicio n.º 1 (extensión 1–2 e independencia de dedos 4–5)",
-    "instruments": ["piano"],
+    "title": "Hanon — Ejercicio n.º 2 (extensión 2–5 e independencia de dedos 3–4)",
+    "instruments": [
+      "piano"
+    ],
     "category": "tecnica",
     "style": "clasico-romantico",
     "level": 3,
-    "tags": ["tecnica", "piano", "clasico", "hanon", "independencia", "digitacion", "mano-derecha", "mano-izquierda", "ola-c"],
+    "tags": [
+      "tecnica",
+      "piano",
+      "clasico",
+      "hanon",
+      "independencia",
+      "digitacion",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-c"
+    ],
     "key": "C",
     "timeSignature": "2/4",
-    "tempo": { "start": 60, "target": 108, "step": 5 },
+    "tempo": {
+      "start": 60,
+      "target": 108,
+      "step": 5
+    },
     "feeling": "straight",
-    "abc": "X:1\nT:Hanon — Ejercicio n.º 1 (ciclo ascendente y descendente)\nM:2/4\nL:1/16\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C\"^2\"E\"^3\"F\"^4\"G \"^5\"A\"^4\"G\"^3\"F\"^2\"E | \"^1\"D\"^2\"F\"^3\"G\"^4\"A \"^5\"B\"^4\"A\"^3\"G\"^2\"F |\n\"^1\"E\"^2\"G\"^3\"A\"^4\"B \"^5\"c\"^4\"B\"^3\"A\"^2\"G | \"^1\"F\"^2\"A\"^3\"B\"^4\"c \"^5\"d\"^4\"c\"^3\"B\"^2\"A |\n\"^5\"g\"^4\"e\"^3\"d\"^2\"c \"^1\"B\"^2\"c\"^3\"d\"^4\"e | \"^5\"f\"^4\"d\"^3\"c\"^2\"B \"^1\"A\"^2\"B\"^3\"c\"^4\"d |\n\"^5\"e\"^4\"c\"^3\"B\"^2\"A \"^1\"G\"^2\"A\"^3\"B\"^4\"c | \"^5\"d\"^4\"B\"^3\"A\"^2\"G \"^1\"F\"^2\"G\"^3\"A\"^4\"B | \"^1\"C8 |]\nV:2 clef=bass\n\"_5\"C,\"_4\"E,\"_3\"F,\"_2\"G, \"_1\"A,\"_2\"G,\"_3\"F,\"_4\"E, | \"_5\"D,\"_4\"F,\"_3\"G,\"_2\"A, \"_1\"B,\"_2\"A,\"_3\"G,\"_4\"F, |\n\"_5\"E,\"_4\"G,\"_3\"A,\"_2\"B, \"_1\"C\"_2\"B,\"_3\"A,\"_4\"G, | \"_5\"F,\"_4\"A,\"_3\"B,\"_2\"C \"_1\"D\"_2\"C\"_3\"B,\"_4\"A, |\n\"_1\"G\"_2\"E\"_3\"D\"_4\"C \"_5\"B,\"_4\"C\"_3\"D\"_2\"E | \"_1\"F\"_2\"D\"_3\"C\"_4\"B, \"_5\"A,\"_4\"B,\"_3\"C\"_2\"D |\n\"_1\"E\"_2\"C\"_3\"B,\"_4\"A, \"_5\"G,\"_4\"A,\"_3\"B,\"_2\"C | \"_1\"D\"_2\"B,\"_3\"A,\"_4\"G, \"_5\"F,\"_4\"G,\"_3\"A,\"_2\"B, | \"_5\"C,8 |]",
+    "abc": "X:1\nT:Hanon — Ejercicio n.º 2 (ciclo ascendente y descendente)\nM:2/4\nL:1/16\nK:C\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"C\"^2\"E\"^5\"A\"^4\"G \"^3\"F\"^4\"G\"^3\"F\"^2\"E | \"^1\"D\"^2\"F\"^5\"B\"^4\"A \"^3\"G\"^4\"A\"^3\"G\"^2\"F |\n\"^1\"E\"^2\"G\"^5\"c\"^4\"B \"^3\"A\"^4\"B\"^3\"A\"^2\"G | \"^1\"F\"^2\"A\"^5\"d\"^4\"c \"^3\"B\"^4\"c\"^3\"B\"^2\"A |\n\"^5\"g\"^3\"e\"^1\"B\"^2\"c \"^3\"d\"^2\"c\"^3\"d\"^4\"e | \"^5\"f\"^3\"d\"^1\"A\"^2\"B \"^3\"c\"^2\"B\"^3\"c\"^4\"d |\n\"^5\"e\"^3\"c\"^1\"G\"^2\"A \"^3\"B\"^2\"A\"^3\"B\"^4\"c | \"^5\"d\"^3\"B\"^1\"F\"^2\"G \"^3\"A\"^2\"G\"^3\"A\"^4\"B | \"^5\"c8 |]\nV:2 clef=bass\n\"_5\"C,\"_3\"E,\"_1\"A,\"_2\"G, \"_3\"F,\"_2\"G,\"_3\"F,\"_4\"E, | \"_5\"D,\"_3\"F,\"_1\"B,\"_2\"A, \"_3\"G,\"_2\"A,\"_3\"G,\"_4\"F, |\n\"_5\"E,\"_3\"G,\"_1\"C\"_2\"B, \"_3\"A,\"_2\"B,\"_3\"A,\"_4\"G, | \"_5\"F,\"_3\"A,\"_1\"D\"_2\"C \"_3\"B,\"_2\"C\"_3\"B,\"_4\"A, |\n\"_1\"G\"_2\"E\"_5\"B,\"_4\"C \"_3\"D\"_4\"C\"_3\"D\"_2\"E | \"_1\"F\"_2\"D\"_5\"A,\"_4\"B, \"_3\"C\"_4\"B,\"_3\"C\"_2\"D |\n\"_1\"E\"_2\"C\"_5\"G,\"_4\"A, \"_3\"B,\"_4\"A,\"_3\"B,\"_2\"C | \"_1\"D\"_2\"B,\"_5\"F,\"_4\"G, \"_3\"A,\"_4\"G,\"_3\"A,\"_2\"B, | \"_1\"C8 |]",
     "goals": [
-      "Igualar el ataque de los dedos 4 y 5 en ambas manos sin rigidez en la muñeca ni en el antebrazo.",
-      "Practicar con ritmo parejo de semicorcheas y luego con variantes rítmicas (con puntillo y staccato ligero)."
+      "Fortalecer la independencia entre los dedos 3 y 4 tras el salto de cuarta (2–5 en MD, 3–1 en MI).",
+      "Mantener semicorcheas parejas con rotación fluida de antebrazo y muñeca libre de tensión."
     ],
-    "notes": "De Charles-Louis Hanon, «El pianista virtuoso» (1873, dominio público). Usá el peso natural del brazo y relajá la muñeca después de cada grupo de ocho notas.",
+    "notes": "De Charles-Louis Hanon, «El pianista virtuoso» n.º 2 (1873, dominio público). Acompañá el salto hacia el dedo 5 con un leve desplazamiento lateral de muñeca en lugar de abrir los dedos con rigidez.",
     "origin": "builtin",
     "createdAt": "2026-11-28T00:00:00.000Z"
   },
@@ -846,14 +1275,27 @@
     "version": 3,
     "type": "melody",
     "title": "J. Brahms — Canción de cuna (Wiegenlied) Op. 49 n.º 4",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "style": "clasico-romantico",
     "level": 1,
-    "tags": ["repertorio", "piano", "romantico", "brahms", "3-4", "ola-c"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "romantico",
+      "brahms",
+      "3-4",
+      "ola-c"
+    ],
     "key": "C",
     "timeSignature": "3/4",
-    "tempo": { "start": 66, "target": 88, "step": 4 },
+    "tempo": {
+      "start": 66,
+      "target": 88,
+      "step": 4
+    },
     "form": "Tema completo en Do mayor, 16 compases (3/4)",
     "rights": "public_domain",
     "sourceRef": "Johannes Brahms (1833–1897), Fünf Lieder Op. 49 n.º 4 «Wiegenlied» (1868, dominio público, IMSLP). Arreglo pianístico en Do mayor.",
@@ -876,14 +1318,28 @@
     "version": 3,
     "type": "melody",
     "title": "W. A. Mozart — Sonata en Do mayor K. 545, I. Allegro (Exposición)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "style": "clasico-romantico",
     "level": 3,
-    "tags": ["repertorio", "piano", "clasico", "mozart", "sonata", "alberti", "ola-c"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "clasico",
+      "mozart",
+      "sonata",
+      "alberti",
+      "ola-c"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 120, "step": 6 },
+    "tempo": {
+      "start": 76,
+      "target": 120,
+      "step": 6
+    },
     "form": "Tema principal y escalas de transición (cc. 1–9)",
     "rights": "public_domain",
     "sourceRef": "W. A. Mozart (1756–1791), Sonata para piano n.º 16 en Do mayor K. 545 («Sonata facile», 1788) — I. Allegro cc. 1–9, Urtext IMSLP, Dominio público",
@@ -906,14 +1362,28 @@
     "version": 3,
     "type": "melody",
     "title": "F. Chopin — Preludio en Do menor Op. 28 n.º 20 (Largo, cc. 1–8)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "style": "clasico-romantico",
     "level": 4,
-    "tags": ["repertorio", "piano", "romantico", "chopin", "acordes", "conduccion-de-voces", "ola-c"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "romantico",
+      "chopin",
+      "acordes",
+      "conduccion-de-voces",
+      "ola-c"
+    ],
     "key": "Cm",
     "timeSignature": "4/4",
-    "tempo": { "start": 44, "target": 58, "step": 2 },
+    "tempo": {
+      "start": 44,
+      "target": 58,
+      "step": 2
+    },
     "form": "Frases A (ff) y B (p), 8 compases (Largo en Do menor)",
     "rights": "public_domain",
     "sourceRef": "Frédéric Chopin (1810–1849), 24 Preludios Op. 28 n.º 20 en Do menor (1839) — cc. 1–8, Henle / IMSLP Urtext, Dominio público",
@@ -936,14 +1406,30 @@
     "version": 3,
     "type": "melody",
     "title": "L. van Beethoven — Sonata «Claro de Luna» Op. 27 n.º 2, I. Adagio sostenuto (cc. 1–9)",
-    "instruments": ["piano"],
+    "instruments": [
+      "piano"
+    ],
     "category": "repertorio",
     "style": "clasico-romantico",
     "level": 5,
-    "tags": ["repertorio", "piano", "clasico", "romantico", "beethoven", "sonata", "tresillos", "pedal", "ola-c"],
+    "tags": [
+      "repertorio",
+      "piano",
+      "clasico",
+      "romantico",
+      "beethoven",
+      "sonata",
+      "tresillos",
+      "pedal",
+      "ola-c"
+    ],
     "key": "C#m",
     "timeSignature": "4/4",
-    "tempo": { "start": 48, "target": 60, "step": 2 },
+    "tempo": {
+      "start": 48,
+      "target": 60,
+      "step": 2
+    },
     "form": "Introducción y primera frase temática (cc. 1–9, tresillos continuos)",
     "rights": "public_domain",
     "sourceRef": "Ludwig van Beethoven (1770–1827), Sonata para piano n.º 14 en Do♯ menor Op. 27 n.º 2 («Quasi una fantasia», 1801) — I. Adagio sostenuto cc. 1–9, Urtext IMSLP, Dominio público",
@@ -952,7 +1438,7 @@
     "focus": {
       "piano": "Tres planos sonoros simultáneos: octavas graves profundas en MI, tresillos murmurantes ppp en el centro de MD y la línea cantable del dedo 5 entrando en el compás 5."
     },
-    "abc": "X:1\nT:Sonata «Claro de Luna» Op. 27 n.º 2, I. Adagio sostenuto (cc. 1–9) — Beethoven\nM:4/4\nL:1/8\nK:C#m\n%%staves {1 2}\nV:1 clef=treble\n\"^1\"(3G,CE (3G,CE (3G,CE (3G,CE | (3G,CE (3G,CE (3G,CE (3G,CE |\n(3A,CE (3A,CE (3A,=DF (3A,DF | (3G,^B,F (3G,CE (3G,CD (3F,^B,D |\n(3E,G,C (3G,CE (3G,CE (3[G,G]C[EG] | (3[G,G]DF (3G,DF (3G,DF (3[G,G]D[FG] |\n(3[G,G]CE (3G,CE (3[A,A]CF (3A,C[FA] | (3[G,G]B,E (3G,B,E (3[F,F]B,D (3F,B,D | (3[E,G]B,E (3G,B,E (3G,B,E (3G,B,E |]\nV:2 clef=bass\n\"_5\"[C,,C,]8 | \"_5\"[B,,,B,,]8 |\n\"_5\"[A,,,A,,]4 [F,,,F,,]4 | [G,,,G,,]4 [G,,,G,,]4 |\n[C,,C,]8 | [^B,,,^B,,]8 |\n[C,,C,]4 [F,,,F,,]4 | [B,,,B,,]4 [B,,,B,,]4 | [E,,,E,,]8 |]",
+    "abc": "X:1\nT:Sonata «Claro de Luna» Op. 27 n.º 2, I. Adagio sostenuto (cc. 1–9) — Beethoven\nM:4/4\nL:1/8\nK:C#m\n%%staves {1 2}\nV:1 clef=treble\n(3\"^1\"G,CE (3G,CE (3G,CE (3G,CE | (3G,CE (3G,CE (3G,CE (3G,CE |\n(3A,CE (3A,CE (3A,=DF (3A,DF | (3G,^B,F (3G,CE (3G,CD (3F,^B,D |\n(3E,G,C (3G,CE (3G,CE (3[G,G]C[EG] | (3[G,G]DF (3G,DF (3G,DF (3[G,G]D[FG] |\n(3[G,G]CE (3G,CE (3[A,A]CF (3A,C[FA] | (3[G,G]B,E (3G,B,E (3[F,F]B,D (3F,B,D | (3[E,G]B,E (3G,B,E (3G,B,E (3G,B,E |]\nV:2 clef=bass\n\"_5\"[C,,C,]8 | \"_5\"[B,,,B,,]8 |\n\"_5\"[A,,,A,,]4 [F,,,F,,]4 | [G,,,G,,]4 [G,,,G,,]4 |\n[C,,C,]8 | [^B,,,^B,,]8 |\n[C,,C,]4 [F,,,F,,]4 | [B,,,B,,]4 [B,,,B,,]4 | [E,,,E,,]8 |]",
     "goals": [
       "Diferenciar tres planos dinámicos independientes: bajo profundo, tresillos pianissimo y melodía cantable en el dedo 5 a partir del compás 5.",
       "Escuchar el color dramático del acorde napolitano (Re mayor en 1.ª inversión) en la segunda mitad del compás 3."

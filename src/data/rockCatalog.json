@@ -4,21 +4,50 @@
     "version": 3,
     "type": "mixed",
     "title": "Power chords (quintas) y corcheas firmes (E5 – C5 – G5 – D5)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "acordes",
     "style": "rock",
     "level": 1,
-    "tags": ["acordes", "rock", "power", "mano-derecha", "corcheas", "ola-b"],
+    "tags": [
+      "acordes",
+      "rock",
+      "power",
+      "mano-derecha",
+      "corcheas",
+      "ola-b"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 116, "step": 6 },
+    "tempo": {
+      "start": 72,
+      "target": 116,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "E5", "bars": 1, "section": "A" },
-      { "chord": "C5", "bars": 1, "section": "A" },
-      { "chord": "G5", "bars": 1, "section": "A" },
-      { "chord": "D5", "bars": 1, "section": "A" }
+      {
+        "chord": "E5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D5",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=treble-8\n\"E5\"!>![E,B,E] [E,B,E] [E,B,E] [E,B,E] !>![E,B,E] [E,B,E] [E,B,E] [E,B,E] |\n\"C5\"!>![CGc] [CGc] [CGc] [CGc] !>![CGc] [CGc] [CGc] [CGc] |\n\"G5\"!>![G,DG] [G,DG] [G,DG] [G,DG] !>![G,DG] [G,DG] [G,DG] [G,DG] |\n\"D5\"!>![DAd] [DAd] [DAd] [DAd] !>![DAd] [DAd] [DAd] [DAd] |]",
     "goals": [
@@ -34,20 +63,46 @@
     "version": 3,
     "type": "mixed",
     "title": "Palm muting (P.M.) y contraste abierto/apagado (A5 – G5 – D5)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "rock",
     "level": 2,
-    "tags": ["tecnica", "rock", "palm-muting", "mano-derecha", "power", "ritmo", "ola-b"],
+    "tags": [
+      "tecnica",
+      "rock",
+      "palm-muting",
+      "mano-derecha",
+      "power",
+      "ritmo",
+      "ola-b"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 80, "target": 128, "step": 6 },
+    "tempo": {
+      "start": 80,
+      "target": 128,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "A5", "bars": 2, "section": "A" },
-      { "chord": "G5", "bars": 1, "section": "A" },
-      { "chord": "D5", "bars": 1, "section": "A" }
+      {
+        "chord": "A5",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D5",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"A5\"\"^P.M.\".A, .A, !>![A,EA] \"^P.M.\".A, .A, !>![A,EA] \"^P.M.\".A, .A, |\n\"A5\"\"^P.M.\".A, .A, !>![A,EA] \"^P.M.\".A, .A, !>![A,EA]2 z |\n\"G5\"\"^P.M.\".G, .G, !>![G,DG] \"^P.M.\".G, .G, !>![G,DG] \"^P.M.\".G, .G, |\n\"D5\"\"^P.M.\".D .D !>![DAd] \"^P.M.\".D .D !>![DAd]2 z |]",
     "goals": [
@@ -63,21 +118,51 @@
     "version": 3,
     "type": "mixed",
     "title": "Fraseo de Rock Clásico: pentatónica menor de La y dobles paradas",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "escala",
     "style": "rock",
     "level": 2,
-    "tags": ["escala", "rock", "pentatonica", "ligados", "dobles-paradas", "mano-izquierda", "ola-b"],
+    "tags": [
+      "escala",
+      "rock",
+      "pentatonica",
+      "ligados",
+      "dobles-paradas",
+      "mano-izquierda",
+      "ola-b"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 116, "step": 5 },
+    "tempo": {
+      "start": 76,
+      "target": 116,
+      "step": 5
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Am", "bars": 1, "section": "A" },
-      { "chord": "G", "bars": 1, "section": "A" },
-      { "chord": "F", "bars": 1, "section": "A" },
-      { "chord": "E7", "bars": 1, "section": "A" }
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E7",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"Am\"(A c) (d e) [dg]2 (e d) | \"G\"(c d) (e g) [dg]2 (d B) |\n\"F\"(A c) (d c) [Ac]2 (A G) | \"E7\"(E G) (A B) ^G4 |]",
     "goals": [
@@ -93,25 +178,64 @@
     "version": 3,
     "type": "mixed",
     "title": "Riff Hard Rock en La mixolidio: quintas, b3 y síncopa",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "ritmo",
     "style": "hard-rock",
     "level": 3,
-    "tags": ["ritmo", "hard-rock", "rock", "power", "sincopa", "mixolidio", "mano-derecha", "ola-b"],
+    "tags": [
+      "ritmo",
+      "hard-rock",
+      "rock",
+      "power",
+      "sincopa",
+      "mixolidio",
+      "mano-derecha",
+      "ola-b"
+    ],
     "key": "A",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 126, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 126,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "A5", "bars": 1, "section": "A" },
-      { "chord": "G5", "bars": 0.5, "section": "A" },
-      { "chord": "D5", "bars": 0.5, "section": "A" },
-      { "chord": "A5", "bars": 1, "section": "A" },
-      { "chord": "C5", "bars": 0.5, "section": "A" },
-      { "chord": "G5", "bars": 0.5, "section": "A" }
+      {
+        "chord": "A5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G5",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "D5",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "A5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C5",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "G5",
+        "bars": 0.5,
+        "section": "A"
+      }
     ],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:A clef=treble-8\n\"A5\"!>![A,EA]2 \"^P.M.\".A, .A, (=C C) E2 | \"G5\"!>![=G,D=G]3 !>![DAd]4 z |\n\"A5\"!>![A,EA]2 \"^P.M.\".A, .A, (=G E) D2 | \"C5\"!>![=C=G=c]3 \"G5\"!>![=G,D=G]4 z |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:A clef=treble-8\n\"A5\"!>![A,EA]2 \"^P.M.\".A, .A, (=C C) E2 | \"G5\"!>![=G,D=G]3 z \"D5\"!>![DAd]3 z |\n\"A5\"!>![A,EA]2 \"^P.M.\".A, .A, (=G E) D2 | \"C5\"!>![=C=G=c]3 z \"G5\"!>![=G,D=G]3 z |]",
     "goals": [
       "Acentuar los cambios sincopados hacia G5 y D5 dejando que el groove respire en los silencios.",
       "Dominar el roce característico del hard rock entre la 3.ª menor (=C) y la 3.ª mayor (C♯) sobre La."
@@ -125,23 +249,58 @@
     "version": 3,
     "type": "mixed",
     "title": "Tríadas Hard Rock sobre pedal de La (cuerdas 4–3–2)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "inversiones",
     "style": "hard-rock",
     "level": 3,
-    "tags": ["inversiones", "hard-rock", "rock", "triadas", "palm-muting", "mano-derecha", "ola-b"],
+    "tags": [
+      "inversiones",
+      "hard-rock",
+      "rock",
+      "triadas",
+      "palm-muting",
+      "mano-derecha",
+      "ola-b"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 88, "target": 132, "step": 6 },
+    "tempo": {
+      "start": 88,
+      "target": 132,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Am", "bars": 1, "section": "A" },
-      { "chord": "G/A", "bars": 1, "section": "A" },
-      { "chord": "F/A", "bars": 1, "section": "A" },
-      { "chord": "G/A", "bars": 1, "section": "A" }
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G/A",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F/A",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G/A",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "Am",
+        "bars": 0.5,
+        "section": "A"
+      }
     ],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"Am\"\"^P.M.\".A, .A, !>![EAc] \"^P.M.\".A, .A, !>![EAc] \"^P.M.\".A, .A, |\n\"G/A\"\"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, .A, |\n\"F/A\"\"^P.M.\".A, .A, !>![CFA] \"^P.M.\".A, .A, !>![CFA] \"^P.M.\".A, .A, |\n\"G/A\"\"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, !>![EAc]4 |]",
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=treble-8\n\"Am\"\"^P.M.\".A, .A, !>![EAc] \"^P.M.\".A, .A, !>![EAc] \"^P.M.\".A, .A, |\n\"G/A\"\"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, .A, |\n\"F/A\"\"^P.M.\".A, .A, !>![CFA] \"^P.M.\".A, .A, !>![CFA] \"^P.M.\".A, .A, |\n\"G/A\"\"^P.M.\".A, .A, !>![DGB] \"^P.M.\".A, \"Am\"!>![EAc]4 |]",
     "goals": [
       "Mantener el pedal en la 5.ª cuerda al aire (La) con palm muting mientras las tríadas descienden con nitidez.",
       "Evitar que suene la 1.ª cuerda al atacar las tríadas en el set de cuerdas 4–3–2."
@@ -155,20 +314,47 @@
     "version": 3,
     "type": "mixed",
     "title": "Legato Hard Rock en 3 notas por cuerda (Mi menor)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "hard-rock",
     "level": 4,
-    "tags": ["tecnica", "hard-rock", "rock", "ligados", "hammer-on", "pull-off", "mano-izquierda", "ola-b"],
+    "tags": [
+      "tecnica",
+      "hard-rock",
+      "rock",
+      "ligados",
+      "hammer-on",
+      "pull-off",
+      "mano-izquierda",
+      "ola-b"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 74, "target": 118, "step": 5 },
+    "tempo": {
+      "start": 74,
+      "target": 118,
+      "step": 5
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Em", "bars": 2, "section": "A" },
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "D", "bars": 1, "section": "A" }
+      {
+        "chord": "Em",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"Em\"(E F G A) (F G A B) (G A B c) (A B c d) |\n\"Em\"(B c d e) (d c B A) (c B A G) (B A G F) |\n\"C\"(G A B c) (A B c d) (B c d e) (c d e g) |\n\"D\"(f e d c) (e d c B) (d c B A) B4 |]",
     "goals": [
@@ -184,22 +370,49 @@
     "version": 3,
     "type": "mixed",
     "title": "Galopa Heavy Metal en semicorcheas con palm muting (Em – C – D)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "metal",
     "level": 3,
-    "tags": ["tecnica", "metal", "rock", "palm-muting", "pua-alterna", "semicorcheas", "mano-derecha", "ola-b"],
+    "tags": [
+      "tecnica",
+      "metal",
+      "rock",
+      "palm-muting",
+      "pua-alterna",
+      "semicorcheas",
+      "mano-derecha",
+      "ola-b"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 140, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 140,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "E5", "bars": 2, "section": "A" },
-      { "chord": "C5", "bars": 1, "section": "A" },
-      { "chord": "D5", "bars": 1, "section": "A" }
+      {
+        "chord": "E5",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "C5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D5",
+        "bars": 1,
+        "section": "A"
+      }
     ],
-    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"E5\"\"^P.M.\"E,2 E, E, E,2 E, E, E,2 E, E, !>![E,B,E]2 \"^P.M.\"E, E, |\n\"E5\"\"^P.M.\"E,2 E, E, E,2 E, E, !>![G,DG]2 \"^P.M.\"E, E, !>![F,CF]2 \"^P.M.\"E, E, |\n\"C5\"\"^P.M.\"C2 C C C2 C C C2 C C !>![CGc]2 \"^P.M.\"C C |\n\"D5\"\"^P.M.\"D2 D D D2 D D !>![DAd]4 !>![B,FB]4 |]",
+    "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"E5\"\"^P.M.\"E,2 E, E, E,2 E, E, E,2 E, E, !>![E,B,E]2 \"^P.M.\"E, E, |\n\"E5\"\"^P.M.\"E,2 E, E, E,2 E, E, !>![G,DG]2 \"^P.M.\"E, E, !>![F,^CF]2 \"^P.M.\"E, E, |\n\"C5\"\"^P.M.\"C2 C C C2 C C C2 C C !>![CGc]2 \"^P.M.\"C C |\n\"D5\"\"^P.M.\"D2 D D D2 D D !>![DAd]4 !>![B,FB]4 |]",
     "goals": [
       "Ejecutar cada célula de galopa (corchea + dos semicorcheas) con púa Abajo – Abajo–Arriba manteniendo la muñeca suelta.",
       "Subir gradualmente de 84 a 140 BPM sin apurar las dos semicorcheas ni convertirlas en tresillos."
@@ -213,20 +426,47 @@
     "version": 3,
     "type": "mixed",
     "title": "Riff Thrash / Metal en Mi frigio: pedal grave y tritono (E5 – F5 – Bb5)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "ritmo",
     "style": "metal",
     "level": 4,
-    "tags": ["ritmo", "metal", "palm-muting", "pua-alterna", "semicorcheas", "frigio", "mano-derecha", "ola-b"],
+    "tags": [
+      "ritmo",
+      "metal",
+      "palm-muting",
+      "pua-alterna",
+      "semicorcheas",
+      "frigio",
+      "mano-derecha",
+      "ola-b"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 88, "target": 144, "step": 6 },
+    "tempo": {
+      "start": 88,
+      "target": 144,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "E5", "bars": 2, "section": "A" },
-      { "chord": "F5", "bars": 1, "section": "A" },
-      { "chord": "E5", "bars": 1, "section": "A" }
+      {
+        "chord": "E5",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "F5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E5",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=treble-8\n\"E5\"\"^P.M.\"E,2 E,2 !>![=F,C=F]2 \"^P.M.\"E,2 E,2 !>![G,DG]2 \"^P.M.\"E,2 !>![_B,=F_B]2 |\n\"E5\"\"^P.M.\"E,2 E,2 !>![A,EA]2 \"^P.M.\"E,2 !>![G,DG]2 \"^P.M.\"E,2 !>![=F,C=F]4 |\n\"F5\"\"^P.M.\"=F,2 =F,2 !>![=F,C=F]2 \"^P.M.\"=F,2 =F,2 !>![G,DG]2 \"^P.M.\"E,2 !>![=F,C=F]2 |\n\"E5\"\"^P.M.\"E, E, E, E, !>![_B,=F_B]2 !>![A,EA]2 !>![G,DG]2 !>![=F,C=F]2 !>![E,B,E]4 |]",
     "goals": [
@@ -242,21 +482,52 @@
     "version": 3,
     "type": "mixed",
     "title": "Pedal-tone Neoclásico / Metal en La menor armónica (púa alterna)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "tecnica",
     "style": "metal",
     "level": 4,
-    "tags": ["tecnica", "metal", "pua-alterna", "menor-armonica", "semicorcheas", "mano-derecha", "mano-izquierda", "ola-b"],
+    "tags": [
+      "tecnica",
+      "metal",
+      "pua-alterna",
+      "menor-armonica",
+      "semicorcheas",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-b"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 124, "step": 6 },
+    "tempo": {
+      "start": 76,
+      "target": 124,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Am", "bars": 1, "section": "A" },
-      { "chord": "Dm", "bars": 1, "section": "A" },
-      { "chord": "E7", "bars": 1, "section": "A" },
-      { "chord": "Am", "bars": 1, "section": "A" }
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Dm",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E7",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Am clef=treble-8\n\"Am\"a e g e f e d e c e B e A e B e |\n\"Dm\"f d e d c d B d A d G d F d G d |\n\"E7\"^g e f e d e c e B e A e ^G e B e |\n\"Am\"a e c' e b e a e ^g e b e a4 |]",
     "goals": [
@@ -272,21 +543,52 @@
     "version": 3,
     "type": "mixed",
     "title": "Arpegios Metal / Progresivo en semicorcheas (Am – F – Dm – E7)",
-    "instruments": ["guitarra"],
+    "instruments": [
+      "guitarra"
+    ],
     "category": "arpegio",
     "style": "metal",
     "level": 5,
-    "tags": ["arpegio", "metal", "pua-alterna", "caged", "semicorcheas", "mano-derecha", "mano-izquierda", "ola-b"],
+    "tags": [
+      "arpegio",
+      "metal",
+      "pua-alterna",
+      "caged",
+      "semicorcheas",
+      "mano-derecha",
+      "mano-izquierda",
+      "ola-b"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 72, "target": 120, "step": 5 },
+    "tempo": {
+      "start": 72,
+      "target": 120,
+      "step": 5
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Am", "bars": 1, "section": "A" },
-      { "chord": "F", "bars": 1, "section": "A" },
-      { "chord": "Dm", "bars": 1, "section": "A" },
-      { "chord": "E7", "bars": 1, "section": "A" }
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Dm",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E7",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Am clef=treble-8\n\"Am\"A c e a c' a e c A c e a c' a e c |\n\"F\"F A c f a f c A F A c f a f c A |\n\"Dm\"D F A d f d A F D F A d f d A F |\n\"E7\"^G B d f ^g f d B E ^G B e ^g4 |]",
     "goals": [
@@ -302,21 +604,51 @@
     "version": 3,
     "type": "mixed",
     "title": "Rock Clásico al bajo: corcheas parejas y pasos (Em – C – G – D)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "ritmo",
     "style": "rock",
     "level": 1,
-    "tags": ["ritmo", "bajo", "rock", "corcheas", "alternancia", "mano-derecha", "ola-b"],
+    "tags": [
+      "ritmo",
+      "bajo",
+      "rock",
+      "corcheas",
+      "alternancia",
+      "mano-derecha",
+      "ola-b"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 124, "step": 6 },
+    "tempo": {
+      "start": 76,
+      "target": 124,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Em", "bars": 1, "section": "A" },
-      { "chord": "C", "bars": 1, "section": "A" },
-      { "chord": "G", "bars": 1, "section": "A" },
-      { "chord": "D", "bars": 1, "section": "A" }
+      {
+        "chord": "Em",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "C",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=bass\n\"Em\"E,, E,, E,, E,, E,, E,, G,, B,, | \"C\"C, C, C, C, C, C, B,, A,, |\n\"G\"G,, G,, G,, G,, G,, G,, A,, B,, | \"D\"D, D, D, D, D, C, B,, A,, |]",
     "goals": [
@@ -332,21 +664,51 @@
     "version": 3,
     "type": "mixed",
     "title": "Drive Rock en octavas y quintas: energía mixolidia (A – G – D – E)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "ritmo",
     "style": "rock",
     "level": 2,
-    "tags": ["ritmo", "bajo", "rock", "raiz y octava", "raiz y quinta", "mixolidio", "ola-b"],
+    "tags": [
+      "ritmo",
+      "bajo",
+      "rock",
+      "raiz y octava",
+      "raiz y quinta",
+      "mixolidio",
+      "ola-b"
+    ],
     "key": "A",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 130, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 130,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "A", "bars": 1, "section": "A" },
-      { "chord": "G", "bars": 1, "section": "A" },
-      { "chord": "D", "bars": 1, "section": "A" },
-      { "chord": "E", "bars": 1, "section": "A" }
+      {
+        "chord": "A",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:A clef=bass\n\"A\"A,, A, E, A, A,, A, =G, E, | \"G\"=G,, =G, D, =G, =G,, =G, E, D, |\n\"D\"D, A, D, A, D, F, A, F, | \"E\"E,, E, B,, E, E,, F,, G,, B,, |]",
     "goals": [
@@ -362,21 +724,52 @@
     "version": 3,
     "type": "mixed",
     "title": "Riff Hard Rock al unísono: pentatónica menor y blue note (Em)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "tecnica",
     "style": "hard-rock",
     "level": 3,
-    "tags": ["tecnica", "bajo", "hard-rock", "rock", "pentatonica", "ligados", "mano-izquierda", "ola-b"],
+    "tags": [
+      "tecnica",
+      "bajo",
+      "hard-rock",
+      "rock",
+      "pentatonica",
+      "ligados",
+      "mano-izquierda",
+      "ola-b"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 82, "target": 124, "step": 6 },
+    "tempo": {
+      "start": 82,
+      "target": 124,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "E5", "bars": 2, "section": "A" },
-      { "chord": "G5", "bars": 1, "section": "A" },
-      { "chord": "A5", "bars": 0.5, "section": "A" },
-      { "chord": "G5", "bars": 0.5, "section": "A" }
+      {
+        "chord": "E5",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "G5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "A5",
+        "bars": 0.5,
+        "section": "A"
+      },
+      {
+        "chord": "G5",
+        "bars": 0.5,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=bass\n\"E5\"E,,2 (G,, A,,) _B,, A,, G,, E,, | \"E5\"E,,2 (G,, A,,) B,,2 D,2 |\n\"G5\"G,,2 (B,, D,) E, D, B,, G,, | \"A5\"A,,2 (C, D,) \"G5\"G,,2 (B,, D,) |]",
     "goals": [
@@ -392,21 +785,52 @@
     "version": 3,
     "type": "mixed",
     "title": "Pedal de La en Hard Rock: resistencia y cortes sincopados",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "tecnica",
     "style": "hard-rock",
     "level": 3,
-    "tags": ["tecnica", "bajo", "hard-rock", "rock", "alternancia", "mano-derecha", "sincopa", "ola-b"],
+    "tags": [
+      "tecnica",
+      "bajo",
+      "hard-rock",
+      "rock",
+      "alternancia",
+      "mano-derecha",
+      "sincopa",
+      "ola-b"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 88, "target": 136, "step": 6 },
+    "tempo": {
+      "start": 88,
+      "target": 136,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Am", "bars": 1, "section": "A" },
-      { "chord": "G/A", "bars": 1, "section": "A" },
-      { "chord": "F/A", "bars": 1, "section": "A" },
-      { "chord": "E7", "bars": 1, "section": "A" }
+      {
+        "chord": "Am",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G/A",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F/A",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "E7",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/8\nK:Am clef=bass\n\"Am\"A,, A,, !>!A, A,, A,, !>!G, A,, A,, | \"G/A\"A,, A,, !>!G, A,, A,, !>!E, A,, A,, |\n\"F/A\"A,, A,, !>!F, A,, A,, !>!E, A,, A,, | \"E7\"E,, E,, !>!E, E,, !>!G, !>!^G, !>!B,2 |]",
     "goals": [
@@ -422,20 +846,47 @@
     "version": 3,
     "type": "mixed",
     "title": "Galopa Heavy Metal en bajo: alternancia veloz i–m / tres dedos (Em)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "category": "tecnica",
     "style": "metal",
     "level": 4,
-    "tags": ["tecnica", "bajo", "metal", "rock", "alternancia", "semicorcheas", "mano-derecha", "ola-b"],
+    "tags": [
+      "tecnica",
+      "bajo",
+      "metal",
+      "rock",
+      "alternancia",
+      "semicorcheas",
+      "mano-derecha",
+      "ola-b"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 144, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 144,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "E5", "bars": 2, "section": "A" },
-      { "chord": "C5", "bars": 1, "section": "A" },
-      { "chord": "D5", "bars": 1, "section": "A" }
+      {
+        "chord": "E5",
+        "bars": 2,
+        "section": "A"
+      },
+      {
+        "chord": "C5",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "D5",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Em clef=bass\n\"E5\"E,,2 E,, E,, E,,2 E,, E,, E,,2 E,, E,, E,,2 G,, B,, |\n\"E5\"E,,2 E,, E,, E,,2 E,, E,, G,,2 G,, G,, F,,2 F,, F,, |\n\"C5\"C,2 C, C, C,2 C, C, C,2 C, C, C,2 B,, A,, |\n\"D5\"D,2 D, D, D,2 D, D, D,2 C, B,, A,,2 G,, F,, |]",
     "goals": [
@@ -451,22 +902,54 @@
     "version": 3,
     "type": "mixed",
     "title": "Bajo 5 cuerdas Metal / Progresivo: riffs graves en Si menor (B0)",
-    "instruments": ["bajo"],
+    "instruments": [
+      "bajo"
+    ],
     "tuning": "bass-5",
     "category": "tecnica",
     "style": "metal",
     "level": 5,
-    "tags": ["tecnica", "bajo", "bajo-5", "metal", "rock", "semicorcheas", "sincopa", "mano-izquierda", "ola-b"],
+    "tags": [
+      "tecnica",
+      "bajo",
+      "bajo-5",
+      "metal",
+      "rock",
+      "semicorcheas",
+      "sincopa",
+      "mano-izquierda",
+      "ola-b"
+    ],
     "key": "Bm",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 136, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 136,
+      "step": 6
+    },
     "feeling": "straight",
     "comping": "rock-corcheas",
     "progression": [
-      { "chord": "Bm", "bars": 1, "section": "A" },
-      { "chord": "G", "bars": 1, "section": "A" },
-      { "chord": "Em", "bars": 1, "section": "A" },
-      { "chord": "F#7", "bars": 1, "section": "A" }
+      {
+        "chord": "Bm",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "G",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "Em",
+        "bars": 1,
+        "section": "A"
+      },
+      {
+        "chord": "F#7",
+        "bars": 1,
+        "section": "A"
+      }
     ],
     "abc": "X:1\nM:4/4\nL:1/16\nK:Bm clef=bass\n\"Bm\"!>!B,,,2 B,,, B,,, D,,2 B,,,2 !>!F,,2 B,,, B,,, E,,2 D,,2 |\n\"G\"!>!G,,2 G,, G,, B,,2 G,,2 !>!D,2 G,, G,, C,2 B,,2 |\n\"Em\"!>!E,,2 E,, E,, G,,2 E,,2 !>!B,,2 E,, E,, A,,2 G,,2 |\n\"F#7\"!>!F,,2 F,, F,, ^A,,2 F,,2 !>!C,2 ^A,, F,, E,,2 D,,2 |]",
     "goals": [

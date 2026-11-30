@@ -36,11 +36,7 @@
       "bajo": "Alterná patrón shuffle (raíz–3.ª–5.ª–6.ª) y notas de paso cromáticas al llegar al compás 5 (IV7) y al 9 (V7).",
       "piano": "Acordes dominantes con séptima y novena, comping con swing en mano derecha y walking o bajos en octavas en mano izquierda."
     },
-    "comping": {
-      "pattern": "shuffle",
-      "beatsPerBar": 4,
-      "feeling": "shuffle"
-    },
+    "comping": "shuffle",
     "progression": [
       {
         "chord": "A7",
@@ -125,11 +121,7 @@
       "bajo": "Resolvé cada cambio de acorde en el tiempo 1 con aproximación cromática o diatónica desde el tiempo 4.",
       "piano": "Acordes dominantes con séptima y novena, comping con swing en mano derecha y walking o bajos en octavas en mano izquierda."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "F7",
@@ -238,11 +230,7 @@
       "bajo": "Usá la tercera menor en el tiempo 2 y descendé por semitono de F7 a E7 en los compases 9 y 10.",
       "piano": "Acordes dominantes con séptima y novena, comping con swing en mano derecha y walking o bajos en octavas en mano izquierda."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Am7",
@@ -330,11 +318,7 @@
       "bajo": "Alterná blancas profundas (pedal en 2 tiempos) en los primeros 4 compases y pasá a walking tranquilo en el IVm.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "balada-lenta",
-      "beatsPerBar": 4,
-      "feeling": "ballad"
-    },
+    "comping": "balada-lenta",
     "progression": [
       {
         "chord": "Am6",
@@ -468,11 +452,7 @@
       "bajo": "Mantené la cuenta exacta de los 16 compases en Dm7 para entrar con seguridad al salto cromático de Ebm7 en la sección B.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Dm7",
@@ -561,11 +541,7 @@
       "bajo": "Construí un walking claro sobre dos compases por acorde antes de acelerar el ritmo armónico en la sección C.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Cmaj7",
@@ -719,11 +695,7 @@
       "bajo": "Conectá el ciclo de cuartas diatónicas y el descenso cromático Gm7–C7–Fm7–Bb7 en la sección C.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Cm7",
@@ -916,11 +888,7 @@
       "bajo": "Tocá bajo de bossa en 2 (negra con puntillo + corchea anticipada, alternando raíz y quinta).",
       "piano": "Bajo de bossa (negra con puntillo + corchea) en mano izquierda y acordes con extensiones (maj9, 6/9, 13) con clave sincopada en derecha."
     },
-    "comping": {
-      "pattern": "bossa",
-      "beatsPerBar": 4,
-      "feeling": "bossa"
-    },
+    "comping": "bossa",
     "progression": [
       {
         "chord": "Cm7",
@@ -1034,11 +1002,7 @@
       "bajo": "Alterná movimiento por grados conjuntos y saltos de cuarta limpios para realzar el ciclo armónico.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Am7",
@@ -1257,11 +1221,7 @@
       "bajo": "Alterná 2 tiempos por acorde en las secciones A con walking en negras fluidas durante el puente en F y G.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Dm7",
@@ -1535,11 +1495,7 @@
       "bajo": "Mantené un walking impulsivo hacia adelante y remarcá la bajada Cmaj7 → C7 hacia el puente en Fmaj7.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Cmaj7",
@@ -1698,11 +1654,7 @@
       "bajo": "Resaltá la subida cromática Bb → B natural → C (bajo de F7/C) en los compases 5–7.",
       "piano": "Acordes dominantes con séptima y novena, comping con swing en mano derecha y walking o bajos en octavas en mano izquierda."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "F7",
@@ -1830,11 +1782,7 @@
       "bajo": "Entrená resistencia y claridad de articulación en walking up-tempo, con bajada Ab7 → G7 bien definida.",
       "piano": "Acordes dominantes con séptima y novena, comping con swing en mano derecha y walking o bajos en octavas en mano izquierda."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Cm7",
@@ -1918,11 +1866,7 @@
       "bajo": "Tocá en tiempo de balada (blancas cantables o walking muy espaciado) respetando el espacio armónico.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "balada-lenta",
-      "beatsPerBar": 4,
-      "feeling": "ballad"
-    },
+    "comping": "balada-lenta",
     "progression": [
       {
         "chord": "Ebmaj7",
@@ -2195,11 +2139,7 @@
       "bajo": "Mantené la figura de bossa en 2 estable en los 16 compases del puente modulante.",
       "piano": "Bajo de bossa (negra con puntillo + corchea) en mano izquierda y acordes con extensiones (maj9, 6/9, 13) con clave sincopada en derecha."
     },
-    "comping": {
-      "pattern": "bossa",
-      "beatsPerBar": 4,
-      "feeling": "bossa"
-    },
+    "comping": "bossa",
     "progression": [
       {
         "chord": "Fmaj7",
@@ -2378,11 +2318,7 @@
       "bajo": "Alterná movimiento lineal de 2 tiempos en las secciones A y construí arcos melódicos largos sobre D7–G7–C7–F7 en la sección B.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Bbmaj7",
@@ -2681,11 +2617,7 @@
       "bajo": "Practicá el paso suave por semitono en Cmaj7 → Cm7, Gmaj7 → Am7 y el final Dbmaj7 → Dbm7 → Cm7 → Bdim7 → Bbm7.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Fm7",
@@ -2903,11 +2835,7 @@
       "bajo": "En la sección A (2 tiempos por acorde) priorizá raíz + nota de paso precisa; en la sección B abrí el walking sobre los ii–V–I.",
       "piano": "Voicings shell (R–7 / R–3) o rootless (tipo A/B) en mano izquierda, comping rítmico y conducción mínima de notas guía."
     },
-    "comping": {
-      "pattern": "swing-negras",
-      "beatsPerBar": 4,
-      "feeling": "swing"
-    },
+    "comping": "swing-negras",
     "progression": [
       {
         "chord": "Bmaj7",

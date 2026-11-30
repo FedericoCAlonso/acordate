@@ -774,12 +774,12 @@ test('Auditoría musicológica v1.6.1: Asturias (urtext Em), Bach BWV 1007 (D/G)
 
   const asturias = catalog.find((p) => p.id === 'rep-clas-albeniz-asturias');
   assert.ok(asturias);
-  assert.match(asturias.abc, /"p"E z "p"B z "p"c z \| "p"A z "p"B z "p"G z \| "p"A z "p"F z "p"G z \| "p"E z "p"F z "p"\^D z/);
+  assert.match(asturias.abc, /"_p"E z "_p"B z "_p"c z \| "_p"A z "_p"B z "_p"G z \| "_p"A z "_p"F z "_p"G z \| "_p"E z "_p"F z "_p"\^D z/);
 
   const celloGuitar = catalog.find((p) => p.id === 'rep-clas-bach-cello-1007');
   assert.ok(celloGuitar);
-  assert.match(celloGuitar.abc, /"p"\^G"i"d"m"e"i"d "m"e"i"d"m"e"i"d/);
-  assert.match(celloGuitar.abc, /"p"A"i"e"m"a"i"\^g "m"a"i"e"m"d"i"e/);
+  assert.match(celloGuitar.abc, /"_p"\^G"\^i"d"\^m"e"\^i"d "\^m"e"\^i"d"\^m"e"\^i"d/);
+  assert.match(celloGuitar.abc, /"_p"A"\^i"e"\^m"a"\^i"\^g "\^m"a"\^i"e"\^m"d"\^i"e/);
 
   const celloBass = catalog.find((p) => p.id === 'rep-bass-bach-cello-suite1');
   assert.ok(celloBass);
@@ -788,8 +788,8 @@ test('Auditoría musicológica v1.6.1: Asturias (urtext Em), Bach BWV 1007 (D/G)
 
   const romance = catalog.find((p) => p.id === 'rep-clas-romance-anonimo');
   assert.ok(romance);
-  assert.match(romance.abc, /"a"\(3\^d"m"A"i"F/);
-  assert.doesNotMatch(romance.abc, /"a"\(3\^d"m"A"i"\^D/);
+  assert.match(romance.abc, /\(3"\^a"\^d"\^m"A"\^i"F/);
+  assert.doesNotMatch(romance.abc, /\(3"\^a"\^d"\^m"A"\^i"\^D/);
 
   const saints = catalog.find((p) => p.id === 'rep-trad-saints');
   assert.match(saints.abc, /"C7"G2 G F/);
@@ -800,4 +800,91 @@ test('Auditoría musicológica v1.6.1: Asturias (urtext Em), Bach BWV 1007 (D/G)
 
   const greensleeves = catalog.find((p) => p.id === 'rep-trad-greensleeves');
   assert.match(greensleeves.abc, /"C"g3 g3\/2 f\/ e/);
+});
+
+test('Auditoría integral v1.12.2 (7 catálogos): sintaxis ABC 2.1, %%staves (1 2), voicings, armonía, Hanon n.º 2 y comping unificado', async () => {
+  const catalog = await loadBuiltinCatalog();
+  const byId = (id) => {
+    const found = catalog.find((p) => p.id === id);
+    assert.ok(found, `Debe existir ${id}`);
+    return found;
+  };
+
+  // 1) Integridad global ABC 2.1 sobre todo el catálogo
+  for (const p of catalog) {
+    if (p.comping !== undefined && p.comping !== null) {
+      assert.equal(typeof p.comping, 'string', `${p.id}: comping debe ser string`);
+    }
+    if (!p.abc) continue;
+    assert.equal(validateAbcMeasures(p.abc).valid, true, `${p.id}: suma de compases exacta`);
+    assert.doesNotMatch(p.abc, /"[^"]*"\(3/, `${p.id}: no debe colocar anotaciones antes de (3`);
+    if (/\bV:2\b/.test(p.abc)) {
+      assert.match(p.abc, /%%staves/, `${p.id}: toda pieza a 2 voces debe declarar %%staves`);
+      if (p.instruments.includes('guitarra-clasica')) {
+        assert.match(p.abc, /%%staves \(1 2\)/, `${p.id}: guitarra clásica polifónica usa %%staves (1 2)`);
+      }
+    }
+    const quotedTokens = [...p.abc.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+    for (const tok of quotedTokens) {
+      assert.ok(!['p', 'i', 'm', 'a'].includes(tok), `${p.id}: no debe tener digitación "${tok}" sin ^/_`);
+    }
+  }
+
+  // 2) Groove & Neo-Soul: c.4 completo en funk y voicings ejecutables de 4 notas en neo-soul
+  assert.match(byId('g-ola-a-funk-triadas-nile').abc, /\.\[\^Gdg\]2 z2 \|\]/);
+  const neo = byId('g-ola-a-neosoul-slides-fills');
+  assert.match(neo.abc, /\[G,FBa\]4/);
+  assert.match(neo.abc, /\[CEBa\]4/);
+  assert.match(neo.abc, /\[FAeg\]4/);
+  assert.match(neo.abc, /\[DFce\]4/);
+
+  // 3) Rock & Metal: F#5 en galopa, D5 alineado a tiempo 3 en mixolidio y resolución Am en tríadas
+  assert.match(byId('g-ola-b-metal-galopa').abc, /!>!\[F,\^CF\]2/);
+  const mixo = byId('g-ola-b-hardrock-riff-mixolidio');
+  assert.match(mixo.abc, /"G5"!>!\[=G,D=G\]3 z "D5"!>!\[DAd\]3 z \|/);
+  assert.match(mixo.abc, /"C5"!>!\[=C=G=c\]3 z "G5"!>!\[=G,D=G\]3 z \|\]/);
+  const tri = byId('g-ola-b-hardrock-triadas-inversiones');
+  assert.match(tri.abc, /"Am"!>!\[EAc\]4 \|\]/);
+  assert.deepEqual(
+    tri.progression.slice(-2).map((c) => [c.chord, c.bars]),
+    [['G/A', 0.5], ['Am', 0.5]]
+  );
+
+  // 4) Catálogo base: %%staves (1 2), G#7 sin choque de Do#, bajo 1FPC y tags limpios
+  for (const id of ['gc-n3-lectura-01', 'gc-n4-lectura-01', 'gc-n5-lectura-01']) {
+    const p = byId(id);
+    assert.match(p.abc, /%%staves \(1 2\)/);
+    assert.match(p.abc, /V:1 stem=up/);
+    assert.match(p.abc, /V:2 stem=down/);
+  }
+  assert.match(byId('gc-n5-acordes-01').abc, /"G#7"G,\^B,DF \^BFD\^B,/);
+  assert.match(byId('b-n1-escala-01').notes, /1–2–3–4|un dedo por traste/i);
+  assert.ok(!byId('gc-n2-lectura-01').tags.includes('ligaduras'));
+
+  // 5) Piano: Claro de Luna sin prefijo antes de (3 y Hanon n.º 2 sin duplicado
+  assert.match(byId('rep-piano-beethoven-claro-de-luna').abc, /\(3"\^1"G,CE/);
+  assert.equal(catalog.find((p) => p.id === 'p-ola-c-hanon-n1'), undefined);
+  const hanon2 = byId('p-ola-c-hanon-n2');
+  assert.match(hanon2.title, /n\.º 2/);
+  assert.match(hanon2.abc, /"\^1"C"\^2"E"\^5"A"\^4"G "\^3"F"\^4"G"\^3"F"\^2"E/);
+
+  // 6) Tradicional & Latinoamericano: Julia Florida polifónica y Saints en anacrusa exacta de 16 compases (64 tiempos)
+  const julia = byId('rep-lat-julia-florida');
+  assert.match(julia.abc, /%%staves \(1 2\)/);
+  assert.match(julia.abc, /"_p"D2 "\^i"A/);
+  const saints = byId('rep-trad-saints');
+  assert.match(saints.abc, /\nC E F \| "C"G4-/);
+  const saintsTl = new AbcService().extractTimeline(null, saints.abc, { instrument: 'guitarra' });
+  assert.equal(saintsTl.totalBeats, 64, 'When the Saints debe sumar exactamente 64 tiempos (16 compases en 4/4)');
+
+  // 7) JSON crudo de Jazz y Tradicional con comping unificado como string
+  const fs = await import('node:fs');
+  for (const file of ['src/data/repertoireJazz.json', 'src/data/repertoireTraditional.json']) {
+    const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const item of raw) {
+      if (item.comping !== undefined) {
+        assert.equal(typeof item.comping, 'string', `${file} → ${item.id} debe declarar comping como string`);
+      }
+    }
+  }
 });

@@ -362,7 +362,7 @@
       "Alternar dedos índice y medio de mano derecha",
       "Silenciar las cuerdas vecinas para evitar resonancias"
     ],
-    "notes": "Tocá con dedos 1-2-4 en posición II para no estirar de más la mano izquierda.",
+    "notes": "Tocá con digitación de un dedo por traste (1–2–3–4) en posición II (trastes 2 a 5), usando el dedo 3 en Si (traste 4 de la 1.ª cuerda) para mantener la mano alineada sin desplazamientos.",
     "origin": "builtin",
     "createdAt": "2026-11-19T00:00:00Z"
   },
@@ -580,7 +580,8 @@
     "level": 2,
     "tags": [
       "fa mayor",
-      "ligaduras",
+      "fraseo",
+      "legato",
       "primera posición"
     ],
     "key": "F",
@@ -1054,7 +1055,7 @@
       "target": 112,
       "step": 5
     },
-    "abc": "X:1\nT:Estudio sencillo a 2 voces en Am\nM:3/4\nL:1/4\nK:C clef=treble-8\nV:1\nc B A | d c B | e d c | B3 |\nc B A | G F E | ^G B d | c3 |]\nV:2\nA,3 | D3 | C3 | E,3 |\nA,3 | B,3 | E,3 | A,3 |]",
+    "abc": "X:1\nT:Estudio sencillo a 2 voces en Am\nM:3/4\nL:1/4\nK:C clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nc B A | d c B | e d c | B3 |\nc B A | G F E | ^G B d | c3 |]\nV:2 stem=down\nA,3 | D3 | C3 | E,3 |\nA,3 | B,3 | E,3 | A,3 |]",
     "fingerings": {},
     "goals": [
       "Destacar la melodía superior (i-m-a) sobre el bajo sostenido (p)",
@@ -1465,7 +1466,7 @@
       "target": 136,
       "step": 5
     },
-    "abc": "X:1\nT:Contrapunto a 2 voces en Dm\nM:4/4\nL:1/8\nK:Dm clef=treble-8\nV:1\nd2 ef g2 fe | f2 ed ^c2 A2 | d2 fe d2 cB | A4- A2 z2 |\nB2 AG A2 GF | G2 FE F2 D2 | E2 FG A2 ^c2 | d6 z2 |]\nV:2\nD4 B,4 | A,4 A,4 | F,4 G,4 | A,4 G,2 F,2 |\nG,4 F,4 | E,4 F,4 | A,4 A,4 | D6 z2 |]",
+    "abc": "X:1\nT:Contrapunto a 2 voces en Dm\nM:4/4\nL:1/8\nK:Dm clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nd2 ef g2 fe | f2 ed ^c2 A2 | d2 fe d2 cB | A4- A2 z2 |\nB2 AG A2 GF | G2 FE F2 D2 | E2 FG A2 ^c2 | d6 z2 |]\nV:2 stem=down\nD4 B,4 | A,4 A,4 | F,4 G,4 | A,4 G,2 F,2 |\nG,4 F,4 | E,4 F,4 | A,4 A,4 | D6 z2 |]",
     "fingerings": {},
     "goals": [
       "Mantener independencia rítmica y dinámica entre melodía y bajo",
@@ -1916,7 +1917,7 @@
       "target": 164,
       "step": 5
     },
-    "abc": "X:1\nT:Secuencia romántica en Mi\nM:4/4\nL:1/8\nK:E clef=treble-8\n\"E\"E,B,EG BGEB, | \"G#7\"G,^B,DF cFD^B, | \"C#m\"CGce gecG | \"A\"A,EAE cAEA |\n\"F#m7\"F,CAE cAEC | \"B7\"B,DAf BAFD | \"E\"E,B,EG B4 |]",
+    "abc": "X:1\nT:Secuencia romántica en Mi\nM:4/4\nL:1/8\nK:E clef=treble-8\n\"E\"E,B,EG BGEB, | \"G#7\"G,^B,DF ^BFD^B, | \"C#m\"CGce gecG | \"A\"A,EAE cAEA |\n\"F#m7\"F,CAE cAEC | \"B7\"B,DAf BAFD | \"E\"E,B,EG B4 |]",
     "fingerings": {},
     "goals": [
       "Sostener claridad polifónica en cambios de cejilla a alta velocidad",
@@ -1947,7 +1948,7 @@
       "target": 160,
       "step": 5
     },
-    "abc": "X:1\nT:Preludio polifónico en Re\nM:3/4\nL:1/8\nK:D clef=treble-8\nV:1\n\"D\"f2 ed cB | \"Bm\"d2 cB AG | \"Em7\"B2 AG FE | \"A7\"A4 G2 |\n\"D\"f2 ga bf | \"G\"g2 fe dB | \"A7\"c2 eA gc | \"D\"d6 |]\nV:2\nD2 A2 F2 | B,2 F2 D2 | E,2 B,2 G2 | A,2 E2 C2 |\nD2 A2 d2 | G,2 D2 B2 | A,2 E2 A2 | D6 |]",
+    "abc": "X:1\nT:Preludio polifónico en Re\nM:3/4\nL:1/8\nK:D clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"D\"f2 ed cB | \"Bm\"d2 cB AG | \"Em7\"B2 AG FE | \"A7\"A4 G2 |\n\"D\"f2 ga bf | \"G\"g2 fe dB | \"A7\"c2 eA gc | \"D\"d6 |]\nV:2 stem=down\nD2 A2 F2 | B,2 F2 D2 | E,2 B,2 G2 | A,2 E2 C2 |\nD2 A2 d2 | G,2 D2 B2 | A,2 E2 A2 | D6 |]",
     "fingerings": {},
     "goals": [
       "Equilibrar los planos sonoros: melodía cantabile y bajo profundo",

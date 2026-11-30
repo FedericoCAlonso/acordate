@@ -1,8 +1,8 @@
 /**
- * Versión del caché estático de la PWA Acordate (v42 · App v1.12.1: auditoría técnico-musicológica de techniqueCatalog — %%staves (1 2), tresillos ABC 2.1, ejecutabilidad física en guitarra clásica/bajo 5c, dobles paradas, comping/metadatos y síntesis real de ghost notes "^x").
+ * Versión del caché estático de la PWA Acordate (v43 · App v1.12.2: auditoría integral de los 7 catálogos restantes — %%staves (1 2), digitaciones ABC 2.1, tresillos, voicings neo-soul, compás funk, galopa metal, alineación hard rock, G#7, Hanon n.º 2, anacrusa de Saints y comping unificado).
  * Incrementar esta versión ante cambios de archivos para renovar el caché offline.
  */
-const CACHE_NAME = 'acordate-static-v42';
+const CACHE_NAME = 'acordate-static-v43';
 
 /**
  * Lista completa de recursos locales precacheados para garantizar funcionamiento 100% offline

@@ -4,13 +4,25 @@
     "version": 3,
     "type": "melody",
     "title": "Giuliani — Estudio de arpegios Op. 1a n.º 1 (C – G7)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 1,
-    "tags": ["repertorio", "clasica", "arpegio", "p-i-m-a", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "arpegio",
+      "p-i-m-a",
+      "dominio-publico"
+    ],
     "key": "C",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 100, "step": 4 },
+    "tempo": {
+      "start": 60,
+      "target": 100,
+      "step": 4
+    },
     "form": "8 compases (arpegio p-i-m-a)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -20,8 +32,17 @@
     "focus": {
       "guitarra-clasica": "Mantené la mano derecha relajada y estable sobre la boca: pulgar (p) en bajos alternados y dedos i–m–a tirando sin tensión en cuerdas 3–2–1."
     },
-    "harmonicAnalysis": ["I", "V7", "I", "V7", "I", "V7", "I", "I"],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=treble-8\nV:1 stem=up\nz \"i\"G \"m\"c \"a\"e z \"i\"G \"m\"c \"a\"e | z \"i\"G \"m\"B \"a\"f z \"i\"G \"m\"B \"a\"f |\nz \"i\"G \"m\"c \"a\"e z \"i\"G \"m\"c \"a\"e | z \"i\"G \"m\"B \"a\"f z \"i\"G \"m\"d \"a\"f |\nz \"i\"G \"m\"c \"a\"e z \"i\"G \"m\"c \"a\"e | z \"i\"G \"m\"B \"a\"f z \"i\"G \"m\"B \"a\"f |\nz \"i\"G \"m\"c \"a\"e z \"i\"G \"m\"c \"a\"e | [Gce]8 |]\nV:2 stem=down\n\"p\"C4 \"p\"E4 | \"p\"G,4 \"p\"D4 |\n\"p\"C4 \"p\"E4 | \"p\"G,4 \"p\"B,4 |\n\"p\"C4 \"p\"E4 | \"p\"G,4 \"p\"D4 |\n\"p\"C4 \"p\"G,4 | \"p\"C8 |]",
+    "harmonicAnalysis": [
+      "I",
+      "V7",
+      "I",
+      "V7",
+      "I",
+      "V7",
+      "I",
+      "I"
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:C clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz \"^i\"G \"^m\"c \"^a\"e z \"^i\"G \"^m\"c \"^a\"e | z \"^i\"G \"^m\"B \"^a\"f z \"^i\"G \"^m\"B \"^a\"f |\nz \"^i\"G \"^m\"c \"^a\"e z \"^i\"G \"^m\"c \"^a\"e | z \"^i\"G \"^m\"B \"^a\"f z \"^i\"G \"^m\"d \"^a\"f |\nz \"^i\"G \"^m\"c \"^a\"e z \"^i\"G \"^m\"c \"^a\"e | z \"^i\"G \"^m\"B \"^a\"f z \"^i\"G \"^m\"B \"^a\"f |\nz \"^i\"G \"^m\"c \"^a\"e z \"^i\"G \"^m\"c \"^a\"e | [Gce]8 |]\nV:2 stem=down\n\"_p\"C4 \"_p\"E4 | \"_p\"G,4 \"_p\"D4 |\n\"_p\"C4 \"_p\"E4 | \"_p\"G,4 \"_p\"B,4 |\n\"_p\"C4 \"_p\"E4 | \"_p\"G,4 \"_p\"D4 |\n\"_p\"C4 \"_p\"G,4 | \"_p\"C8 |]",
     "notes": "Dejá sonando los bajos mientras articulás el arpegio superior. Probá luego variar la fórmula a p–a–m–i y p–i–m–a–m–i.",
     "goals": [
       "Igualar el volumen y el timbre de los dedos i, m y a.",
@@ -35,13 +56,26 @@
     "version": 3,
     "type": "melody",
     "title": "Carulli — Vals en Do (Op. 241)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 1,
-    "tags": ["repertorio", "clasica", "vals", "3/4", "dos-voces", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "vals",
+      "3/4",
+      "dos-voces",
+      "dominio-publico"
+    ],
     "key": "C",
     "timeSignature": "3/4",
-    "tempo": { "start": 76, "target": 116, "step": 6 },
+    "tempo": {
+      "start": 76,
+      "target": 116,
+      "step": 6
+    },
     "form": "16 compases (AB, vals a 2 voces)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -51,8 +85,25 @@
     "focus": {
       "guitarra-clasica": "Separación clara entre el bajo con pulgar (p) en el tiempo 1 y la melodía cantable con índice y medio (i–m) en primera posición."
     },
-    "harmonicAnalysis": ["I", "V7", "V7", "I", "I", "V7", "V7", "I", "V7", "I", "V7", "I", "ii", "I", "V7", "I"],
-    "abc": "X:1\nM:3/4\nL:1/4\nK:C clef=treble-8\nV:1 stem=up\n\"m\"e \"i\"c \"m\"e | \"m\"d \"i\"B \"m\"d | \"m\"d \"i\"B \"m\"d | \"m\"c \"i\"G \"m\"c |\n\"m\"e \"i\"c \"m\"e | \"m\"f \"i\"d \"m\"B | \"m\"d \"i\"B \"m\"G | \"i\"c3 |\n\"m\"d \"i\"B \"m\"G | \"m\"e \"i\"c \"m\"G | \"m\"f \"i\"d \"m\"B | \"m\"e \"i\"c \"m\"G |\n\"m\"f \"i\"d \"m\"A | \"m\"e \"i\"c \"m\"G | \"m\"d \"i\"B \"m\"G | \"i\"c3 |]\nV:2 stem=down\n\"p\"C3 | \"p\"G,3 | \"p\"G,3 | \"p\"C3 |\n\"p\"C3 | \"p\"G,3 | \"p\"G,3 | \"p\"C3 |\n\"p\"G,3 | \"p\"C3 | \"p\"G,3 | \"p\"C3 |\n\"p\"D3 | \"p\"C3 | \"p\"G,3 | \"p\"C3 |]",
+    "harmonicAnalysis": [
+      "I",
+      "V7",
+      "V7",
+      "I",
+      "I",
+      "V7",
+      "V7",
+      "I",
+      "V7",
+      "I",
+      "V7",
+      "I",
+      "ii",
+      "I",
+      "V7",
+      "I"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/4\nK:C clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^m\"e \"^i\"c \"^m\"e | \"^m\"d \"^i\"B \"^m\"d | \"^m\"d \"^i\"B \"^m\"d | \"^m\"c \"^i\"G \"^m\"c |\n\"^m\"e \"^i\"c \"^m\"e | \"^m\"f \"^i\"d \"^m\"B | \"^m\"d \"^i\"B \"^m\"G | \"^i\"c3 |\n\"^m\"d \"^i\"B \"^m\"G | \"^m\"e \"^i\"c \"^m\"G | \"^m\"f \"^i\"d \"^m\"B | \"^m\"e \"^i\"c \"^m\"G |\n\"^m\"f \"^i\"d \"^m\"A | \"^m\"e \"^i\"c \"^m\"G | \"^m\"d \"^i\"B \"^m\"G | \"^i\"c3 |]\nV:2 stem=down\n\"_p\"C3 | \"_p\"G,3 | \"_p\"G,3 | \"_p\"C3 |\n\"_p\"C3 | \"_p\"G,3 | \"_p\"G,3 | \"_p\"C3 |\n\"_p\"G,3 | \"_p\"C3 | \"_p\"G,3 | \"_p\"C3 |\n\"_p\"D3 | \"_p\"C3 | \"_p\"G,3 | \"_p\"C3 |]",
     "notes": "Usá el modo «Voces: Melodía / Bajo» para estudiar primero cada voz por separado antes de juntarlas.",
     "goals": [
       "Mantener el pulso ternario elegante sin acentuar el tiempo 3.",
@@ -66,13 +117,26 @@
     "version": 3,
     "type": "melody",
     "title": "Sor — Lección Op. 31 n.º 1 en Do (2 voces)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 1,
-    "tags": ["repertorio", "clasica", "sor", "dos-voces", "primera-posicion", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "sor",
+      "dos-voces",
+      "primera-posicion",
+      "dominio-publico"
+    ],
     "key": "C",
     "timeSignature": "3/4",
-    "tempo": { "start": 72, "target": 108, "step": 4 },
+    "tempo": {
+      "start": 72,
+      "target": 108,
+      "step": 4
+    },
     "form": "16 compases (AB, Andante)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -82,8 +146,25 @@
     "focus": {
       "guitarra-clasica": "Practicá el equilibrio sonoro entre dos voces paralelas: el pulgar en la voz inferior no debe tapar la línea melódica superior."
     },
-    "harmonicAnalysis": ["I", "V6", "I", "V", "I", "ii", "V", "I", "V", "I", "V6", "I", "IV", "I6/4", "V", "I"],
-    "abc": "X:1\nM:3/4\nL:1/4\nK:C clef=treble-8\nV:1 stem=up\n\"m\"e2 \"i\"c | \"m\"d2 \"i\"B | \"m\"c2 \"i\"G | \"m\"B2 \"i\"G |\n\"m\"e2 \"i\"c | \"m\"f2 \"i\"d | \"m\"d2 \"i\"B | \"i\"c3 |\n\"m\"d2 \"i\"B | \"m\"e2 \"i\"c | \"m\"d2 \"i\"B | \"m\"c2 \"i\"G |\n\"m\"A2 \"i\"c | \"m\"e2 \"i\"c | \"m\"d2 \"i\"B | \"i\"c3 |]\nV:2 stem=down\n\"p\"C2 \"p\"E | \"p\"B,2 \"p\"G, | \"p\"C2 \"p\"E | \"p\"G,3 |\n\"p\"C2 \"p\"E | \"p\"D2 \"p\"F | \"p\"G,2 \"p\"G, | \"p\"C3 |\n\"p\"G,2 \"p\"D | \"p\"C2 \"p\"E | \"p\"B,2 \"p\"G, | \"p\"C2 \"p\"E |\n\"p\"F2 \"p\"A, | \"p\"G,2 \"p\"G, | \"p\"G,2 \"p\"G, | \"p\"C3 |]",
+    "harmonicAnalysis": [
+      "I",
+      "V6",
+      "I",
+      "V",
+      "I",
+      "ii",
+      "V",
+      "I",
+      "V",
+      "I",
+      "V6",
+      "I",
+      "IV",
+      "I6/4",
+      "V",
+      "I"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/4\nK:C clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^m\"e2 \"^i\"c | \"^m\"d2 \"^i\"B | \"^m\"c2 \"^i\"G | \"^m\"B2 \"^i\"G |\n\"^m\"e2 \"^i\"c | \"^m\"f2 \"^i\"d | \"^m\"d2 \"^i\"B | \"^i\"c3 |\n\"^m\"d2 \"^i\"B | \"^m\"e2 \"^i\"c | \"^m\"d2 \"^i\"B | \"^m\"c2 \"^i\"G |\n\"^m\"A2 \"^i\"c | \"^m\"e2 \"^i\"c | \"^m\"d2 \"^i\"B | \"^i\"c3 |]\nV:2 stem=down\n\"_p\"C2 \"_p\"E | \"_p\"B,2 \"_p\"G, | \"_p\"C2 \"_p\"E | \"_p\"G,3 |\n\"_p\"C2 \"_p\"E | \"_p\"D2 \"_p\"F | \"_p\"G,2 \"_p\"G, | \"_p\"C3 |\n\"_p\"G,2 \"_p\"D | \"_p\"C2 \"_p\"E | \"_p\"B,2 \"_p\"G, | \"_p\"C2 \"_p\"E |\n\"_p\"F2 \"_p\"A, | \"_p\"G,2 \"_p\"G, | \"_p\"G,2 \"_p\"G, | \"_p\"C3 |]",
     "notes": "Ideal como primer estudio polifónico formal de Fernando Sor en primera posición.",
     "goals": [
       "Tocar ambas voces simultáneamente sin arpegiar inadvertidamente las notas que caen juntas.",
@@ -97,13 +178,26 @@
     "version": 3,
     "type": "melody",
     "title": "Carcassi — Estudio Op. 60 n.º 3 en La mayor (inicio)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "clasica", "carcassi", "arpegio", "3/4", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "carcassi",
+      "arpegio",
+      "3/4",
+      "dominio-publico"
+    ],
     "key": "A",
     "timeSignature": "3/4",
-    "tempo": { "start": 64, "target": 96, "step": 4 },
+    "tempo": {
+      "start": 64,
+      "target": 96,
+      "step": 4
+    },
     "form": "8 compases iniciales (Andantino, 3/4)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -113,8 +207,17 @@
     "focus": {
       "guitarra-clasica": "Destacá la melodía cantable en el dedo anular (a) dentro del arpegio de semicorcheas en 3/4 mientras i y m acompañan en plano piano."
     },
-    "harmonicAnalysis": ["I", "V7", "I", "V7", "I", "IV", "V7", "I"],
-    "abc": "X:1\nM:3/4\nL:1/16\nK:A clef=treble-8\nV:1 stem=up\nz \"i\"A \"m\"c \"a\"e z \"i\"A \"m\"c \"a\"f z \"i\"A \"m\"c \"a\"e | z \"i\"G \"m\"B \"a\"g z \"i\"G \"m\"B \"a\"f z \"i\"G \"m\"B \"a\"e |\nz \"i\"A \"m\"c \"a\"a z \"i\"A \"m\"c \"a\"g z \"i\"A \"m\"c \"a\"f | z \"i\"G \"m\"B \"a\"e z \"i\"G \"m\"d \"a\"e z \"i\"G \"m\"B \"a\"e |\nz \"i\"A \"m\"c \"a\"e z \"i\"A \"m\"c \"a\"f z \"i\"A \"m\"c \"a\"e | z \"i\"A \"m\"d \"a\"f z \"i\"A \"m\"d \"a\"a z \"i\"A \"m\"d \"a\"f |\nz \"i\"A \"m\"c \"a\"e z \"i\"G \"m\"d \"a\"e z \"i\"G \"m\"B \"a\"g | z \"i\"A \"m\"c \"a\"a [Ace]8 |]\nV:2 stem=down\n\"p\"A,4 \"p\"E4 \"p\"A,4 | \"p\"E,4 \"p\"B,4 \"p\"E4 |\n\"p\"A,4 \"p\"E4 \"p\"A,4 | \"p\"E,4 \"p\"B,4 \"p\"E4 |\n\"p\"A,4 \"p\"E4 \"p\"A,4 | \"p\"D4 \"p\"A,4 \"p\"D4 |\n\"p\"E,4 \"p\"E4 \"p\"E,4 | \"p\"A,4 \"p\"A,8 |]",
+    "harmonicAnalysis": [
+      "I",
+      "V7",
+      "I",
+      "V7",
+      "I",
+      "IV",
+      "V7",
+      "I"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/16\nK:A clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz \"^i\"A \"^m\"c \"^a\"e z \"^i\"A \"^m\"c \"^a\"f z \"^i\"A \"^m\"c \"^a\"e | z \"^i\"G \"^m\"B \"^a\"g z \"^i\"G \"^m\"B \"^a\"f z \"^i\"G \"^m\"B \"^a\"e |\nz \"^i\"A \"^m\"c \"^a\"a z \"^i\"A \"^m\"c \"^a\"g z \"^i\"A \"^m\"c \"^a\"f | z \"^i\"G \"^m\"B \"^a\"e z \"^i\"G \"^m\"d \"^a\"e z \"^i\"G \"^m\"B \"^a\"e |\nz \"^i\"A \"^m\"c \"^a\"e z \"^i\"A \"^m\"c \"^a\"f z \"^i\"A \"^m\"c \"^a\"e | z \"^i\"A \"^m\"d \"^a\"f z \"^i\"A \"^m\"d \"^a\"a z \"^i\"A \"^m\"d \"^a\"f |\nz \"^i\"A \"^m\"c \"^a\"e z \"^i\"G \"^m\"d \"^a\"e z \"^i\"G \"^m\"B \"^a\"g | z \"^i\"A \"^m\"c \"^a\"a [Ace]8 |]\nV:2 stem=down\n\"_p\"A,4 \"_p\"E4 \"_p\"A,4 | \"_p\"E,4 \"_p\"B,4 \"_p\"E4 |\n\"_p\"A,4 \"_p\"E4 \"_p\"A,4 | \"_p\"E,4 \"_p\"B,4 \"_p\"E4 |\n\"_p\"A,4 \"_p\"E4 \"_p\"A,4 | \"_p\"D4 \"_p\"A,4 \"_p\"D4 |\n\"_p\"E,4 \"_p\"E4 \"_p\"E,4 | \"_p\"A,4 \"_p\"A,8 |]",
     "notes": "Estudio fundamental en 3/4 para el control dinámico del dedo anular (a) dentro de un arpegio continuo de semicorcheas.",
     "goals": [
       "Hacer resaltar la línea superior e–f#–e | g#–f#–e | a–g#–f#–e sobre el acompañamiento.",
@@ -128,13 +231,26 @@
     "version": 3,
     "type": "melody",
     "title": "Romance anónimo (Sección A en Em)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "clasica", "romance", "tresillos", "arpegio", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "romance",
+      "tresillos",
+      "arpegio",
+      "dominio-publico"
+    ],
     "key": "Em",
     "timeSignature": "3/4",
-    "tempo": { "start": 66, "target": 96, "step": 4 },
+    "tempo": {
+      "start": 66,
+      "target": 96,
+      "step": 4
+    },
     "form": "16 compases (Sección A en Mi menor)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -144,8 +260,25 @@
     "focus": {
       "guitarra-clasica": "Arpegio clásico p+a – m – i en tresillos continuos: apoyá suavemente el anular (a) en la 1.ª cuerda para proyectar la melodía."
     },
-    "harmonicAnalysis": ["i", "i", "i", "i", "i", "i", "iv", "iv", "V7", "V7", "i", "i", "V7", "V7", "i", "i"],
-    "abc": "X:1\nM:3/4\nL:1/8\nK:Em clef=treble-8\nV:1 stem=up\n\"a\"(3b\"m\"B\"i\"G \"a\"(3b\"m\"B\"i\"G \"a\"(3b\"m\"B\"i\"G | \"a\"(3b\"m\"B\"i\"G \"a\"(3a\"m\"B\"i\"G \"a\"(3g\"m\"B\"i\"G |\n\"a\"(3g\"m\"B\"i\"G \"a\"(3f\"m\"B\"i\"G \"a\"(3e\"m\"B\"i\"G | \"a\"(3e\"m\"B\"i\"G \"a\"(3g\"m\"B\"i\"G \"a\"(3b\"m\"B\"i\"G |\n\"a\"(3e'\"m\"B\"i\"G \"a\"(3e'\"m\"B\"i\"G \"a\"(3e'\"m\"B\"i\"G | \"a\"(3e'\"m\"B\"i\"G \"a\"(3d'\"m\"B\"i\"G \"a\"(3c'\"m\"B\"i\"G |\n\"a\"(3c'\"m\"e\"i\"c \"a\"(3b\"m\"e\"i\"c \"a\"(3a\"m\"e\"i\"c | \"a\"(3a\"m\"e\"i\"c \"a\"(3b\"m\"e\"i\"c \"a\"(3c'\"m\"e\"i\"c |\n\"a\"(3b\"m\"f\"i\"^d \"a\"(3c'\"m\"f\"i\"^d \"a\"(3b\"m\"f\"i\"^d | \"a\"(3d'\"m\"f\"i\"^d \"a\"(3c'\"m\"f\"i\"^d \"a\"(3b\"m\"f\"i\"^d |\n\"a\"(3b\"m\"B\"i\"G \"a\"(3a\"m\"B\"i\"G \"a\"(3g\"m\"B\"i\"G | \"a\"(3g\"m\"B\"i\"G \"a\"(3f\"m\"B\"i\"G \"a\"(3e\"m\"B\"i\"G |\n\"a\"(3f\"m\"B\"i\"A \"a\"(3f\"m\"B\"i\"A \"a\"(3f\"m\"B\"i\"A | \"a\"(3g\"m\"B\"i\"A \"a\"(3f\"m\"B\"i\"A \"a\"(3^d\"m\"A\"i\"F |\n\"a\"(3e\"m\"B\"i\"G \"a\"(3e\"m\"B\"i\"G \"a\"(3e\"m\"B\"i\"G | \"a\"e6 |]\nV:2 stem=down\n\"p\"E,6 | \"p\"E,6 |\n\"p\"E,6 | \"p\"E,6 |\n\"p\"E,6 | \"p\"E,6 |\n\"p\"A,6 | \"p\"A,6 |\n\"p\"B,6 | \"p\"B,6 |\n\"p\"E,6 | \"p\"E,6 |\n\"p\"B,6 | \"p\"B,6 |\n\"p\"E,6 | \"p\"E,6 |]",
+    "harmonicAnalysis": [
+      "i",
+      "i",
+      "i",
+      "i",
+      "i",
+      "i",
+      "iv",
+      "iv",
+      "V7",
+      "V7",
+      "i",
+      "i",
+      "V7",
+      "V7",
+      "i",
+      "i"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/8\nK:Em clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n(3\"^a\"b\"^m\"B\"^i\"G (3\"^a\"b\"^m\"B\"^i\"G (3\"^a\"b\"^m\"B\"^i\"G | (3\"^a\"b\"^m\"B\"^i\"G (3\"^a\"a\"^m\"B\"^i\"G (3\"^a\"g\"^m\"B\"^i\"G |\n(3\"^a\"g\"^m\"B\"^i\"G (3\"^a\"f\"^m\"B\"^i\"G (3\"^a\"e\"^m\"B\"^i\"G | (3\"^a\"e\"^m\"B\"^i\"G (3\"^a\"g\"^m\"B\"^i\"G (3\"^a\"b\"^m\"B\"^i\"G |\n(3\"^a\"e'\"^m\"B\"^i\"G (3\"^a\"e'\"^m\"B\"^i\"G (3\"^a\"e'\"^m\"B\"^i\"G | (3\"^a\"e'\"^m\"B\"^i\"G (3\"^a\"d'\"^m\"B\"^i\"G (3\"^a\"c'\"^m\"B\"^i\"G |\n(3\"^a\"c'\"^m\"e\"^i\"c (3\"^a\"b\"^m\"e\"^i\"c (3\"^a\"a\"^m\"e\"^i\"c | (3\"^a\"a\"^m\"e\"^i\"c (3\"^a\"b\"^m\"e\"^i\"c (3\"^a\"c'\"^m\"e\"^i\"c |\n(3\"^a\"b\"^m\"f\"^i\"^d (3\"^a\"c'\"^m\"f\"^i\"^d (3\"^a\"b\"^m\"f\"^i\"^d | (3\"^a\"d'\"^m\"f\"^i\"^d (3\"^a\"c'\"^m\"f\"^i\"^d (3\"^a\"b\"^m\"f\"^i\"^d |\n(3\"^a\"b\"^m\"B\"^i\"G (3\"^a\"a\"^m\"B\"^i\"G (3\"^a\"g\"^m\"B\"^i\"G | (3\"^a\"g\"^m\"B\"^i\"G (3\"^a\"f\"^m\"B\"^i\"G (3\"^a\"e\"^m\"B\"^i\"G |\n(3\"^a\"f\"^m\"B\"^i\"A (3\"^a\"f\"^m\"B\"^i\"A (3\"^a\"f\"^m\"B\"^i\"A | (3\"^a\"g\"^m\"B\"^i\"A (3\"^a\"f\"^m\"B\"^i\"A (3\"^a\"^d\"^m\"A\"^i\"F |\n(3\"^a\"e\"^m\"B\"^i\"G (3\"^a\"e\"^m\"B\"^i\"G (3\"^a\"e\"^m\"B\"^i\"G | \"^a\"e6 |]\nV:2 stem=down\n\"_p\"E,6 | \"_p\"E,6 |\n\"_p\"E,6 | \"_p\"E,6 |\n\"_p\"E,6 | \"_p\"E,6 |\n\"_p\"A,6 | \"_p\"A,6 |\n\"_p\"B,6 | \"_p\"B,6 |\n\"_p\"E,6 | \"_p\"E,6 |\n\"_p\"B,6 | \"_p\"B,6 |\n\"_p\"E,6 | \"_p\"E,6 |]",
     "notes": "En los compases 7–10 prepará la media cejilla en traste 5 (Am) y traste 7 (B7) con anticipación para no cortar el legato.",
     "goals": [
       "Mantener el flujo constante de tresillos (9 notas por compás) con sonido uniforme.",
@@ -159,13 +292,26 @@
     "version": 3,
     "type": "melody",
     "title": "El noi de la mare (tradicional catalán en D)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "clasica", "tradicional", "catalan", "3/4", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "tradicional",
+      "catalan",
+      "3/4",
+      "dominio-publico"
+    ],
     "key": "D",
     "timeSignature": "3/4",
-    "tempo": { "start": 68, "target": 92, "step": 4 },
+    "tempo": {
+      "start": 68,
+      "target": 92,
+      "step": 4
+    },
     "form": "16 compases (AB, arrullo en 3/4)",
     "rights": "public_domain",
     "style": "tradicional",
@@ -175,8 +321,25 @@
     "focus": {
       "guitarra-clasica": "Buscá un timbre dulce (tasto, cerca del diapasón) y dejá resonar las notas largas de esta canción de cuna."
     },
-    "harmonicAnalysis": ["I", "I", "V7", "I", "I", "IV", "V7", "I", "V", "I", "V", "I", "IV", "I", "V7", "I"],
-    "abc": "X:1\nM:3/4\nL:1/4\nK:D clef=treble-8\nV:1 stem=up\n\"i\"A | \"m\"d2 \"a\"f | \"a\"a2 \"m\"f | \"a\"g \"m\"f \"a\"e | \"a\"f2 \"m\"d |\n\"m\"d2 \"a\"f | \"a\"a2 \"m\"g | \"a\"g \"m\"e \"i\"c | \"m\"d2 \"i\"A |\n\"a\"e2 \"m\"e | \"a\"f2 \"m\"d | \"a\"e \"m\"f \"a\"g | \"a\"f2 \"m\"d |\n\"a\"g2 \"m\"f | \"a\"f2 \"m\"d | \"a\"e \"m\"d \"i\"c | \"m\"d2 |]\nV:2 stem=down\nz | \"p\"D3 | \"p\"D3 | \"p\"A,3 | \"p\"D3 |\n\"p\"D3 | \"p\"G,3 | \"p\"A,3 | \"p\"D3 |\n\"p\"A,3 | \"p\"D3 | \"p\"A,3 | \"p\"D3 |\n\"p\"G,3 | \"p\"D3 | \"p\"A,3 | \"p\"D2 |]",
+    "harmonicAnalysis": [
+      "I",
+      "I",
+      "V7",
+      "I",
+      "I",
+      "IV",
+      "V7",
+      "I",
+      "V",
+      "I",
+      "V",
+      "I",
+      "IV",
+      "I",
+      "V7",
+      "I"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/4\nK:D clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^i\"A | \"^m\"d2 \"^a\"f | \"^a\"a2 \"^m\"f | \"^a\"g \"^m\"f \"^a\"e | \"^a\"f2 \"^m\"d |\n\"^m\"d2 \"^a\"f | \"^a\"a2 \"^m\"g | \"^a\"g \"^m\"e \"^i\"c | \"^m\"d2 \"^i\"A |\n\"^a\"e2 \"^m\"e | \"^a\"f2 \"^m\"d | \"^a\"e \"^m\"f \"^a\"g | \"^a\"f2 \"^m\"d |\n\"^a\"g2 \"^m\"f | \"^a\"f2 \"^m\"d | \"^a\"e \"^m\"d \"^i\"c | \"^m\"d2 |]\nV:2 stem=down\nz | \"_p\"D3 | \"_p\"D3 | \"_p\"A,3 | \"_p\"D3 |\n\"_p\"D3 | \"_p\"G,3 | \"_p\"A,3 | \"_p\"D3 |\n\"_p\"A,3 | \"_p\"D3 | \"_p\"A,3 | \"_p\"D3 |\n\"_p\"G,3 | \"_p\"D3 | \"_p\"A,3 | \"_p\"D2 |]",
     "notes": "Arreglado en afinación estándar (bajo en 4.ª cuerda Re al aire); si preferís mayor profundidad, podés bajar la 6.ª cuerda a Re (Drop D).",
     "goals": [
       "Tocar con carácter expresivo de arrullo y dinámicas en arco.",
@@ -190,13 +353,26 @@
     "version": 3,
     "type": "melody",
     "title": "Gaspar Sanz — Españoletas (1674, en Dm)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "clasica", "barroco", "sanz", "danza", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "barroco",
+      "sanz",
+      "danza",
+      "dominio-publico"
+    ],
     "key": "Dm",
     "timeSignature": "3/4",
-    "tempo": { "start": 76, "target": 112, "step": 4 },
+    "tempo": {
+      "start": 76,
+      "target": 112,
+      "step": 4
+    },
     "form": "16 compases (AB, danza barroca española)",
     "rights": "public_domain",
     "style": "barroco",
@@ -206,8 +382,25 @@
     "focus": {
       "guitarra-clasica": "Articulación nítida de danza barroca en 3/4, alternando i–m en la melodía y bajos claros en 4.ª y 5.ª cuerda."
     },
-    "harmonicAnalysis": ["i", "V", "i", "III", "VII", "III", "V", "i", "III", "VII", "i", "V", "i", "iv", "V", "i"],
-    "abc": "X:1\nM:3/4\nL:1/4\nK:Dm clef=treble-8\nV:1 stem=up\n\"m\"d \"i\"e \"m\"f | \"a\"e2 \"m\"^c | \"m\"d \"i\"e \"m\"f | \"a\"f2 \"m\"a |\n\"a\"g \"m\"f \"i\"e | \"a\"f \"m\"e \"i\"d | \"a\"e2 \"m\"^c | \"m\"d3 |\n\"a\"f \"m\"g \"a\"a | \"a\"g2 \"m\"e | \"a\"f \"m\"e \"i\"d | \"m\"^c2 \"i\"A |\n\"m\"d \"i\"e \"m\"f | \"a\"g \"m\"f \"i\"e | \"m\"d2 \"i\"^c | \"m\"d3 |]\nV:2 stem=down\n\"p\"D3 | \"p\"A,3 | \"p\"D3 | \"p\"F3 |\n\"p\"C3 | \"p\"F3 | \"p\"A,3 | \"p\"D3 |\n\"p\"F3 | \"p\"C3 | \"p\"D3 | \"p\"A,3 |\n\"p\"D3 | \"p\"G,3 | \"p\"A,3 | \"p\"D3 |]",
+    "harmonicAnalysis": [
+      "i",
+      "V",
+      "i",
+      "III",
+      "VII",
+      "III",
+      "V",
+      "i",
+      "III",
+      "VII",
+      "i",
+      "V",
+      "i",
+      "iv",
+      "V",
+      "i"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/4\nK:Dm clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^m\"d \"^i\"e \"^m\"f | \"^a\"e2 \"^m\"^c | \"^m\"d \"^i\"e \"^m\"f | \"^a\"f2 \"^m\"a |\n\"^a\"g \"^m\"f \"^i\"e | \"^a\"f \"^m\"e \"^i\"d | \"^a\"e2 \"^m\"^c | \"^m\"d3 |\n\"^a\"f \"^m\"g \"^a\"a | \"^a\"g2 \"^m\"e | \"^a\"f \"^m\"e \"^i\"d | \"^m\"^c2 \"^i\"A |\n\"^m\"d \"^i\"e \"^m\"f | \"^a\"g \"^m\"f \"^i\"e | \"^m\"d2 \"^i\"^c | \"^m\"d3 |]\nV:2 stem=down\n\"_p\"D3 | \"_p\"A,3 | \"_p\"D3 | \"_p\"F3 |\n\"_p\"C3 | \"_p\"F3 | \"_p\"A,3 | \"_p\"D3 |\n\"_p\"F3 | \"_p\"C3 | \"_p\"D3 | \"_p\"A,3 |\n\"_p\"D3 | \"_p\"G,3 | \"_p\"A,3 | \"_p\"D3 |]",
     "notes": "Obra emblemática del barroco español para guitarra. Prestá atención a la alternancia entre Do natural (sobre C mayor) y Do# (sensible sobre A).",
     "goals": [
       "Tocar con carácter noble y danzable de barroco español.",
@@ -221,13 +414,27 @@
     "version": 3,
     "type": "melody",
     "title": "Bach / Petzold — Minueto en Sol mayor BWV Anh. 114",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 2,
-    "tags": ["repertorio", "clasica", "barroco", "bach", "minueto", "dos-voces", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "barroco",
+      "bach",
+      "minueto",
+      "dos-voces",
+      "dominio-publico"
+    ],
     "key": "G",
     "timeSignature": "3/4",
-    "tempo": { "start": 84, "target": 120, "step": 4 },
+    "tempo": {
+      "start": 84,
+      "target": 120,
+      "step": 4
+    },
     "form": "16 compases (Sección A a 2 voces)",
     "rights": "public_domain",
     "style": "barroco",
@@ -237,8 +444,25 @@
     "focus": {
       "guitarra-clasica": "Practicá independencia contrapuntística: escuchá cómo la voz inferior responde y sostiene la melodía sin perder elegancia de minueto."
     },
-    "harmonicAnalysis": ["I", "I6", "IV", "I6", "ii", "I", "V", "V", "I", "I6", "IV", "I6", "ii", "I", "V", "I"],
-    "abc": "X:1\nM:3/4\nL:1/8\nK:G clef=treble-8\nV:1 stem=up\n\"m\"d2 \"i\"G \"m\"A \"i\"B \"m\"c | \"a\"d2 \"i\"G2 \"m\"G2 | \"a\"e2 \"i\"c \"m\"d \"a\"e \"m\"f | \"a\"g2 \"i\"G2 \"m\"G2 |\n\"a\"c2 \"m\"d \"i\"c \"m\"B \"i\"A | \"m\"B2 \"a\"c \"m\"B \"i\"A \"m\"G | \"i\"F2 \"m\"G \"i\"A \"m\"B \"i\"G | \"m\"A6 |\n\"m\"d2 \"i\"G \"m\"A \"i\"B \"m\"c | \"a\"d2 \"i\"G2 \"m\"G2 | \"a\"e2 \"i\"c \"m\"d \"a\"e \"m\"f | \"a\"g2 \"i\"G2 \"m\"G2 |\n\"a\"c2 \"m\"d \"i\"c \"m\"B \"i\"A | \"m\"B2 \"a\"c \"m\"B \"i\"A \"m\"G | \"i\"A2 \"m\"B \"i\"A \"m\"G \"i\"F | \"m\"G6 |]\nV:2 stem=down\n\"p\"G,4 \"p\"A,2 | \"p\"B,6 | \"p\"C6 | \"p\"B,6 |\n\"p\"A,6 | \"p\"G,6 | \"p\"D2 \"p\"B,2 \"p\"G,2 | \"p\"D2 \"p\"D \"p\"C \"p\"B, \"p\"A, |\n\"p\"G,4 \"p\"A,2 | \"p\"B,6 | \"p\"C6 | \"p\"B,6 |\n\"p\"A,6 | \"p\"G,4 \"p\"B,2 | \"p\"C2 \"p\"D2 \"p\"D2 | \"p\"G,6 |]",
+    "harmonicAnalysis": [
+      "I",
+      "I6",
+      "IV",
+      "I6",
+      "ii",
+      "I",
+      "V",
+      "V",
+      "I",
+      "I6",
+      "IV",
+      "I6",
+      "ii",
+      "I",
+      "V",
+      "I"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/8\nK:G clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^m\"d2 \"^i\"G \"^m\"A \"^i\"B \"^m\"c | \"^a\"d2 \"^i\"G2 \"^m\"G2 | \"^a\"e2 \"^i\"c \"^m\"d \"^a\"e \"^m\"f | \"^a\"g2 \"^i\"G2 \"^m\"G2 |\n\"^a\"c2 \"^m\"d \"^i\"c \"^m\"B \"^i\"A | \"^m\"B2 \"^a\"c \"^m\"B \"^i\"A \"^m\"G | \"^i\"F2 \"^m\"G \"^i\"A \"^m\"B \"^i\"G | \"^m\"A6 |\n\"^m\"d2 \"^i\"G \"^m\"A \"^i\"B \"^m\"c | \"^a\"d2 \"^i\"G2 \"^m\"G2 | \"^a\"e2 \"^i\"c \"^m\"d \"^a\"e \"^m\"f | \"^a\"g2 \"^i\"G2 \"^m\"G2 |\n\"^a\"c2 \"^m\"d \"^i\"c \"^m\"B \"^i\"A | \"^m\"B2 \"^a\"c \"^m\"B \"^i\"A \"^m\"G | \"^i\"A2 \"^m\"B \"^i\"A \"^m\"G \"^i\"F | \"^m\"G6 |]\nV:2 stem=down\n\"_p\"G,4 \"_p\"A,2 | \"_p\"B,6 | \"_p\"C6 | \"_p\"B,6 |\n\"_p\"A,6 | \"_p\"G,6 | \"_p\"D2 \"_p\"B,2 \"_p\"G,2 | \"_p\"D2 \"_p\"D \"_p\"C \"_p\"B, \"_p\"A, |\n\"_p\"G,4 \"_p\"A,2 | \"_p\"B,6 | \"_p\"C6 | \"_p\"B,6 |\n\"_p\"A,6 | \"_p\"G,4 \"_p\"B,2 | \"_p\"C2 \"_p\"D2 \"_p\"D2 | \"_p\"G,6 |]",
     "notes": "Activá el botón «Grados» para ver el análisis armónico clásico (I–IV–ii–V–I) mientras seguís el contrapunto a dos voces.",
     "goals": [
       "Tocar las corcheas ligadas y las negras con articulación barroca ligeramente separada.",
@@ -252,13 +476,27 @@
     "version": 3,
     "type": "melody",
     "title": "Bach — Musette en Re mayor BWV Anh. 126",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "clasica", "barroco", "bach", "pedal", "dos-voces", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "barroco",
+      "bach",
+      "pedal",
+      "dos-voces",
+      "dominio-publico"
+    ],
     "key": "D",
     "timeSignature": "2/4",
-    "tempo": { "start": 76, "target": 116, "step": 4 },
+    "tempo": {
+      "start": 76,
+      "target": 116,
+      "step": 4
+    },
     "form": "8 compases (Sección A en 2/4)",
     "rights": "public_domain",
     "style": "barroco",
@@ -268,8 +506,17 @@
     "focus": {
       "guitarra-clasica": "Articulación vivaz en 2/4: el pulgar marca un bajo pedal rústico (imitando la gaita musette) mientras i–m cantan en corcheas ágiles."
     },
-    "harmonicAnalysis": ["I", "I", "V/ped", "V", "I", "I", "V/ped", "I"],
-    "abc": "X:1\nM:2/4\nL:1/16\nK:D clef=treble-8\nV:1 stem=up\n\"a\"a2 \"m\"f\"i\"g \"a\"a2 \"m\"d2 | \"a\"a2 \"m\"f\"i\"g \"a\"a2 \"m\"d2 | \"a\"g2 \"m\"f\"i\"e \"m\"f2 \"i\"e\"m\"d | \"m\"e2 \"i\"A2 \"i\"A4 |\n\"a\"a2 \"m\"f\"i\"g \"a\"a2 \"m\"d2 | \"a\"a2 \"m\"f\"i\"g \"a\"a2 \"m\"d2 | \"a\"g2 \"m\"f\"i\"e \"m\"f2 \"i\"e\"m\"d | \"m\"e2 \"i\"c2 \"m\"d4 |]\nV:2 stem=down\n\"p\"D2 \"p\"D2 \"p\"D2 \"p\"D2 | \"p\"D2 \"p\"D2 \"p\"D2 \"p\"D2 | \"p\"D2 \"p\"D2 \"p\"D2 \"p\"D2 | \"p\"A,2 \"p\"A,2 \"p\"A,4 |\n\"p\"D2 \"p\"D2 \"p\"D2 \"p\"D2 | \"p\"D2 \"p\"D2 \"p\"D2 \"p\"D2 | \"p\"D2 \"p\"D2 \"p\"D2 \"p\"D2 | \"p\"A,2 \"p\"A,2 \"p\"D4 |]",
+    "harmonicAnalysis": [
+      "I",
+      "I",
+      "V/ped",
+      "V",
+      "I",
+      "I",
+      "V/ped",
+      "I"
+    ],
+    "abc": "X:1\nM:2/4\nL:1/16\nK:D clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^a\"a2 \"^m\"f\"^i\"g \"^a\"a2 \"^m\"d2 | \"^a\"a2 \"^m\"f\"^i\"g \"^a\"a2 \"^m\"d2 | \"^a\"g2 \"^m\"f\"^i\"e \"^m\"f2 \"^i\"e\"^m\"d | \"^m\"e2 \"^i\"A2 \"^i\"A4 |\n\"^a\"a2 \"^m\"f\"^i\"g \"^a\"a2 \"^m\"d2 | \"^a\"a2 \"^m\"f\"^i\"g \"^a\"a2 \"^m\"d2 | \"^a\"g2 \"^m\"f\"^i\"e \"^m\"f2 \"^i\"e\"^m\"d | \"^m\"e2 \"^i\"c2 \"^m\"d4 |]\nV:2 stem=down\n\"_p\"D2 \"_p\"D2 \"_p\"D2 \"_p\"D2 | \"_p\"D2 \"_p\"D2 \"_p\"D2 \"_p\"D2 | \"_p\"D2 \"_p\"D2 \"_p\"D2 \"_p\"D2 | \"_p\"A,2 \"_p\"A,2 \"_p\"A,4 |\n\"_p\"D2 \"_p\"D2 \"_p\"D2 \"_p\"D2 | \"_p\"D2 \"_p\"D2 \"_p\"D2 \"_p\"D2 | \"_p\"D2 \"_p\"D2 \"_p\"D2 \"_p\"D2 | \"_p\"A,2 \"_p\"A,2 \"_p\"D4 |]",
     "notes": "Mantené un toque liviano y articulado en las corcheas sin perder la firmeza del bajo ostinato.",
     "goals": [
       "Sostener alternancia estricta i–m en la voz superior.",
@@ -283,13 +530,26 @@
     "version": 3,
     "type": "melody",
     "title": "Tárrega — Lágrima (Preludio en Mi mayor, sección A)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "clasica", "tarrega", "romantico", "3/4", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "tarrega",
+      "romantico",
+      "3/4",
+      "dominio-publico"
+    ],
     "key": "E",
     "timeSignature": "3/4",
-    "tempo": { "start": 56, "target": 80, "step": 4 },
+    "tempo": {
+      "start": 56,
+      "target": 80,
+      "step": 4
+    },
     "form": "8 compases (Sección A en Mi mayor)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -299,8 +559,17 @@
     "focus": {
       "guitarra-clasica": "Cuidá los traslados silenciosos a lo largo de la 1.ª cuerda y dejá cantar cada blanca de la melodía con vibrato sutil y rubato contenido."
     },
-    "harmonicAnalysis": ["I", "I6", "ii7", "V7", "I", "IV", "V7", "I"],
-    "abc": "X:1\nM:3/4\nL:1/4\nK:E clef=treble-8\nV:1 stem=up\n\"a\"g \"i\"B \"a\"a | \"a\"b \"i\"B \"a\"g | \"a\"f \"i\"B \"a\"e | \"m\"d \"i\"A \"a\"f |\n\"a\"g \"i\"B \"a\"a | \"a\"c' \"i\"e \"a\"a | \"a\"g \"i\"B \"a\"f | \"a\"e3 |]\nV:2 stem=down\n\"p\"E,2 \"p\"F | \"p\"G2 \"p\"E | \"p\"A,2 \"p\"C | \"p\"B,3 |\n\"p\"E,2 \"p\"F | \"p\"A,3 | \"p\"B,3 | \"p\"E,3 |]",
+    "harmonicAnalysis": [
+      "I",
+      "I6",
+      "ii7",
+      "V7",
+      "I",
+      "IV",
+      "V7",
+      "I"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/4\nK:E clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^a\"g \"^i\"B \"^a\"a | \"^a\"b \"^i\"B \"^a\"g | \"^a\"f \"^i\"B \"^a\"e | \"^m\"d \"^i\"A \"^a\"f |\n\"^a\"g \"^i\"B \"^a\"a | \"^a\"c' \"^i\"e \"^a\"a | \"^a\"g \"^i\"B \"^a\"f | \"^a\"e3 |]\nV:2 stem=down\n\"_p\"E,2 \"_p\"F | \"_p\"G2 \"_p\"E | \"_p\"A,2 \"_p\"C | \"_p\"B,3 |\n\"_p\"E,2 \"_p\"F | \"_p\"A,3 | \"_p\"B,3 | \"_p\"E,3 |]",
     "notes": "La cuerda al aire Si (2.ª cuerda) funciona como enlace tímbrico entre cada nota de la melodía mientras trasladás la mano izquierda sin arrastres.",
     "goals": [
       "Ejecutar cada cambio de posición sin ruidos de roce en las cuerdas entorchadas.",
@@ -314,13 +583,26 @@
     "version": 3,
     "type": "melody",
     "title": "Tárrega — Adelita (Mazurca en Mi menor, sección A)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "clasica", "tarrega", "mazurca", "romantico", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "tarrega",
+      "mazurca",
+      "romantico",
+      "dominio-publico"
+    ],
     "key": "Em",
     "timeSignature": "3/4",
-    "tempo": { "start": 60, "target": 88, "step": 4 },
+    "tempo": {
+      "start": 60,
+      "target": 88,
+      "step": 4
+    },
     "form": "8 compases (Sección A, mazurca en Em)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -330,8 +612,17 @@
     "focus": {
       "guitarra-clasica": "Carácter expresivo de mazurca romántica: leve acento lírico en el segundo tiempo y cuidado especial en los traslados al registro agudo."
     },
-    "harmonicAnalysis": ["i", "i", "iv", "V7", "i", "ii°", "V7", "i"],
-    "abc": "X:1\nM:3/4\nL:1/8\nK:Em clef=treble-8\nV:1 stem=up\n\"a\"b2 \"a\"e'3 \"a\"d' | \"a\"c'2 \"a\"b2 \"a\"g2 | \"a\"a2 \"a\"c'3 \"a\"b | \"a\"f4 z2 |\n\"a\"g2 \"a\"b3 \"a\"a | \"a\"f2 \"a\"a3 \"a\"g | \"a\"f2 \"m\"^d2 \"a\"f2 | \"a\"e6 |]\nV:2 stem=down\n\"p\"E,2 [GB]2 [GB]2 | \"p\"E,2 [GB]2 [GB]2 | \"p\"A,2 [ce]2 [ce]2 | \"p\"B,2 [FA]2 [FA]2 |\n\"p\"E,2 [GB]2 [GB]2 | \"p\"F,2 [EA]2 [EA]2 | \"p\"B,2 [FA]2 [FA]2 | \"p\"E,6 |]",
+    "harmonicAnalysis": [
+      "i",
+      "i",
+      "iv",
+      "V7",
+      "i",
+      "ii°",
+      "V7",
+      "i"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/8\nK:Em clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^a\"b2 \"^a\"e'3 \"^a\"d' | \"^a\"c'2 \"^a\"b2 \"^a\"g2 | \"^a\"a2 \"^a\"c'3 \"^a\"b | \"^a\"f4 z2 |\n\"^a\"g2 \"^a\"b3 \"^a\"a | \"^a\"f2 \"^a\"a3 \"^a\"g | \"^a\"f2 \"^m\"^d2 \"^a\"f2 | \"^a\"e6 |]\nV:2 stem=down\n\"_p\"E,2 [GB]2 [GB]2 | \"_p\"E,2 [GB]2 [GB]2 | \"_p\"A,2 [ce]2 [ce]2 | \"_p\"B,2 [FA]2 [FA]2 |\n\"_p\"E,2 [GB]2 [GB]2 | \"_p\"F,2 [EA]2 [EA]2 | \"_p\"B,2 [FA]2 [FA]2 | \"_p\"E,6 |]",
     "notes": "Contrastá esta sección A melancólica en Mi menor con la edición completa que modula a Mi mayor en la sección B.",
     "goals": [
       "Lograr una línea melódica cantabile sobre el acompañamiento suave de mazurca.",
@@ -345,13 +636,27 @@
     "version": 3,
     "type": "melody",
     "title": "Bach — Bourrée en Mi menor BWV 996 (sección A)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "clasica", "barroco", "bach", "contrapunto", "dos-voces", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "barroco",
+      "bach",
+      "contrapunto",
+      "dos-voces",
+      "dominio-publico"
+    ],
     "key": "Em",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 116, "step": 4 },
+    "tempo": {
+      "start": 76,
+      "target": 116,
+      "step": 4
+    },
     "form": "8 compases (Sección A, contrapunto a 2 voces)",
     "rights": "public_domain",
     "style": "barroco",
@@ -361,8 +666,17 @@
     "focus": {
       "guitarra-clasica": "Dos voces totalmente independientes en movimiento contrario: escuchá cómo el bajo asciende cromáticamente mientras la melodía responde con brío barroco."
     },
-    "harmonicAnalysis": ["i", "V6", "III", "V", "i", "iv", "V/III", "III"],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=treble-8\nV:1 stem=up\n\"i\"e \"m\"f | \"a\"g2 \"m\"f \"i\"e \"m\"^d2 \"i\"e \"m\"f | \"i\"B2 \"m\"^c \"i\"^d \"m\"e2 \"i\"=d \"m\"=c |\n\"i\"B2 \"m\"A \"i\"G \"m\"F2 \"i\"G \"m\"A | \"m\"G \"i\"F \"m\"E \"i\"F \"m\"B,2 \"i\"e \"m\"f |\n\"a\"g2 \"m\"f \"i\"e \"m\"d2 \"i\"c \"m\"B | \"a\"c2 \"m\"B \"i\"A \"m\"G2 \"i\"F \"m\"E |\n\"i\"F2 \"m\"G \"i\"A \"m\"B \"i\"A \"m\"G \"i\"F | \"m\"G6 |]\nV:2 stem=down\nz2 | \"p\"E,2 \"p\"G,2 \"p\"B,2 \"p\"A,2 | \"p\"G,2 \"p\"F,2 \"p\"E,2 \"p\"F,2 |\n\"p\"G,2 \"p\"A,2 \"p\"B,2 \"p\"B,2 | \"p\"E,2 \"p\"A,2 \"p\"B,2 z2 |\n\"p\"E,2 \"p\"G,2 \"p\"B,2 \"p\"G,2 | \"p\"A,2 \"p\"G,2 \"p\"C2 \"p\"A,2 |\n\"p\"D2 \"p\"C2 \"p\"B,2 \"p\"D2 | \"p\"G,6 |]",
+    "harmonicAnalysis": [
+      "i",
+      "V6",
+      "III",
+      "V",
+      "i",
+      "iv",
+      "V/III",
+      "III"
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:Em clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^i\"e \"^m\"f | \"^a\"g2 \"^m\"f \"^i\"e \"^m\"^d2 \"^i\"e \"^m\"f | \"^i\"B2 \"^m\"^c \"^i\"^d \"^m\"e2 \"^i\"=d \"^m\"=c |\n\"^i\"B2 \"^m\"A \"^i\"G \"^m\"F2 \"^i\"G \"^m\"A | \"^m\"G \"^i\"F \"^m\"E \"^i\"F \"^m\"B,2 \"^i\"e \"^m\"f |\n\"^a\"g2 \"^m\"f \"^i\"e \"^m\"d2 \"^i\"c \"^m\"B | \"^a\"c2 \"^m\"B \"^i\"A \"^m\"G2 \"^i\"F \"^m\"E |\n\"^i\"F2 \"^m\"G \"^i\"A \"^m\"B \"^i\"A \"^m\"G \"^i\"F | \"^m\"G6 |]\nV:2 stem=down\nz2 | \"_p\"E,2 \"_p\"G,2 \"_p\"B,2 \"_p\"A,2 | \"_p\"G,2 \"_p\"F,2 \"_p\"E,2 \"_p\"F,2 |\n\"_p\"G,2 \"_p\"A,2 \"_p\"B,2 \"_p\"B,2 | \"_p\"E,2 \"_p\"A,2 \"_p\"B,2 z2 |\n\"_p\"E,2 \"_p\"G,2 \"_p\"B,2 \"_p\"G,2 | \"_p\"A,2 \"_p\"G,2 \"_p\"C2 \"_p\"A,2 |\n\"_p\"D2 \"_p\"C2 \"_p\"B,2 \"_p\"D2 | \"_p\"G,6 |]",
     "notes": "Fijate en la modulación clásica de la sección A: comienza en Mi menor y cadencia en el relativo mayor (Sol mayor) en el compás 8.",
     "goals": [
       "Dominar cada voz por separado usando el modo «Voces» antes de tocarlas juntas.",
@@ -376,13 +690,26 @@
     "version": 3,
     "type": "melody",
     "title": "Bach — Preludio en Re menor BWV 999 (fragmento inicial)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "clasica", "barroco", "bach", "arpegios", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "barroco",
+      "bach",
+      "arpegios",
+      "dominio-publico"
+    ],
     "key": "Dm",
     "timeSignature": "3/4",
-    "tempo": { "start": 66, "target": 100, "step": 4 },
+    "tempo": {
+      "start": 66,
+      "target": 100,
+      "step": 4
+    },
     "form": "12 compases iniciales (arpegios barrocos en 3/4)",
     "rights": "public_domain",
     "style": "barroco",
@@ -392,8 +719,21 @@
     "focus": {
       "guitarra-clasica": "Arpegio continuo con bajos que dibujan una progresión tensa sobre pedal de Re (D); dejá sonar todas las notas del acorde como un clave/laúd."
     },
-    "harmonicAnalysis": ["i", "i", "iv6/4", "iv6/4", "V7/4/2", "V7/4/2", "i", "i", "ii°6", "V7", "V", "i"],
-    "abc": "X:1\nM:3/4\nL:1/16\nK:Dm clef=treble-8\nV:1 stem=up\nz2 \"i\"A2 \"m\"d2 \"a\"f2 \"m\"d2 \"i\"A2 | z2 \"i\"A2 \"m\"d2 \"a\"f2 \"m\"d2 \"i\"A2 |\nz2 \"i\"B2 \"m\"d2 \"a\"g2 \"m\"d2 \"i\"B2 | z2 \"i\"B2 \"m\"d2 \"a\"g2 \"m\"d2 \"i\"B2 |\nz2 \"i\"G2 \"m\"^c2 \"a\"e2 \"m\"^c2 \"i\"G2 | z2 \"i\"G2 \"m\"^c2 \"a\"e2 \"m\"^c2 \"i\"G2 |\nz2 \"i\"A2 \"m\"d2 \"a\"f2 \"m\"d2 \"i\"A2 | z2 \"i\"A2 \"m\"d2 \"a\"f2 \"m\"d2 \"i\"A2 |\nz2 \"i\"B2 \"m\"e2 \"a\"g2 \"m\"e2 \"i\"B2 | z2 \"i\"A2 \"m\"^c2 \"a\"g2 \"m\"^c2 \"i\"A2 |\nz2 \"i\"A2 \"m\"^c2 \"a\"e2 \"m\"^c2 \"i\"A2 | [Adf]12 |]\nV:2 stem=down\n\"p\"D4 z4 \"p\"A,4 | \"p\"D4 z4 \"p\"A,4 |\n\"p\"D4 z4 \"p\"G,4 | \"p\"D4 z4 \"p\"G,4 |\n\"p\"D4 z4 \"p\"A,4 | \"p\"D4 z4 \"p\"A,4 |\n\"p\"D4 z4 \"p\"A,4 | \"p\"D4 z4 \"p\"F,4 |\n\"p\"G,4 z4 \"p\"E,4 | \"p\"A,4 z4 \"p\"E,4 |\n\"p\"A,4 z4 \"p\"A,4 | \"p\"D12 |]",
+    "harmonicAnalysis": [
+      "i",
+      "i",
+      "iv6/4",
+      "iv6/4",
+      "V7/4/2",
+      "V7/4/2",
+      "i",
+      "i",
+      "ii°6",
+      "V7",
+      "V",
+      "i"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/16\nK:Dm clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz2 \"^i\"A2 \"^m\"d2 \"^a\"f2 \"^m\"d2 \"^i\"A2 | z2 \"^i\"A2 \"^m\"d2 \"^a\"f2 \"^m\"d2 \"^i\"A2 |\nz2 \"^i\"B2 \"^m\"d2 \"^a\"g2 \"^m\"d2 \"^i\"B2 | z2 \"^i\"B2 \"^m\"d2 \"^a\"g2 \"^m\"d2 \"^i\"B2 |\nz2 \"^i\"G2 \"^m\"^c2 \"^a\"e2 \"^m\"^c2 \"^i\"G2 | z2 \"^i\"G2 \"^m\"^c2 \"^a\"e2 \"^m\"^c2 \"^i\"G2 |\nz2 \"^i\"A2 \"^m\"d2 \"^a\"f2 \"^m\"d2 \"^i\"A2 | z2 \"^i\"A2 \"^m\"d2 \"^a\"f2 \"^m\"d2 \"^i\"A2 |\nz2 \"^i\"B2 \"^m\"e2 \"^a\"g2 \"^m\"e2 \"^i\"B2 | z2 \"^i\"A2 \"^m\"^c2 \"^a\"g2 \"^m\"^c2 \"^i\"A2 |\nz2 \"^i\"A2 \"^m\"^c2 \"^a\"e2 \"^m\"^c2 \"^i\"A2 | [Adf]12 |]\nV:2 stem=down\n\"_p\"D4 z4 \"_p\"A,4 | \"_p\"D4 z4 \"_p\"A,4 |\n\"_p\"D4 z4 \"_p\"G,4 | \"_p\"D4 z4 \"_p\"G,4 |\n\"_p\"D4 z4 \"_p\"A,4 | \"_p\"D4 z4 \"_p\"A,4 |\n\"_p\"D4 z4 \"_p\"A,4 | \"_p\"D4 z4 \"_p\"F,4 |\n\"_p\"G,4 z4 \"_p\"E,4 | \"_p\"A,4 z4 \"_p\"E,4 |\n\"_p\"A,4 z4 \"_p\"A,4 | \"_p\"D12 |]",
     "notes": "Transcrito en afinación estándar (pedal en 4.ª cuerda al aire D); en concierto suele tocarse con 6.ª en Re (Drop D).",
     "goals": [
       "Sostener las posiciones de mano izquierda completas para que el acorde resuene.",
@@ -407,13 +747,26 @@
     "version": 3,
     "type": "melody",
     "title": "Narváez — Canción del Emperador (fragmento inicial)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 3,
-    "tags": ["repertorio", "clasica", "renacimiento", "vihuela", "polifonia", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "renacimiento",
+      "vihuela",
+      "polifonia",
+      "dominio-publico"
+    ],
     "key": "Am",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 88, "step": 4 },
+    "tempo": {
+      "start": 60,
+      "target": 88,
+      "step": 4
+    },
     "form": "8 compases iniciales (polifonía renacentista)",
     "rights": "public_domain",
     "style": "barroco",
@@ -423,8 +776,17 @@
     "focus": {
       "guitarra-clasica": "Imitá la serenidad vocal del Renacimiento: ligá cada nota con el máximo legato posible y evitá acentos bruscos de compás."
     },
-    "harmonicAnalysis": ["i", "V", "i", "VII", "III", "VII", "V", "i"],
-    "abc": "X:1\nM:4/4\nL:1/4\nK:Am clef=treble-8\nV:1 stem=up\n\"m\"e2 \"i\"e2 | \"m\"d \"i\"c \"m\"B2 | \"m\"c2 \"i\"d \"m\"e | \"a\"f \"m\"e \"i\"d2 |\n\"m\"e2 \"i\"c2 | \"m\"d \"i\"B \"m\"c \"i\"A | \"m\"B2 \"i\"A \"m\"^G | \"i\"A4 |]\nV:2 stem=down\n\"p\"A,2 \"p\"C2 | \"p\"B, \"p\"A, \"p\"E,2 | \"p\"A,2 \"p\"B, \"p\"C | \"p\"D \"p\"C \"p\"G,2 |\n\"p\"C2 \"p\"A,2 | \"p\"G,2 \"p\"A,2 | \"p\"E,2 \"p\"E,2 | \"p\"A,4 |]",
+    "harmonicAnalysis": [
+      "i",
+      "V",
+      "i",
+      "VII",
+      "III",
+      "VII",
+      "V",
+      "i"
+    ],
+    "abc": "X:1\nM:4/4\nL:1/4\nK:Am clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^m\"e2 \"^i\"e2 | \"^m\"d \"^i\"c \"^m\"B2 | \"^m\"c2 \"^i\"d \"^m\"e | \"^a\"f \"^m\"e \"^i\"d2 |\n\"^m\"e2 \"^i\"c2 | \"^m\"d \"^i\"B \"^m\"c \"^i\"A | \"^m\"B2 \"^i\"A \"^m\"^G | \"^i\"A4 |]\nV:2 stem=down\n\"_p\"A,2 \"_p\"C2 | \"_p\"B, \"_p\"A, \"_p\"E,2 | \"_p\"A,2 \"_p\"B, \"_p\"C | \"_p\"D \"_p\"C \"_p\"G,2 |\n\"_p\"C2 \"_p\"A,2 | \"_p\"G,2 \"_p\"A,2 | \"_p\"E,2 \"_p\"E,2 | \"_p\"A,4 |]",
     "notes": "Obra maestra de la vihuela española (1538). Para la transcripción integral a 4 voces (con 3.ª cuerda en Fa#), consultá la edición de referencia en IMSLP.",
     "goals": [
       "Escuchar y equilibrar la polifonía vocal de dos líneas independientes.",
@@ -438,13 +800,26 @@
     "version": 3,
     "type": "melody",
     "title": "Sor — Estudio Op. 35 n.º 22 en Si menor (sección A)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 4,
-    "tags": ["repertorio", "clasica", "sor", "arpegio", "cejilla", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "sor",
+      "arpegio",
+      "cejilla",
+      "dominio-publico"
+    ],
     "key": "Bm",
     "timeSignature": "3/4",
-    "tempo": { "start": 68, "target": 100, "step": 4 },
+    "tempo": {
+      "start": 68,
+      "target": 100,
+      "step": 4
+    },
     "form": "16 compases (Sección A en Si menor)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -454,8 +829,25 @@
     "focus": {
       "guitarra-clasica": "Uno de los estudios más bellos del repertorio: controlá la cejilla en traste 2 sin apretar de más y destacá la melodía en la voz superior del arpegio."
     },
-    "harmonicAnalysis": ["i", "V7", "i", "iv", "III", "V7/III", "III", "V7", "i", "VI", "iv", "ii°7", "i6/4", "V7", "i", "i"],
-    "abc": "X:1\nM:3/4\nL:1/8\nK:Bm clef=treble-8\nV:1 stem=up\nz \"i\"F \"m\"B \"a\"d \"m\"B \"i\"F | z \"i\"E \"m\"^A \"a\"c \"m\"^A \"i\"E |\nz \"i\"F \"m\"B \"a\"d \"m\"B \"i\"F | z \"i\"G \"m\"B \"a\"e \"m\"B \"i\"G |\nz \"i\"A \"m\"d \"a\"f \"m\"d \"i\"A | z \"i\"G \"m\"c \"a\"e \"m\"c \"i\"G |\nz \"i\"A \"m\"d \"a\"f \"m\"d \"i\"A | z \"i\"E \"m\"^A \"a\"c \"m\"^A \"i\"E |\nz \"i\"F \"m\"B \"a\"d \"m\"B \"i\"F | z \"i\"G \"m\"d \"a\"g \"m\"d \"i\"G |\nz \"i\"G \"m\"B \"a\"e \"m\"B \"i\"G | z \"i\"G \"m\"B \"a\"e \"m\"B \"i\"G |\nz \"i\"F \"m\"B \"a\"d \"m\"B \"i\"F | z \"i\"E \"m\"^A \"a\"c \"m\"^A \"i\"E |\nz \"i\"F \"m\"B \"a\"d \"m\"B \"i\"F | [FBd]6 |]\nV:2 stem=down\n\"p\"B,6 | \"p\"F,6 |\n\"p\"B,6 | \"p\"E,6 |\n\"p\"D6 | \"p\"A,6 |\n\"p\"D6 | \"p\"F,6 |\n\"p\"B,6 | \"p\"G,6 |\n\"p\"E,6 | \"p\"C6 |\n\"p\"F,6 | \"p\"F,6 |\n\"p\"B,6 | \"p\"B,6 |]",
+    "harmonicAnalysis": [
+      "i",
+      "V7",
+      "i",
+      "iv",
+      "III",
+      "V7/III",
+      "III",
+      "V7",
+      "i",
+      "VI",
+      "iv",
+      "ii°7",
+      "i6/4",
+      "V7",
+      "i",
+      "i"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/8\nK:Bm clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz \"^i\"F \"^m\"B \"^a\"d \"^m\"B \"^i\"F | z \"^i\"E \"^m\"^A \"^a\"c \"^m\"^A \"^i\"E |\nz \"^i\"F \"^m\"B \"^a\"d \"^m\"B \"^i\"F | z \"^i\"G \"^m\"B \"^a\"e \"^m\"B \"^i\"G |\nz \"^i\"A \"^m\"d \"^a\"f \"^m\"d \"^i\"A | z \"^i\"G \"^m\"c \"^a\"e \"^m\"c \"^i\"G |\nz \"^i\"A \"^m\"d \"^a\"f \"^m\"d \"^i\"A | z \"^i\"E \"^m\"^A \"^a\"c \"^m\"^A \"^i\"E |\nz \"^i\"F \"^m\"B \"^a\"d \"^m\"B \"^i\"F | z \"^i\"G \"^m\"d \"^a\"g \"^m\"d \"^i\"G |\nz \"^i\"G \"^m\"B \"^a\"e \"^m\"B \"^i\"G | z \"^i\"G \"^m\"B \"^a\"e \"^m\"B \"^i\"G |\nz \"^i\"F \"^m\"B \"^a\"d \"^m\"B \"^i\"F | z \"^i\"E \"^m\"^A \"^a\"c \"^m\"^A \"^i\"E |\nz \"^i\"F \"^m\"B \"^a\"d \"^m\"B \"^i\"F | [FBd]6 |]\nV:2 stem=down\n\"_p\"B,6 | \"_p\"F,6 |\n\"_p\"B,6 | \"_p\"E,6 |\n\"_p\"D6 | \"_p\"A,6 |\n\"_p\"D6 | \"_p\"F,6 |\n\"_p\"B,6 | \"_p\"G,6 |\n\"_p\"E,6 | \"_p\"C6 |\n\"_p\"F,6 | \"_p\"F,6 |\n\"_p\"B,6 | \"_p\"B,6 |]",
     "notes": "Relajá el pulgar izquierdo detrás del traste 2 en cada cambio hacia acordes abiertos (Em, D, A7) para evitar fatiga.",
     "goals": [
       "Mantener el flujo continuo de corcheas con sonoridad cálida y cantabile.",
@@ -469,13 +861,26 @@
     "version": 3,
     "type": "melody",
     "title": "Llobet — El testament d'Amelia (tema en Dm)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 4,
-    "tags": ["repertorio", "clasica", "llobet", "armonicos", "catalan", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "llobet",
+      "armonicos",
+      "catalan",
+      "dominio-publico"
+    ],
     "key": "Dm",
     "timeSignature": "3/4",
-    "tempo": { "start": 56, "target": 80, "step": 4 },
+    "tempo": {
+      "start": 56,
+      "target": 80,
+      "step": 4
+    },
     "form": "8 compases (tema inicial en Re menor)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -485,8 +890,17 @@
     "focus": {
       "guitarra-clasica": "Cuidá el fraseo melancólico y probá sustituir las notas agudas de la repetición por armónicos octavados (técnica distintiva de Llobet)."
     },
-    "harmonicAnalysis": ["i", "iv", "V7", "i", "III", "VI", "V7", "i"],
-    "abc": "X:1\nM:3/4\nL:1/8\nK:Dm clef=treble-8\nV:1 stem=up\n\"m\"A2 | \"a\"d3 \"a\"e \"a\"f2 | \"a\"g2 \"a\"f2 \"a\"e2 | \"a\"f2 \"a\"e2 \"m\"^c2 | \"m\"d4 \"i\"A2 |\n\"a\"f3 \"a\"g \"a\"a2 | \"a\"b2 \"a\"a2 \"a\"g2 | \"a\"f2 \"a\"e2 \"m\"^c2 | \"m\"d4 |]\nV:2 stem=down\nz2 | \"p\"D2 [FA]2 [FA]2 | \"p\"G,2 [Bd]2 [EB]2 | \"p\"A,2 [G^c]2 [G^c]2 | \"p\"D2 [FA]2 [FA]2 |\n\"p\"F2 [Ac]2 [cf]2 | \"p\"B,2 [df]2 [Bd]2 | \"p\"A,2 [G^c]2 [G^c]2 | \"p\"D4 |]",
+    "harmonicAnalysis": [
+      "i",
+      "iv",
+      "V7",
+      "i",
+      "III",
+      "VI",
+      "V7",
+      "i"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/8\nK:Dm clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^m\"A2 | \"^a\"d3 \"^a\"e \"^a\"f2 | \"^a\"g2 \"^a\"f2 \"^a\"e2 | \"^a\"f2 \"^a\"e2 \"^m\"^c2 | \"^m\"d4 \"^i\"A2 |\n\"^a\"f3 \"^a\"g \"^a\"a2 | \"^a\"b2 \"^a\"a2 \"^a\"g2 | \"^a\"f2 \"^a\"e2 \"^m\"^c2 | \"^m\"d4 |]\nV:2 stem=down\nz2 | \"_p\"D2 [FA]2 [FA]2 | \"_p\"G,2 [Bd]2 [EB]2 | \"_p\"A,2 [G^c]2 [G^c]2 | \"_p\"D2 [FA]2 [FA]2 |\n\"_p\"F2 [Ac]2 [cf]2 | \"_p\"B,2 [df]2 [Bd]2 | \"_p\"A,2 [G^c]2 [G^c]2 | \"_p\"D4 |]",
     "notes": "En la edición de concierto de Llobet se utiliza 6.ª en Re (Drop D) y armónicos artificiales en la variación. Aquí suena en afinación estándar.",
     "goals": [
       "Cantar el tema con legato expresivo sobre los acordes suaves de acompañamiento.",
@@ -500,13 +914,26 @@
     "version": 3,
     "type": "melody",
     "title": "Bach — Suite para cello n.º 1, Preludio BWV 1007 (en D)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 4,
-    "tags": ["repertorio", "clasica", "barroco", "bach", "arpegios", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "barroco",
+      "bach",
+      "arpegios",
+      "dominio-publico"
+    ],
     "key": "D",
     "timeSignature": "4/4",
-    "tempo": { "start": 60, "target": 92, "step": 4 },
+    "tempo": {
+      "start": 60,
+      "target": 92,
+      "step": 4
+    },
     "form": "8 compases iniciales (Preludio en Re mayor)",
     "rights": "public_domain",
     "style": "barroco",
@@ -516,8 +943,17 @@
     "focus": {
       "guitarra-clasica": "Alterná pulgar en las cuerdas graves y dedos i–m–a en las cuerdas agudas con semicorcheas parejas, haciendo sobresalir el contrapunto implícito."
     },
-    "harmonicAnalysis": ["I", "IV6/4", "V7/4/2", "I", "vi6", "V/V", "V", "I"],
-    "abc": "X:1\nM:4/4\nL:1/16\nK:D clef=treble-8\n\"p\"D\"i\"A\"m\"f\"i\"e \"m\"f\"i\"A\"m\"f\"i\"A \"p\"D\"i\"A\"m\"f\"i\"e \"m\"f\"i\"A\"m\"f\"i\"A |\n\"p\"D\"i\"B\"m\"g\"i\"f \"m\"g\"i\"B\"m\"g\"i\"B \"p\"D\"i\"B\"m\"g\"i\"f \"m\"g\"i\"B\"m\"g\"i\"B |\n\"p\"D\"i\"c\"m\"g\"i\"f \"m\"g\"i\"c\"m\"g\"i\"c \"p\"D\"i\"c\"m\"g\"i\"f \"m\"g\"i\"c\"m\"g\"i\"c |\n\"p\"D\"i\"d\"m\"f\"i\"e \"m\"f\"i\"d\"m\"f\"i\"d \"p\"D\"i\"d\"m\"f\"i\"e \"m\"f\"i\"d\"m\"c\"i\"d |\n\"p\"D\"i\"B\"m\"f\"i\"e \"m\"f\"i\"d\"m\"c\"i\"d \"m\"B\"i\"d\"m\"c\"i\"d \"p\"F\"i\"A\"m\"^G\"i\"F |\n\"p\"^G\"i\"d\"m\"e\"i\"d \"m\"e\"i\"d\"m\"e\"i\"d \"p\"^G\"i\"d\"m\"e\"i\"d \"m\"e\"i\"d\"m\"e\"i\"d |\n\"p\"A\"i\"e\"m\"a\"i\"^g \"m\"a\"i\"e\"m\"d\"i\"e \"m\"c\"i\"e\"m\"d\"i\"e \"p\"A\"i\"c\"m\"B\"i\"A |\n\"p\"D\"i\"A\"m\"f\"i\"e \"m\"f\"i\"A\"m\"f\"i\"A \"p\"D4 z4 |]",
+    "harmonicAnalysis": [
+      "I",
+      "IV6/4",
+      "V7/4/2",
+      "I",
+      "vi6",
+      "V/V",
+      "V",
+      "I"
+    ],
+    "abc": "X:1\nM:4/4\nL:1/16\nK:D clef=treble-8\n\"_p\"D\"^i\"A\"^m\"f\"^i\"e \"^m\"f\"^i\"A\"^m\"f\"^i\"A \"_p\"D\"^i\"A\"^m\"f\"^i\"e \"^m\"f\"^i\"A\"^m\"f\"^i\"A |\n\"_p\"D\"^i\"B\"^m\"g\"^i\"f \"^m\"g\"^i\"B\"^m\"g\"^i\"B \"_p\"D\"^i\"B\"^m\"g\"^i\"f \"^m\"g\"^i\"B\"^m\"g\"^i\"B |\n\"_p\"D\"^i\"c\"^m\"g\"^i\"f \"^m\"g\"^i\"c\"^m\"g\"^i\"c \"_p\"D\"^i\"c\"^m\"g\"^i\"f \"^m\"g\"^i\"c\"^m\"g\"^i\"c |\n\"_p\"D\"^i\"d\"^m\"f\"^i\"e \"^m\"f\"^i\"d\"^m\"f\"^i\"d \"_p\"D\"^i\"d\"^m\"f\"^i\"e \"^m\"f\"^i\"d\"^m\"c\"^i\"d |\n\"_p\"D\"^i\"B\"^m\"f\"^i\"e \"^m\"f\"^i\"d\"^m\"c\"^i\"d \"^m\"B\"^i\"d\"^m\"c\"^i\"d \"_p\"F\"^i\"A\"^m\"^G\"^i\"F |\n\"_p\"^G\"^i\"d\"^m\"e\"^i\"d \"^m\"e\"^i\"d\"^m\"e\"^i\"d \"_p\"^G\"^i\"d\"^m\"e\"^i\"d \"^m\"e\"^i\"d\"^m\"e\"^i\"d |\n\"_p\"A\"^i\"e\"^m\"a\"^i\"^g \"^m\"a\"^i\"e\"^m\"d\"^i\"e \"^m\"c\"^i\"e\"^m\"d\"^i\"e \"_p\"A\"^i\"c\"^m\"B\"^i\"A |\n\"_p\"D\"^i\"A\"^m\"f\"^i\"e \"^m\"f\"^i\"A\"^m\"f\"^i\"A \"_p\"D4 z4 |]",
     "notes": "En guitarra clásica suele ejecutarse con 6.ª cuerda afinada en Re (Drop D); esta versión está escrita sobre la 4.ª cuerda al aire (D) para sonar en afinación estándar.",
     "goals": [
       "Mantener semicorcheas completamente regulares con sonido resonante (campanella cuando sea posible).",
@@ -531,13 +967,27 @@
     "version": 3,
     "type": "melody",
     "title": "Bach — Gavotte en Rondeau BWV 1006a (tema en Mi mayor)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 4,
-    "tags": ["repertorio", "clasica", "barroco", "bach", "gavotte", "dos-voces", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "barroco",
+      "bach",
+      "gavotte",
+      "dos-voces",
+      "dominio-publico"
+    ],
     "key": "E",
     "timeSignature": "4/4",
-    "tempo": { "start": 84, "target": 124, "step": 6 },
+    "tempo": {
+      "start": 84,
+      "target": 124,
+      "step": 6
+    },
     "form": "8 compases (Estribillo del rondó, 2 voces)",
     "rights": "public_domain",
     "style": "barroco",
@@ -547,8 +997,17 @@
     "focus": {
       "guitarra-clasica": "La gavota entra siempre en anacrusa de dos negras (tiempos 3 y 4): articulá con espíritu danzable, saltos precisos y bajos ligeros."
     },
-    "harmonicAnalysis": ["I", "I", "vi", "V", "I", "IV", "V", "I"],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:E clef=treble-8\nV:1 stem=up\n\"a\"b2 \"m\"g2 | \"a\"e2 \"i\"B2 \"m\"g \"i\"f \"m\"e \"i\"f | \"m\"g2 \"i\"B2 \"a\"b2 \"m\"g2 |\n\"a\"e2 \"i\"B2 \"m\"g \"i\"f \"m\"e \"i\"f | \"m\"d2 \"i\"B2 \"a\"b2 \"m\"g2 |\n\"a\"e2 \"m\"g2 \"a\"b2 \"a\"e'2 | \"a\"c'2 \"m\"a2 \"m\"f2 \"a\"a2 |\n\"a\"g \"m\"f \"i\"e \"m\"f \"a\"g2 \"m\"f2 | \"a\"e4 |]\nV:2 stem=down\nz4 | \"p\"E,4 \"p\"G,4 | \"p\"E,4 z4 |\n\"p\"E,4 \"p\"C4 | \"p\"B,4 z4 |\n\"p\"E,4 \"p\"E,4 | \"p\"A,4 \"p\"D4 |\n\"p\"E,4 \"p\"B,4 | \"p\"E,4 |]",
+    "harmonicAnalysis": [
+      "I",
+      "I",
+      "vi",
+      "V",
+      "I",
+      "IV",
+      "V",
+      "I"
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:E clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^a\"b2 \"^m\"g2 | \"^a\"e2 \"^i\"B2 \"^m\"g \"^i\"f \"^m\"e \"^i\"f | \"^m\"g2 \"^i\"B2 \"^a\"b2 \"^m\"g2 |\n\"^a\"e2 \"^i\"B2 \"^m\"g \"^i\"f \"^m\"e \"^i\"f | \"^m\"d2 \"^i\"B2 \"^a\"b2 \"^m\"g2 |\n\"^a\"e2 \"^m\"g2 \"^a\"b2 \"^a\"e'2 | \"^a\"c'2 \"^m\"a2 \"^m\"f2 \"^a\"a2 |\n\"^a\"g \"^m\"f \"^i\"e \"^m\"f \"^a\"g2 \"^m\"f2 | \"^a\"e4 |]\nV:2 stem=down\nz4 | \"_p\"E,4 \"_p\"G,4 | \"_p\"E,4 z4 |\n\"_p\"E,4 \"_p\"C4 | \"_p\"B,4 z4 |\n\"_p\"E,4 \"_p\"E,4 | \"_p\"A,4 \"_p\"D4 |\n\"_p\"E,4 \"_p\"B,4 | \"_p\"E,4 |]",
     "notes": "Asegurate de entrar siempre en los tiempos 3 y 4 (anacrusa de blanca) para conservar el balanceo propio de la gavota barroca francesa.",
     "goals": [
       "Tocar la anacrusa con impulso natural hacia el tiempo 1 del siguiente compás.",
@@ -562,13 +1021,26 @@
     "version": 3,
     "type": "melody",
     "title": "Tárrega — Recuerdos de la Alhambra (estudio de trémolo inicial)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 5,
-    "tags": ["repertorio", "clasica", "tarrega", "tremolo", "p-a-m-i", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "tarrega",
+      "tremolo",
+      "p-a-m-i",
+      "dominio-publico"
+    ],
     "key": "Am",
     "timeSignature": "3/4",
-    "tempo": { "start": 56, "target": 96, "step": 4 },
+    "tempo": {
+      "start": 56,
+      "target": 96,
+      "step": 4
+    },
     "form": "8 compases iniciales (trémolo p-a-m-i en Am)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -578,8 +1050,17 @@
     "focus": {
       "guitarra-clasica": "El secreto del trémolo está en la equidistancia exacta entre los cuatro ataques (p–a–m–i): practicá muy lento a 56 BPM escuchando la regularidad de cada semicorchea."
     },
-    "harmonicAnalysis": ["i", "i", "i", "V/III", "III", "III", "iv", "V7"],
-    "abc": "X:1\nM:3/4\nL:1/16\nK:Am clef=treble-8\nV:1 stem=up\nz \"a\"e\"m\"e\"i\"e z \"a\"e\"m\"e\"i\"e z \"a\"e\"m\"e\"i\"e | z \"a\"e\"m\"e\"i\"e z \"a\"f\"m\"f\"i\"f z \"a\"e\"m\"e\"i\"e |\nz \"a\"e\"m\"e\"i\"e z \"a\"d\"m\"d\"i\"d z \"a\"c\"m\"c\"i\"c | z \"a\"c\"m\"c\"i\"c z \"a\"B\"m\"B\"i\"B z \"a\"c\"m\"c\"i\"c |\nz \"a\"e\"m\"e\"i\"e z \"a\"e\"m\"e\"i\"e z \"a\"e\"m\"e\"i\"e | z \"a\"e\"m\"e\"i\"e z \"a\"g\"m\"g\"i\"g z \"a\"f\"m\"f\"i\"f |\nz \"a\"f\"m\"f\"i\"f z \"a\"e\"m\"e\"i\"e z \"a\"d\"m\"d\"i\"d | z \"a\"e\"m\"e\"i\"e z \"a\"^d\"m\"^d\"i\"^d z \"a\"e\"m\"e\"i\"e |]\nV:2 stem=down\n\"p\"A,4 \"p\"E4 \"p\"c4 | \"p\"A,4 \"p\"E4 \"p\"c4 |\n\"p\"A,4 \"p\"E4 \"p\"A4 | \"p\"G,4 \"p\"D4 \"p\"F4 |\n\"p\"C4 \"p\"G4 \"p\"c4 | \"p\"C4 \"p\"E4 \"p\"G4 |\n\"p\"D4 \"p\"F4 \"p\"A4 | \"p\"E,4 \"p\"B,4 \"p\"^G4 |]",
+    "harmonicAnalysis": [
+      "i",
+      "i",
+      "i",
+      "V/III",
+      "III",
+      "III",
+      "iv",
+      "V7"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/16\nK:Am clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e | z \"^a\"e\"^m\"e\"^i\"e z \"^a\"f\"^m\"f\"^i\"f z \"^a\"e\"^m\"e\"^i\"e |\nz \"^a\"e\"^m\"e\"^i\"e z \"^a\"d\"^m\"d\"^i\"d z \"^a\"c\"^m\"c\"^i\"c | z \"^a\"c\"^m\"c\"^i\"c z \"^a\"B\"^m\"B\"^i\"B z \"^a\"c\"^m\"c\"^i\"c |\nz \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e z \"^a\"e\"^m\"e\"^i\"e | z \"^a\"e\"^m\"e\"^i\"e z \"^a\"g\"^m\"g\"^i\"g z \"^a\"f\"^m\"f\"^i\"f |\nz \"^a\"f\"^m\"f\"^i\"f z \"^a\"e\"^m\"e\"^i\"e z \"^a\"d\"^m\"d\"^i\"d | z \"^a\"e\"^m\"e\"^i\"e z \"^a\"^d\"^m\"^d\"^i\"^d z \"^a\"e\"^m\"e\"^i\"e |]\nV:2 stem=down\n\"_p\"A,4 \"_p\"E4 \"_p\"c4 | \"_p\"A,4 \"_p\"E4 \"_p\"c4 |\n\"_p\"A,4 \"_p\"E4 \"_p\"A4 | \"_p\"G,4 \"_p\"D4 \"_p\"F4 |\n\"_p\"C4 \"_p\"G4 \"_p\"c4 | \"_p\"C4 \"_p\"E4 \"_p\"G4 |\n\"_p\"D4 \"_p\"F4 \"_p\"A4 | \"_p\"E,4 \"_p\"B,4 \"_p\"^G4 |]",
     "notes": "Usá el Entrenador de velocidad (+2 o +4 BPM cada 4 compases) y practicá el trémolo en bloques rítmicos (staccato y con acentos rotativos en a, m, i).",
     "goals": [
       "Lograr una ilusión de nota sostenida pareja en el trémolo a–m–i.",
@@ -593,13 +1074,26 @@
     "version": 3,
     "type": "melody",
     "title": "Albéniz — Asturias (Leyenda) Op. 47 n.º 5 (ostinato inicial)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 5,
-    "tags": ["repertorio", "clasica", "albeniz", "ostinato", "espanol", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "albeniz",
+      "ostinato",
+      "espanol",
+      "dominio-publico"
+    ],
     "key": "Em",
     "timeSignature": "3/4",
-    "tempo": { "start": 76, "target": 132, "step": 6 },
+    "tempo": {
+      "start": 76,
+      "target": 132,
+      "step": 6
+    },
     "form": "8 compases iniciales + resolución (Allegro ma non troppo en Em)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -609,8 +1103,18 @@
     "focus": {
       "guitarra-clasica": "Alternancia clásica p–i–m en posición VII: pulgar (p) cantando la secuencia descendente real (E–B–c | A–B–G | A–F♯–G | E–F♯–D♯) en cuerdas 5.ª y 4.ª y dedos i–m sobre la 2.ª cuerda al aire Si."
     },
-    "harmonicAnalysis": ["i", "i", "i", "V", "i", "i", "i", "V", "i"],
-    "abc": "X:1\nM:3/4\nL:1/8\nK:Em clef=treble-8\nV:1 stem=up\nz \"i\"B z \"m\"B z \"i\"B | z \"m\"B z \"i\"B z \"m\"B | z \"i\"B z \"m\"B z \"i\"B | z \"m\"B z \"i\"B z \"m\"B |\nz \"i\"B z \"m\"B z \"i\"B | z \"m\"B z \"i\"B z \"m\"B | z \"i\"B z \"m\"B z \"i\"B | z \"m\"B z \"i\"B z \"m\"B | [GBe]6 |]\nV:2 stem=down\n\"p\"E z \"p\"B z \"p\"c z | \"p\"A z \"p\"B z \"p\"G z | \"p\"A z \"p\"F z \"p\"G z | \"p\"E z \"p\"F z \"p\"^D z |\n\"p\"E z \"p\"B z \"p\"c z | \"p\"A z \"p\"B z \"p\"G z | \"p\"A z \"p\"F z \"p\"G z | \"p\"E z \"p\"F z \"p\"^D z | \"p\"E,6 |]",
+    "harmonicAnalysis": [
+      "i",
+      "i",
+      "i",
+      "V",
+      "i",
+      "i",
+      "i",
+      "V",
+      "i"
+    ],
+    "abc": "X:1\nM:3/4\nL:1/8\nK:Em clef=treble-8\n%%staves (1 2)\nV:1 stem=up\nz \"^i\"B z \"^m\"B z \"^i\"B | z \"^m\"B z \"^i\"B z \"^m\"B | z \"^i\"B z \"^m\"B z \"^i\"B | z \"^m\"B z \"^i\"B z \"^m\"B |\nz \"^i\"B z \"^m\"B z \"^i\"B | z \"^m\"B z \"^i\"B z \"^m\"B | z \"^i\"B z \"^m\"B z \"^i\"B | z \"^m\"B z \"^i\"B z \"^m\"B | [GBe]6 |]\nV:2 stem=down\n\"_p\"E z \"_p\"B z \"_p\"c z | \"_p\"A z \"_p\"B z \"_p\"G z | \"_p\"A z \"_p\"F z \"_p\"G z | \"_p\"E z \"_p\"F z \"_p\"^D z |\n\"_p\"E z \"_p\"B z \"_p\"c z | \"_p\"A z \"_p\"B z \"_p\"G z | \"_p\"A z \"_p\"F z \"_p\"G z | \"_p\"E z \"_p\"F z \"_p\"^D z | \"_p\"E,6 |]",
     "notes": "Digitá la voz del pulgar en 5.ª y 4.ª cuerda (traste 7 = Mi, 9 = Si, 10 = Do, 7 = La, 10 = Sol, 9 = Fa♯, 6 = Re♯) dejando libre y resonante la 2.ª cuerda al aire Si (i–m).",
     "goals": [
       "Sostener la alternancia p–i–p–m con total economía de movimiento.",
@@ -624,13 +1128,27 @@
     "version": 3,
     "type": "melody",
     "title": "Sor — Variaciones sobre un tema de Mozart Op. 9 (Tema en E)",
-    "instruments": ["guitarra-clasica"],
+    "instruments": [
+      "guitarra-clasica"
+    ],
     "category": "repertorio",
     "level": 5,
-    "tags": ["repertorio", "clasica", "sor", "mozart", "clasicismo", "dos-voces", "dominio-publico"],
+    "tags": [
+      "repertorio",
+      "clasica",
+      "sor",
+      "mozart",
+      "clasicismo",
+      "dos-voces",
+      "dominio-publico"
+    ],
     "key": "E",
     "timeSignature": "4/4",
-    "tempo": { "start": 76, "target": 112, "step": 4 },
+    "tempo": {
+      "start": 76,
+      "target": 112,
+      "step": 4
+    },
     "form": "12 compases (Tema principal Andante en Mi mayor)",
     "rights": "public_domain",
     "style": "clasico-romantico",
@@ -640,8 +1158,21 @@
     "focus": {
       "guitarra-clasica": "Claridad mozartiana: articulación chispeante, bajos limpios y frases simétricas con contrastes piano/forte."
     },
-    "harmonicAnalysis": ["I", "V7", "V7", "I", "I", "IV", "V7", "I", "V7", "I", "V7", "I"],
-    "abc": "X:1\nM:4/4\nL:1/8\nK:E clef=treble-8\nV:1 stem=up\n\"a\"g2 \"m\"e2 \"a\"b2 \"a\"b2 | \"a\"a \"m\"g \"a\"f \"m\"e \"a\"f2 z2 |\n\"a\"a2 \"m\"f2 \"a\"b2 \"a\"b2 | \"a\"g \"m\"f \"a\"e \"m\"d \"a\"e2 z2 |\n\"a\"g2 \"m\"e2 \"a\"b2 \"a\"e'2 | \"a\"c'2 \"m\"a2 \"a\"f2 \"m\"a2 |\n\"a\"g2 \"m\"e2 \"a\"f2 \"m\"d2 | \"a\"e4 z4 |\n\"a\"f2 \"m\"d2 \"a\"b2 \"a\"a2 | \"a\"g2 \"m\"e2 \"a\"b2 \"m\"g2 |\n\"a\"a \"m\"g \"a\"f \"m\"e \"a\"f2 \"m\"d2 | \"a\"e4 z4 |]\nV:2 stem=down\n\"p\"E,4 \"p\"G,4 | \"p\"B,4 \"p\"B,2 z2 |\n\"p\"B,4 \"p\"B,4 | \"p\"E,4 \"p\"E,2 z2 |\n\"p\"E,4 \"p\"E,4 | \"p\"A,4 \"p\"F,4 |\n\"p\"B,4 \"p\"B,4 | \"p\"E,4 z4 |\n\"p\"B,4 \"p\"B,4 | \"p\"E,4 \"p\"E,4 |\n\"p\"A,4 \"p\"B,4 | \"p\"E,4 z4 |]",
+    "harmonicAnalysis": [
+      "I",
+      "V7",
+      "V7",
+      "I",
+      "I",
+      "IV",
+      "V7",
+      "I",
+      "V7",
+      "I",
+      "V7",
+      "I"
+    ],
+    "abc": "X:1\nM:4/4\nL:1/8\nK:E clef=treble-8\n%%staves (1 2)\nV:1 stem=up\n\"^a\"g2 \"^m\"e2 \"^a\"b2 \"^a\"b2 | \"^a\"a \"^m\"g \"^a\"f \"^m\"e \"^a\"f2 z2 |\n\"^a\"a2 \"^m\"f2 \"^a\"b2 \"^a\"b2 | \"^a\"g \"^m\"f \"^a\"e \"^m\"d \"^a\"e2 z2 |\n\"^a\"g2 \"^m\"e2 \"^a\"b2 \"^a\"e'2 | \"^a\"c'2 \"^m\"a2 \"^a\"f2 \"^m\"a2 |\n\"^a\"g2 \"^m\"e2 \"^a\"f2 \"^m\"d2 | \"^a\"e4 z4 |\n\"^a\"f2 \"^m\"d2 \"^a\"b2 \"^a\"a2 | \"^a\"g2 \"^m\"e2 \"^a\"b2 \"^m\"g2 |\n\"^a\"a \"^m\"g \"^a\"f \"^m\"e \"^a\"f2 \"^m\"d2 | \"^a\"e4 z4 |]\nV:2 stem=down\n\"_p\"E,4 \"_p\"G,4 | \"_p\"B,4 \"_p\"B,2 z2 |\n\"_p\"B,4 \"_p\"B,4 | \"_p\"E,4 \"_p\"E,2 z2 |\n\"_p\"E,4 \"_p\"E,4 | \"_p\"A,4 \"_p\"F,4 |\n\"_p\"B,4 \"_p\"B,4 | \"_p\"E,4 z4 |\n\"_p\"B,4 \"_p\"B,4 | \"_p\"E,4 \"_p\"E,4 |\n\"_p\"A,4 \"_p\"B,4 | \"_p\"E,4 z4 |]",
     "notes": "Tema de referencia del repertorio clásico de concierto; una vez dominado el tema a 2 voces, explorá las variaciones de arpegios y escalas en la partitura completa de IMSLP.",
     "goals": [
       "Tocar con articulación clásica elegante y balance limpio entre melodía y bajo.",
